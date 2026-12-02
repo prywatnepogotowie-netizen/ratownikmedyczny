@@ -92,7 +92,7 @@ footer{background:var(--navy);color:#cdd6e4;padding:28px 0;font-size:14px;margin
 <polyline id="bLeg" points="262,190 340,190 420,190" fill="none" stroke="#1d3557" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
 <ellipse id="bFoot" cx="440" cy="186" rx="9" ry="14" fill="#f2c7a5" stroke="#d9a27f" stroke-width="2"/>
 <g id="bL1" opacity="0"><path d="M40 112 Q46 76 92 70" fill="none" stroke="#e63946" stroke-width="3.5" marker-end="url(#arA)"/><text x="130" y="60" font-size="15" font-weight="800" fill="#e63946" font-family="system-ui,sans-serif">1. zginasz głowę do klatki</text></g>
-<g id="bL2" opacity="0"><path d="M330 158 L330 112" stroke="#e63946" stroke-width="3.5" marker-end="url(#arA)"/><text x="348" y="70" font-size="14" font-weight="800" fill="#e63946" font-family="system-ui,sans-serif">2. kolana i biodra</text><text x="348" y="87" font-size="14" font-weight="800" fill="#e63946" font-family="system-ui,sans-serif">zginają się same</text></g>
+<g id="bL2" opacity="0"><path d="M330 158 L330 112" stroke="#e63946" stroke-width="3.5" marker-end="url(#arA)"/><text x="292" y="70" font-size="13" font-weight="800" fill="#e63946" font-family="system-ui,sans-serif">2. w tym czasie kolana</text><text x="292" y="86" font-size="13" font-weight="800" fill="#e63946" font-family="system-ui,sans-serif">i biodra zginają się same</text></g>
 <g id="bBad" opacity="0"><rect x="364" y="18" width="98" height="26" rx="13" id="bBadR" fill="#e63946"/><text id="bBadT" x="413" y="36" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">DODATNI</text></g>
 </svg>
 <div class="abtn"><button data-m="pos">▶ Wynik dodatni</button><button data-m="neg" class="g">▶ Wynik ujemny (norma)</button></div>
@@ -108,15 +108,15 @@ F.setAttribute('cx',440-16*k);F.setAttribute('cy',186-2*k)}
 set(0,0);
 function run(pos){cancelAnimationFrame(raf);const t0=performance.now();bd.setAttribute('opacity',0);l2.setAttribute('opacity',0);
 cap.innerHTML='<b>Krok 1.</b> Pacjent leży płasko. Wsuwasz rękę pod potylicę i biernie zginasz głowę do klatki piersiowej.';
-function f(now){const t=(now-t0)/1000,h=seg(t,.4,2),k=pos?seg(t,1.8,2.8):0;set(h,k);l1.setAttribute('opacity',seg(t,.2,.6));
-if(t>1.9){l2.setAttribute('opacity',pos?seg(t,1.9,2.4):0);
-cap.innerHTML=pos?'<b>Krok 2.</b> Nogi <b>same</b> zginają się w kolanach i biodrach. To odruch obronny, który zmniejsza napięcie zapalnych opon. <b style="color:#d62828">Objaw dodatni</b> – myśl o zapaleniu opon lub krwawieniu podpajęczynówkowym.':'<b>Krok 2.</b> Głowa zgięta, nogi leżą płasko i się nie ruszają. <b style="color:#2b9348">Objaw ujemny</b> – norma.'}
+function f(now){const t=(now-t0)/1000,h=seg(t,.4,2),k=pos?seg(t,1.0,2.2):0;set(h,k);l1.setAttribute('opacity',seg(t,.2,.6));
+if(t>1.1){l2.setAttribute('opacity',pos?seg(t,1.1,1.6):0);
+cap.innerHTML=pos?'<b>Krok 2.</b> <b>Podczas podnoszenia głowy do klatki piersiowej</b> nogi <b>same</b> zginają się w kolanach i biodrach. To odruch obronny, który zmniejsza napięcie zapalnych opon. <b style="color:#d62828">Objaw dodatni</b> – myśl o zapaleniu opon lub krwawieniu podpajęczynówkowym.':'<b>Krok 2.</b> Podczas podnoszenia głowy do klatki piersiowej nogi leżą płasko i się nie ruszają. <b style="color:#2b9348">Objaw ujemny</b> – norma.'}
 if(t>2.8){bd.setAttribute('opacity',1);bt.textContent=pos?'DODATNI':'UJEMNY';br.setAttribute('fill',pos?'#e63946':'#2b9348')}
 if(t<3.2)raf=requestAnimationFrame(f)}raf=requestAnimationFrame(f)}
 R.querySelectorAll('button').forEach(b=>b.onclick=()=>run(b.dataset.m==='pos'));})();
 </script><p class="figcap">Animacja: objaw Brudzińskiego (karkowy). Porównaj wynik dodatni i ujemny.</p></div>
-<div class="txt"><h3>Jak badać</h3><ol><li>Pacjent leży na plecach z wyprostowanymi nogami.</li><li>Biernie zginasz głowę do mostka, tak jak przy sztywności karku.</li><li>Patrzysz na nogi.</li></ol>
-<div class="res"><div class="pos"><b>DODATNI</b>Nogi odruchowo zginają się w kolanach i biodrach</div><div class="neg"><b>UJEMNY</b>Nogi się nie ruszają</div></div>
+<div class="txt"><h3>Jak badać</h3><ol><li>Pacjent leży na plecach z wyprostowanymi nogami.</li><li>Biernie zginasz głowę do mostka, tak jak przy sztywności karku.</li><li>Podczas podnoszenia głowy do klatki piersiowej patrzysz na nogi: czy kolana i biodra same się zginają.</li></ol>
+<div class="res"><div class="pos"><b>DODATNI</b>Podczas podnoszenia głowy do klatki piersiowej nogi odruchowo zginają się w kolanach i biodrach</div><div class="neg"><b>UJEMNY</b>Nogi się nie ruszają</div></div>
 <p class="clin"><b>Triada oponowa:</b> sztywność karku + Kernig + Brudziński. Do tego gorączka, ból głowy, światłowstręt, wymioty i zaburzenia świadomości. Myśl o sepsie i zapaleniu opon.</p></div></div><div class="cieka">💡 <b>Ciekawostka:</b> Józef Brudziński (1874–1917) był polskim pediatrą i pierwszym rektorem odrodzonego Uniwersytetu Warszawskiego (1915). Opisał kilka objawów oponowych, ale najbardziej znany jest objaw karkowy.</div></section>
 
 <section class="sign" id="lasegue" style="--k:#f4a261">
