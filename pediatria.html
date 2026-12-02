@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pediatria dla ratownika medycznego – wady serca, odwodnienie, nerki, brzuch | ratownikmedyczny.online</title>
+<meta name="description" content="Pediatria w pigułce dla ratownika medycznego: test pulsoksymetryczny, wady sinicze i przewodozależne, napad anoksemiczny, odwodnienie i płyny (wzór 100/50/20), ZUM u niemowlęcia, AKI, HUS, Hirschsprung, kolki. Kolorowe schematy, kalkulator i quiz.">
+<style>
+:root{--navy:#0b1f3a;--red:#e63946;--ink:#14213d;--mute:#5b6b82;--bg:#f4f7fb;--line:#dfe6ef;--ok:#2b9348;--bad:#d62828;--warn:#e9a400}
+*{box-sizing:border-box;min-width:0}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+nav{background:var(--navy)}nav .w{display:flex;justify-content:space-between;align-items:center;height:56px;color:#fff}nav a{color:#fff;text-decoration:none;font-weight:700}
+.w{max-width:980px;margin:0 auto;padding:0 18px}
+.hero{color:#fff;background:linear-gradient(90deg,#0b1f3a,#1d4e89);padding:42px 0 34px}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,4vw,40px);line-height:1.1}.hero p{margin:0;opacity:.92;max-width:680px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.toc a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink)}
+.toc a i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--k)}
+.sec{background:#fff;border:1px solid var(--line);border-radius:18px;margin:22px 0;overflow:hidden;scroll-margin-top:10px}
+.sec>header{padding:15px 20px;color:#fff;background:var(--k);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.sec h2{margin:0;font-size:21px}.sec .what{font-size:14px;font-weight:600;opacity:.95}
+.in{padding:16px 20px}.in h3{margin:14px 0 6px;font-size:16px;color:var(--k)}.in h3:first-child{margin-top:0}
+.in ul,.in ol{margin:0 0 10px;padding-left:20px}.in li{margin:3px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:680px){.cols{grid-template-columns:1fr}}
+.box{border-radius:12px;padding:11px 13px;font-size:14.5px}
+.g{background:#e6f6ea;border-left:6px solid var(--ok)}.r{background:#fdeaea;border-left:6px solid var(--bad)}.y{background:#fff7e6;border-left:6px solid var(--warn)}.b{background:#e8f0fb;border-left:6px solid #1d4e89}.p{background:#f1eafb;border-left:6px solid #8e5bd6}
+.box b.t{display:block;margin-bottom:3px}
+.zrm{background:#0b1f3a;color:#fff;border-radius:12px;padding:12px 14px;margin:12px 0 4px;font-size:14.5px}.zrm b.t{color:#ffd166;display:block;margin-bottom:4px}.zrm ul{margin:0;padding-left:20px}
+.alarm{background:#d62828;color:#fff;border-radius:12px;padding:12px 14px;font-weight:600;margin:10px 0}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--navy);color:#fff}
+.scroll{overflow-x:auto;border-radius:12px;border:1px solid var(--line);margin:8px 0}
+.fig{background:#f7f9fc;border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0}.fig svg{display:block;width:100%;height:auto;max-width:620px;margin:0 auto}.cap{font-size:13px;color:var(--mute);text-align:center;margin-top:4px}
+.f{font-family:ui-monospace,Menlo,Consolas,monospace;background:#fff;border:2px dashed #1d4e89;border-radius:10px;padding:9px 12px;font-size:15px;margin:8px 0}
+.calc{background:#e8f0fb;border-radius:14px;padding:14px;margin:10px 0}.calc label{font-weight:700}.calc input{font-size:18px;width:110px;padding:6px 8px;border:2px solid #1d4e89;border-radius:8px;margin:0 6px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}.out div{background:#fff;border-radius:10px;padding:9px 11px;font-size:14px}.out b{display:block;font-size:20px;color:#1d4e89}
+.q{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:10px 0}.q p{margin:0 0 8px;font-weight:700}
+.q button{display:block;width:100%;text-align:left;background:#f4f7fb;border:2px solid var(--line);border-radius:10px;padding:9px 11px;margin:5px 0;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.q button.ok{background:#e6f6ea;border-color:var(--ok)}.q button.no{background:#fdeaea;border-color:var(--bad)}.q .ex{display:none;font-size:14px;background:#fff7e6;border-radius:8px;padding:8px 10px;margin-top:6px}.q.done .ex{display:block}
+.sat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}.sat div{color:#fff;border-radius:12px;padding:10px 6px;text-align:center;font-weight:700;font-size:14px}.sat b{display:block;font-size:22px}.sat small{display:block;font-weight:500;font-size:12px;opacity:.95;margin-top:3px}
+.odwt td:nth-child(2){color:#1f7a3a;font-weight:600}.odwt td:nth-child(3){color:#9a6b00;font-weight:600}.odwt td:nth-child(4){color:#c1121f;font-weight:700}
+#score{font-weight:800;font-size:18px}
+.note{background:#fff7e6;border:1px solid #f3d08a;border-left:6px solid #e9a400;border-radius:12px;padding:14px 16px;font-size:14px;margin:24px 0}
+footer{background:var(--navy);color:#cdd6e4;padding:28px 0;font-size:14px;margin-top:40px}footer a{color:#fff}
+</style>
+<script src="pro.js"></script>
+</head>
+<body>
+<nav><div class="w"><a href="/">← ratownikmedyczny.online</a><span>Pediatria</span></div></nav>
+<header class="hero"><div class="w"><h1>Pediatria dla ratownika medycznego</h1><p>Serce, nerki i brzuch u dziecka: co rozpoznać w domu pacjenta, co jest alarmem i co zrobić w ZRM. Kolory: <b style="color:#ffb3b8">czerwony = alarm</b>, <b style="color:#ffe08a">żółty = uważaj</b>, <b style="color:#a8e6b8">zielony = norma</b>.</p></div></header>
+<main class="w">
+<div class="toc">
+<a href="#krazenie" style="--k:#1d4e89"><i></i>Krążenie płodowe</a><a href="#ns" style="--k:#e63946"><i></i>Niewydolność serca u niemowlęcia</a><a href="#pulsoks" style="--k:#2a9d8f"><i></i>Test pulsoksymetryczny</a><a href="#wady" style="--k:#8e5bd6"><i></i>Wady serca</a><a href="#przewod" style="--k:#d62828"><i></i>Wady przewodozależne</a><a href="#tof" style="--k:#5a189a"><i></i>Napad anoksemiczny</a><a href="#odw" style="--k:#e85d04"><i></i>Odwodnienie i płyny</a><a href="#calc" style="--k:#1d4e89"><i></i>Kalkulator</a><a href="#nerki" style="--k:#2b9348"><i></i>Nerki: ZUM, AKI, HUS</a><a href="#brzuch" style="--k:#b5651d"><i></i>Brzuch niemowlęcia</a><a href="#quiz" style="--k:#0b1f3a"><i></i>Quiz</a>
+</div>
+
+<!-- 1 -->
+<section class="sec" id="krazenie" style="--k:#1d4e89">
+<header><h2>Krążenie płodowe i co się zmienia po porodzie</h2><span class="what">Klucz do zrozumienia wad serca</span></header>
+<div class="in">
+<div class="fig"><svg viewBox="0 0 620 250" font-family="system-ui,Arial" font-size="13">
+<rect x="10" y="10" width="290" height="230" rx="14" fill="#fff" stroke="#dfe6ef"/><text x="155" y="32" text-anchor="middle" font-weight="700" font-size="15">PŁÓD</text>
+<rect x="40" y="60" width="90" height="60" rx="10" fill="#7fa9d6"/><text x="85" y="95" text-anchor="middle" fill="#fff" font-weight="700">PP</text>
+<rect x="180" y="60" width="90" height="60" rx="10" fill="#e76f7a"/><text x="225" y="95" text-anchor="middle" fill="#fff" font-weight="700">LP</text>
+<path d="M130 90 H180" stroke="#d62828" stroke-width="6" marker-end="url(#a)"/><text x="155" y="80" text-anchor="middle" fill="#d62828" font-weight="700">FO</text>
+<rect x="40" y="150" width="90" height="40" rx="10" fill="#457b9d"/><text x="85" y="175" text-anchor="middle" fill="#fff">pień płucny</text>
+<rect x="180" y="150" width="90" height="40" rx="10" fill="#c1121f"/><text x="225" y="175" text-anchor="middle" fill="#fff">aorta</text>
+<path d="M130 170 H180" stroke="#d62828" stroke-width="6" marker-end="url(#a)"/><text x="155" y="210" text-anchor="middle" fill="#d62828" font-weight="700">przewód Botalla (DA)</text>
+<text x="155" y="232" text-anchor="middle" fill="#5b6b82" font-size="12">krew omija płuca – tlen daje łożysko</text>
+<rect x="320" y="10" width="290" height="230" rx="14" fill="#fff" stroke="#dfe6ef"/><text x="465" y="32" text-anchor="middle" font-weight="700" font-size="15">PO PORODZIE</text>
+<rect x="350" y="60" width="90" height="60" rx="10" fill="#7fa9d6"/><text x="395" y="95" text-anchor="middle" fill="#fff" font-weight="700">PP</text>
+<rect x="490" y="60" width="90" height="60" rx="10" fill="#e76f7a"/><text x="535" y="95" text-anchor="middle" fill="#fff" font-weight="700">LP</text>
+<line x1="465" y1="62" x2="465" y2="118" stroke="#2b9348" stroke-width="6"/><text x="465" y="55" text-anchor="middle" fill="#2b9348" font-weight="700">FO zamknięty</text>
+<rect x="350" y="150" width="90" height="40" rx="10" fill="#457b9d"/><text x="395" y="175" text-anchor="middle" fill="#fff">pień płucny</text>
+<rect x="490" y="150" width="90" height="40" rx="10" fill="#c1121f"/><text x="535" y="175" text-anchor="middle" fill="#fff">aorta</text>
+<line x1="465" y1="152" x2="465" y2="188" stroke="#2b9348" stroke-width="6"/><text x="465" y="210" text-anchor="middle" fill="#2b9348" font-weight="700">DA zamyka się (doby 1–3)</text>
+<text x="465" y="232" text-anchor="middle" fill="#5b6b82" font-size="12">dziecko oddycha – krew idzie przez płuca</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d62828"/></marker></defs>
+</svg><div class="cap">FO – otwór owalny, DA – przewód tętniczy. Czerwone strzałki to przecieki u płodu, zielone kreski to zamknięcie po porodzie.</div></div>
+<div class="cols">
+<div class="box b"><b class="t">Dlaczego DA jest otwarty u płodu?</b>Utrzymują go prostaglandyny i niskie utlenowanie krwi.</div>
+<div class="box g"><b class="t">Dlaczego zamyka się po porodzie?</b>Płuca się rozprężają, opór płucny spada, tlen rośnie, a prostaglandyn ubywa. Ciśnienie w lewym przedsionku przewyższa prawe i zamyka FO.</div>
+</div>
+<div class="alarm">Zapamiętaj: wada, która „żyje” dzięki przewodowi Botalla, ujawnia się nagle w 1.–3. dobie, kiedy przewód się zamyka. Często dziecko jest już w domu.</div>
+</div></section>
+
+<!-- 2 -->
+<section class="sec" id="ns" style="--k:#e63946">
+<header><h2>Niewydolność serca u niemowlęcia</h2><span class="what">Niemowlę nie powie „duszę się”</span></header>
+<div class="in">
+<div class="cols">
+<div class="box r"><b class="t">Co widzisz</b><ul><li>męczy się i poci przy karmieniu, przerywa ssanie</li><li>słabo przybiera na wadze</li><li>tachypnoe, praca dodatkowych mięśni oddechowych</li><li>tachykardia, powiększona wątroba</li><li>częste infekcje dróg oddechowych</li></ul></div>
+<div class="box y"><b class="t">Pytaj rodzica</b><ul><li>Ile czasu trwa karmienie? (długo, z przerwami = podejrzane)</li><li>Czy dziecko poci się przy jedzeniu?</li><li>Czy było wykonane badanie pulsoksymetrem w szpitalu, czy słyszano szmer?</li><li>Czy się sinieje przy płaczu?</li></ul></div>
+</div>
+<div class="zrm"><b class="t">W ZRM</b><ul><li>ABCDE, SpO₂ na prawej ręce i na stopie, tętno na tętnicach ramiennych i udowych (porównaj).</li><li>Pozycja półsiedząca na rękach rodzica, ciepło, glikemia.</li><li>Tlen tak, żeby uzyskać docelową saturację. Przy podejrzeniu wady przewodozależnej celuj niżej (patrz niżej).</li><li>Transport do szpitala z oddziałem kardiologii dziecięcej lub zgodnie z decyzją lekarza.</li></ul></div>
+</div></section>
+
+<!-- 3 -->
+<section class="sec" id="pulsoks" style="--k:#2a9d8f">
+<header><h2>Przesiewowy test pulsoksymetryczny noworodka</h2><span class="what">Prawa ręka + stopa, 6.–24. godzina życia</span></header>
+<div class="in">
+<div class="sat"><div style="background:#d62828"><b>&lt; 90%</b>DODATNI<small>diagnostyka, echo serca</small></div><div style="background:#e9a400"><b>90–94%</b>szara strefa<small>powtórz za 1–2 h</small></div><div style="background:#2b9348"><b>95–100%</b>prawidłowy*<small>*gdy różnica ręka–stopa ≤ 3%</small></div></div>
+<div class="alarm">Różnica prawa ręka – stopa &gt; 3% = wynik DODATNI, nawet gdy obie wartości są ≥ 95%.</div>
+<div class="cols">
+<div class="box b"><b class="t">Jak mierzyć</b><ol><li>Czujnik na <b>prawej ręce</b> (krew sprzed odejścia przewodu Botalla).</li><li>Drugi pomiar na <b>stopie</b> (krew za przewodem).</li><li>Pomiar 2–3 minuty, dziecko spokojne i ciepłe.</li></ol></div>
+<div class="box p"><b class="t">Dlaczego właśnie tak?</b>Gdy aorta za przewodem dostaje krew odtlenowaną (np. koarktacja, przerwany łuk), stopa ma niższą saturację niż prawa ręka. Sama „dobra” saturacja na ręce nie wyklucza wady.</div>
+</div>
+<div class="f">Przykład: ręka 97%, stopa 92% → różnica 5% (&gt; 3%) → wynik DODATNI, dziecko do diagnostyki.</div>
+</div></section>
+
+<!-- 4 -->
+<section class="sec" id="wady" style="--k:#8e5bd6">
+<header><h2>Wady serca: niesinicze i sinicze</h2><span class="what">Kierunek przecieku decyduje o sinicy</span></header>
+<div class="in">
+<div class="cols">
+<div class="box g"><b class="t">Niesinicze (przeciek z lewej na prawą)</b>Krew utlenowana „wraca” do płuc. Z czasem przeciążenie i niewydolność serca, ale na początku bez sinicy. Częstsze.<ul><li><b>VSD</b> – najczęstsza wada (ok. 20–30%). Szmer, męczenie się przy karmieniu, infekcje, tachypnoe. Małe ubytki często zamykają się do 1. roku.</li><li><b>ASD</b> – długo bez objawów, potem duszność wysiłkowa, później arytmie przedsionkowe.</li><li><b>PDA</b> – szmer „maszynowy” pod lewym obojczykiem, tętno chybkie (duża amplituda ciśnienia).</li><li><b>Koarktacja aorty</b> – wysokie RR na rękach, słabe tętno na udowych.</li></ul></div>
+<div class="box r"><b class="t">Sinicze (przeciek z prawej na lewą)</b>Krew odtlenowana trafia do krążenia dużego → sinica.<ul><li><b>Tetralogia Fallota</b> – zwężenie odpływu PK, przerost PK, VSD, aorta „jeździec”. Napady anoksemiczne, w RTG serce w kształcie buta.</li><li><b>TGA</b> – przełożenie pni. Przeżycie zależy od FO/DA/VSD. Ciężka sinica od pierwszych godzin.</li><li><b>TAPVR</b>, atrezja trójdzielnej, <b>anomalia Ebsteina</b> (sinica, wątroba, arytmie).</li><li><b>HLHS</b> – niedorozwój lewego serca: wstrząs w 1.–2. dobie.</li></ul></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Co badasz</th><th>Co może znaczyć</th></tr></thead><tbody>
+<tr><td>Słabe lub nieobecne tętno na tętnicach udowych, dobre na ramiennych</td><td>koarktacja aorty, wada przewodozależna systemowo</td></tr>
+<tr><td>Wysokie RR na rękach, niskie na nogach</td><td>koarktacja aorty</td></tr>
+<tr><td>Sinica, która nie ustępuje po tlenie</td><td>wada sinicza (np. TGA) – raczej nie płuca</td></tr>
+<tr><td>Tętno chybkie, szeroka amplituda RR</td><td>PDA</td></tr>
+<tr><td>Wątroba powiększona, żyły szyjne wypełnione</td><td>niewydolność prawokomorowa, Ebstein</td></tr>
+</tbody></table></div>
+<div class="box y"><b class="t">Zespół Eisenmengera</b>Długo nieleczony przeciek z lewej na prawą niszczy naczynia płucne. Ciśnienie w płucach rośnie, przeciek się odwraca i pojawia się sinica. To stan nieodwracalny.</div>
+</div></section>
+
+<!-- 5 -->
+<section class="sec" id="przewod" style="--k:#d62828">
+<header><h2>Wady przewodozależne – noworodek, który „nagle zgasł”</h2><span class="what">1.–3. doba życia</span></header>
+<div class="in">
+<div class="cols">
+<div class="box r"><b class="t">Przewodozależny przepływ płucny</b>np. ciężka tetralogia Fallota, atrezja tętnicy płucnej, atrezja trójdzielnej → po zamknięciu DA <b>narasta sinica</b>.</div>
+<div class="box r"><b class="t">Przewodozależny przepływ systemowy</b>np. HLHS, krytyczna koarktacja → po zamknięciu DA <b>wstrząs</b>: blada, zimna skóra, słabe tętno (zwłaszcza na udowych), tachykardia, tachypnoe, skąpomocz, kwasica.</div>
+</div>
+<div class="alarm">Noworodek kilka dni po wypisie, nagle siny, we wstrząsie albo „septyczny” bez gorączki – myśl o wadzie przewodozależnej. Leczenie ratujące życie (wlew prostaglandyny PGE1) prowadzi szpital, więc liczy się szybki transport.</div>
+<div class="zrm"><b class="t">W ZRM</b><ul><li>ABCDE, SpO₂ ręka + stopa, tętno ramienne i udowe, glikemia (noworodek szybko ma hipoglikemię), ochrona przed wychłodzeniem.</li><li>Tlen podawaj ostrożnie: przy podejrzeniu wady przewodozależnej wysoki tlen może przyspieszyć zamykanie przewodu. Docelowa saturacja jest niższa niż u zdrowego dziecka – ustal ją z lekarzem lub z ośrodkiem docelowym.</li><li>Dostęp naczyniowy (iv/io), płyny tylko ostrożnie, przy wstrząsie wg ERC PLS (bolus 10 ml/kg i ponowna ocena).</li><li>Wczesne powiadomienie szpitala z oddziałem intensywnej terapii noworodka / kardiologii dziecięcej.</li></ul></div>
+</div></section>
+
+<!-- 6 -->
+<section class="sec" id="tof" style="--k:#5a189a">
+<header><h2>Napad anoksemiczny (tetralogia Fallota)</h2><span class="what">Płacz, karmienie, defekacja → nagła sinica</span></header>
+<div class="in">
+<div class="cols">
+<div class="box r"><b class="t">Co się dzieje</b>Płacz lub wysiłek obniża opór w krążeniu dużym. Więcej krwi odtlenowanej przechodzi przez VSD do aorty, a do płuc dociera jej mniej. Dziecko sinieje, oddycha szybko, jest niespokojne, może stracić przytomność.</div>
+<div class="box g"><b class="t">Dlaczego kucanie pomaga</b>Pozycja kuczna lub kolanowo-łokciowa (u niemowlęcia: kolana przyciśnięte do klatki) podnosi opór systemowy. Przeciek się zmniejsza i więcej krwi trafia do płuc. Starsze dzieci z ToF same kucają po wysiłku.</div>
+</div>
+<div class="zrm"><b class="t">W ZRM – kolejność</b><ol><li>Uspokój dziecko, niech zostanie na rękach rodzica (płacz nasila napad).</li><li>Ułóż kolana do klatki piersiowej.</li><li>Tlen.</li><li>Monitoruj SpO₂ i stan świadomości. Przy utracie przytomności ABCDE, wsparcie oddechu.</li><li>Leki (np. opioid, płyny) tylko wg procedur i decyzji lekarza. Szybki transport do kardiologii dziecięcej.</li></ol></div>
+</div></section>
+
+<!-- 7 -->
+<section class="sec" id="odw" style="--k:#e85d04">
+<header><h2>Biegunka i odwodnienie u dziecka</h2><span class="what">Ocena nawodnienia to najważniejszy element</span></header>
+<div class="in">
+<div class="scroll"><table class="odwt"><thead><tr><th>Cecha</th><th style="background:#2b9348">🟢 Bez / lekkie</th><th style="background:#e9a400">🟡 Umiarkowane</th><th style="background:#d62828">🔴 Ciężkie</th></tr></thead><tbody>
+<tr><td><b>Stan ogólny</b></td><td>prawidłowy</td><td>drażliwe, niespokojne</td><td>apatyczne, senne</td></tr>
+<tr><td><b>Śluzówki</b></td><td>wilgotne</td><td>suche</td><td>bardzo suche</td></tr>
+<tr><td><b>Oczy</b></td><td>prawidłowe</td><td>zapadnięte</td><td>wyraźnie zapadnięte</td></tr>
+<tr><td><b>Ciemiączko</b></td><td>prawidłowe</td><td>zapadnięte</td><td>wyraźnie zapadnięte</td></tr>
+<tr><td><b>Fałd skórny</b></td><td>wraca od razu</td><td>wraca wolno</td><td>wraca bardzo wolno</td></tr>
+<tr><td><b>Tętno / oddech</b></td><td>norma</td><td>tachykardia</td><td>tachykardia, tachypnoe</td></tr>
+<tr><td><b>CRT</b></td><td>&lt; 2 s</td><td>ok. 2 s</td><td>&gt; 2 s</td></tr>
+<tr><td><b>RR</b></td><td>norma</td><td>norma</td><td>obniżone = późny objaw!</td></tr>
+<tr><td><b>Diureza</b></td><td>norma</td><td>mniej mokrych pieluch</td><td>bardzo mało lub brak</td></tr>
+</tbody></table></div>
+<div class="f">% odwodnienia = (masa przed chorobą − masa teraz) ÷ masa przed chorobą × 100<br>Przykład: 10 kg → 9,3 kg: (10 − 9,3) ÷ 10 × 100 = <b>7%</b></div>
+<h3>Zapotrzebowanie płynowe dobowe (wzór 100/50/20)</h3>
+<div class="f">pierwsze 10 kg × 100 ml<br>kolejne 10 kg × 50 ml<br>każdy kg powyżej 20 kg × 20 ml<br>= ml na dobę (÷ 24 = ml/h)</div>
+<div class="box b">Przykład: dziecko 24 kg → 10×100 + 10×50 + 4×20 = 1000 + 500 + 80 = <b>1580 ml/dobę</b> ≈ <b>66 ml/h</b>.</div>
+<div class="cols" style="margin-top:10px">
+<div class="box g"><b class="t">Co pomaga</b><ul><li>aktywne nawadnianie, najlepiej doustnie (doustny płyn nawadniający, małe porcje często)</li><li>kontrola gorączki</li><li>lek przeciwwymiotny (np. ondansetron), diosmektyt</li><li>wybrane probiotyki o udowodnionym działaniu (np. <i>S. boulardii</i>)</li></ul></div>
+<div class="box r"><b class="t">Czego nie dawać</b><ul><li>leków hamujących perystaltykę (loperamid)</li><li>węgla aktywnego</li><li>nifuroksazydu</li><li>antybiotyk tylko w wyjątkowych przypadkach</li></ul></div>
+</div>
+<div class="zrm"><b class="t">W ZRM</b><ul><li>Oceń ciężkość wg tabeli, zważ lub oszacuj masę, zmierz glikemię.</li><li>Ciężkie odwodnienie lub wstrząs: dostęp iv/io, bolus krystaloidu 10 ml/kg, ponowna ocena po każdym bolusie (ERC PLS).</li><li>Krwista biegunka + bladość + mało moczu → myśl o HUS (niżej).</li></ul></div>
+</div></section>
+
+<!-- 8 calc -->
+<section class="sec" id="calc" style="--k:#1d4e89">
+<header><h2>Kalkulator: płyny i diureza dziecka</h2><span class="what">Wpisz masę ciała</span></header>
+<div class="in">
+<div class="calc"><label for="kg">Masa ciała:</label><input id="kg" type="number" min="1" max="80" step="0.5" value="12"> kg
+<div class="out" id="out"></div></div>
+<p style="font-size:13px;color:var(--mute)">Wyniki to obliczenia z wzorów, które pomagają się uczyć. W praktyce obowiązują procedury i decyzja lekarza.</p>
+</div></section>
+
+<!-- 9 -->
+<section class="sec" id="nerki" style="--k:#2b9348">
+<header><h2>Nerki u dziecka: ZUM, zespoły nerczycowy i nefrytyczny, AKI, HUS</h2><span class="what">Obrzęki, nadciśnienie, mało moczu, krwiomocz</span></header>
+<div class="in">
+<h3>Zakażenie układu moczowego (ZUM)</h3>
+<div class="cols">
+<div class="box y"><b class="t">Niemowlę i małe dziecko</b>Objawy nieswoiste: gorączka bez ogniska, brak łaknienia, wymioty, biegunka, ból brzucha, drażliwość, słaby przyrost masy ciała.<br><b>Gorączkujące niemowlę bez przyczyny = pomyśl o moczu.</b></div>
+<div class="box b"><b class="t">Starsze dziecko</b>Pieczenie przy oddawaniu moczu, parcie, częstomocz, moczenie się. Wysoka gorączka, ból w okolicy lędźwi, dodatni objaw Goldflama i ciężki stan = odmiedniczkowe zapalenie nerek.</div>
+</div>
+<div class="f">Bakteriomocz znamienny: ≥ 10⁵ CFU/ml ze środkowego strumienia · ≥ 10³ CFU/ml z cewnika</div>
+<p style="font-size:14px">Częściej chorują dziewczynki (krótsza cewka). Nawroty najczęściej w pierwszym roku życia.</p>
+<h3>Zespół nerczycowy czy nefrytyczny?</h3>
+<div class="scroll"><table><thead><tr><th></th><th style="background:#457b9d">Nerczycowy</th><th style="background:#c1121f">Nefrytyczny</th></tr></thead><tbody>
+<tr><td><b>Mocz</b></td><td>duży białkomocz (&gt; 50 mg/kg/dobę)</td><td>krwinkomocz, wałeczki erytrocytarne, mniejszy białkomocz</td></tr>
+<tr><td><b>Krew</b></td><td>niskie albuminy, wysokie lipidy</td><td>mocznik/kreatynina mogą rosnąć</td></tr>
+<tr><td><b>Obrzęki</b></td><td>duże (powieki, nogi, brzuch)</td><td>umiarkowane</td></tr>
+<tr><td><b>RR</b></td><td>zwykle norma</td><td><b>nadciśnienie</b></td></tr>
+<tr><td><b>Diureza</b></td><td>może być zmniejszona</td><td>skąpomocz</td></tr>
+<tr><td><b>Typowo u dziecka</b></td><td>„submikroskopowe” KZN, dobrze reaguje na steroidy</td><td>1–3 tygodnie po anginie, płonicy lub róży (paciorkowiec)</td></tr>
+<tr><td><b>Ryzyko</b></td><td>zakrzepica, infekcje</td><td>przewodnienie, hiperkaliemia</td></tr>
+</tbody></table></div>
+<h3>Ostre uszkodzenie nerek (AKI) – kryteria</h3>
+<div class="cols">
+<div class="box r"><b class="t">Wystarczy jedno</b><ul><li>kreatynina wzrosła o ≥ 0,3 mg/dl (≥ 26 µmol/l) w ciągu 48 h</li><li>kreatynina ≥ 1,5 × wartość wyjściowa w ciągu 7 dni</li><li><b>diureza &lt; 0,5 ml/kg/h przez ≥ 6 h</b> ← to możesz policzyć w karetce</li></ul></div>
+<div class="box b"><b class="t">Skąd AKI u dziecka</b><ul><li><b>przednerkowe (ok. 70%)</b>: odwodnienie (biegunka, gorączka), wstrząs, sepsa</li><li><b>nerkowe (ok. 20%)</b>: KZN, HUS, leki nefrotoksyczne</li><li><b>zanerkowe (ok. 10%)</b>: kamica, wady, niedrożny cewnik</li></ul></div>
+</div>
+<div class="f">Próg AKI = masa × 0,5 ml × 6 h<br>Przykład: 10 kg → 10 × 0,5 × 6 = <b>30 ml</b>. Mniej niż 30 ml moczu w 6 h = kryterium AKI.</div>
+<h3>Zespół hemolityczno-mocznicowy (HUS)</h3>
+<div class="fig"><svg viewBox="0 0 620 160" font-family="system-ui,Arial" font-size="14">
+<rect x="10" y="10" width="600" height="34" rx="8" fill="#b5651d"/><text x="310" y="32" text-anchor="middle" fill="#fff" font-weight="700">Kilka dni wcześniej: krwista biegunka, ból brzucha, wymioty (E. coli O157:H7, toksyna Shiga)</text>
+<path d="M310 46 V62" stroke="#5b6b82" stroke-width="3"/>
+<rect x="10" y="66" width="190" height="80" rx="10" fill="#d62828"/><text x="105" y="96" text-anchor="middle" fill="#fff" font-weight="700">Niedokrwistość</text><text x="105" y="118" text-anchor="middle" fill="#fff" font-size="12">hemolityczna: bladość,</text><text x="105" y="134" text-anchor="middle" fill="#fff" font-size="12">osłabienie</text>
+<rect x="215" y="66" width="190" height="80" rx="10" fill="#8e5bd6"/><text x="310" y="96" text-anchor="middle" fill="#fff" font-weight="700">Małopłytkowość</text><text x="310" y="118" text-anchor="middle" fill="#fff" font-size="12">siniaki, wybroczyny,</text><text x="310" y="134" text-anchor="middle" fill="#fff" font-size="12">krwawienia</text>
+<rect x="420" y="66" width="190" height="80" rx="10" fill="#1d4e89"/><text x="515" y="96" text-anchor="middle" fill="#fff" font-weight="700">AKI</text><text x="515" y="118" text-anchor="middle" fill="#fff" font-size="12">skąpomocz, obrzęki,</text><text x="515" y="134" text-anchor="middle" fill="#fff" font-size="12">nadciśnienie</text>
+</svg><div class="cap">Triada HUS. Najczęściej dzieci w wieku 1–4 lat.</div></div>
+<div class="zrm"><b class="t">W ZRM</b><ul><li>Dziecko po krwistej biegunce: blade, osłabione, z siniakami, mało siusia → podejrzenie HUS, transport do szpitala z nefrologią dziecięcą.</li><li>Ocena nawodnienia, RR, glikemia, EKG (hiperkaliemia przy AKI).</li><li>Leczenie jest wspomagające (płyny, w szpitalu dializa i przetoczenia).</li></ul></div>
+<p style="font-size:14px"><b>Przewlekła choroba nerek</b> to nieprawidłowości trwające &gt; 3 miesiące, stadia G1–G5 wg eGFR (G5 &lt; 15 = schyłkowa). <b>Zespół Alporta</b>: dziedziczny, krwiomocz + niedosłuch + zmiany w oczach, częściej ciężki u chłopców.</p>
+</div></section>
+
+<!-- 10 -->
+<section class="sec" id="brzuch" style="--k:#b5651d">
+<header><h2>Brzuch niemowlęcia i dziecka</h2><span class="what">Kolka, zaparcia, Hirschsprung, żółtaczka, celiakia</span></header>
+<div class="in">
+<div class="cols">
+<div class="box g"><b class="t">Kolka niemowlęca – reguła 3</b>Nieutulony płacz &gt; 3 h dziennie, &gt; 3 dni w tygodniu, przez &gt; 3 tygodnie, zwykle w 2.–4. miesiącu. Podkurczanie nóżek, wzdęty brzuch. <b>Poza napadami dziecko jest zdrowe i dobrze się rozwija.</b><br>Postępowanie: uspokojenie rodziców, noszenie, kołysanie, masaż brzuszka.</div>
+<div class="box r"><b class="t">To NIE jest kolka, gdy</b><ul><li>gorączka, wymioty (zwłaszcza zielone), krew w stolcu</li><li>dziecko jest apatyczne, źle wygląda między napadami</li><li>brzuch twardy, wzdęty, bolesny</li><li>słaby przyrost masy ciała</li></ul></div>
+</div>
+<h3>Zaparcia – czerwone flagi</h3>
+<div class="box r"><ul><li>zaparcia od urodzenia</li><li><b>brak smółki &gt; 48 h po porodzie</b></li><li>wymioty, utrata masy ciała, słaby przyrost</li><li>krew w stolcu</li></ul>Ponad 90% zaparć u dzieci to zaparcia czynnościowe (wstrzymywanie, bolesna defekacja, trening czystości, stres).</div>
+<div class="cols" style="margin-top:10px">
+<div class="box p"><b class="t">Choroba Hirschsprunga</b>Wrodzony brak zwojów nerwowych w końcowym odcinku jelita grubego → czynnościowa niedrożność. Częściej u chłopców.<br>Noworodek: brak smółki, wzdęcie, <b>wymioty żółciowe</b>. Starsze dziecko: przewlekłe zaparcia od urodzenia.</div>
+<div class="box y"><b class="t">Atrezja dróg żółciowych</b>2.–6. tydzień życia: przedłużająca się żółtaczka + odbarwiony (jasny) stolec + ciemny mocz. Pilna diagnostyka – czas operacji ma znaczenie.</div>
+</div>
+<div class="alarm">Zielone (żółciowe) wymioty u noworodka lub niemowlęcia = niedrożność do wykluczenia. Transport do szpitala z chirurgią dziecięcą.</div>
+<p style="font-size:14px"><b>Celiakia</b>: przewlekła choroba z nietolerancji glutenu (pszenica, żyto, jęczmień). Przewlekła biegunka, wzdęcia, słaby przyrost, niedobory. W ZRM rzadko nagła, ale tłumaczy przewlekłą biegunkę i niedożywienie. Biegunka trwająca dłużej niż 30 dni to biegunka przewlekła, która wymaga diagnostyki.</p>
+</div></section>
+
+<!-- 11 quiz -->
+<section class="sec" id="quiz" style="--k:#0b1f3a">
+<header><h2>Quiz – sprawdź się</h2><span class="what" id="score">0 / 0</span></header>
+<div class="in" id="qz"></div></section>
+
+<div class="note"><b>Materiał edukacyjny.</b> Opracowanie własne na podstawie zajęć z pediatrii, wytycznych ERC 2025 (PLS) i podręczników pediatrii. W pracy obowiązują procedury, ChPL i decyzja lekarza. Treść wymaga weryfikacji przez osobę uprawnioną.</div>
+</main>
+<footer><div class="w"><a href="/">ratownikmedyczny.online</a> · <a href="leki-obliczenia.html">Leki i obliczenia u dzieci</a> · <a href="neurologia.html">Neurologia</a> · <a href="objawy-brzuszne.html">Objawy brzuszne</a> · <a href="egzamin.html">Egzamin próbny</a></div></footer>
+<script>
+(function(){
+const i=document.getElementById('kg'),o=document.getElementById('out');
+function f(n){return n.toLocaleString('pl-PL',{maximumFractionDigits:1})}
+function run(){let m=parseFloat(i.value);if(!(m>0)){o.innerHTML='';return}
+let d=Math.min(m,10)*100+Math.max(Math.min(m,20)-10,0)*50+Math.max(m-20,0)*20;
+o.innerHTML=`<div>Zapotrzebowanie dobowe<b>${f(d)} ml</b>${f(d/24)} ml/h</div>
+<div>Bolus płynów przy wstrząsie (10 ml/kg)<b>${f(m*10)} ml</b>potem ponowna ocena</div>
+<div>Próg AKI (0,5 ml/kg/h × 6 h)<b>${f(m*3)} ml</b>mniej moczu w 6 h = kryterium</div>
+<div>Diureza prawidłowa ok. 1 ml/kg/h<b>${f(m)} ml/h</b>dla orientacji</div>`}
+i.addEventListener('input',run);run();
+const Q=[
+['Gdzie zakładasz czujniki w przesiewowym teście pulsoksymetrycznym?',['Lewa ręka i lewa stopa','Prawa ręka i stopa','Obie stopy','Płatek ucha i palec'],1,'Prawa ręka mierzy krew sprzed przewodu Botalla, stopa krew za nim.'],
+['Ręka 96%, stopa 92%. Wynik?',['Prawidłowy','Szara strefa, powtórz za 1–2 h','Dodatni – różnica > 3%','Nie da się ocenić'],2,'Różnica 4% przekracza 3%, więc test jest dodatni.'],
+['Noworodek w 2. dobie po wypisie, nagle blady, zimny, słabe tętno na udowych. Myślisz o:',['Kolce niemowlęcej','Wadzie przewodozależnej przepływu systemowego','Celiakii','Zakażeniu układu moczowego'],1,'Zamknięcie przewodu Botalla w 1.–3. dobie odcina krążenie systemowe (np. HLHS, krytyczna koarktacja).'],
+['Jaki lek w szpitalu utrzymuje drożny przewód Botalla?',['Ibuprofen','Prostaglandyna PGE1','Adenozyna','Furosemid'],1,'PGE1 utrzymuje drożność. Ibuprofen i indometacyna robią odwrotnie – zamykają PDA u wcześniaków.'],
+['Dziecko z tetralogią Fallota podczas płaczu robi się sine. Pierwszy ruch:',['Ułożenie na plecach z uniesionymi nogami do góry i płasko','Uspokojenie i kolana do klatki piersiowej, tlen','Natychmiastowa intubacja','Podanie płynów 20 ml/kg bez oceny'],1,'Pozycja kolanowo-łokciowa podnosi opór systemowy i zmniejsza przeciek prawo-lewy.'],
+['Wysokie RR na rękach i słabe tętno na tętnicach udowych sugeruje:',['VSD','ASD','Koarktację aorty','Kolkę'],2,'Zwężenie aorty za odejściem naczyń do kończyn górnych.'],
+['Dziecko 30 kg. Dobowe zapotrzebowanie płynowe wg 100/50/20 wynosi:',['1500 ml','1700 ml','2000 ml','3000 ml'],1,'10×100 + 10×50 + 10×20 = 1000 + 500 + 200 = 1700 ml.'],
+['Czego NIE stosujemy w ostrej biegunce infekcyjnej u dziecka?',['Doustnego płynu nawadniającego','Ondansetronu','Loperamidu','Diosmektytu'],2,'Leki hamujące perystaltykę (loperamid) są przeciwwskazane.'],
+['Dziecko 12 kg oddało 25 ml moczu w ciągu 6 h. To:',['Norma','Kryterium AKI (< 0,5 ml/kg/h)','Wielomocz','Za mało danych'],1,'Próg = 12 × 0,5 × 6 = 36 ml. 25 ml to mniej, więc kryterium AKI spełnione.'],
+['Triada HUS to:',['Gorączka, wysypka, kaszel','Niedokrwistość hemolityczna, małopłytkowość, AKI','Białkomocz, obrzęki, hiperlipidemia','Żółtaczka, odbarwiony stolec, ciemny mocz'],1,'Typowo po krwistej biegunce wywołanej E. coli O157:H7.'],
+['Obrzęki, nadciśnienie i krwinkomocz 2 tygodnie po anginie to najpewniej:',['Zespół nerczycowy','Zespół nefrytyczny (poinfekcyjne KZN)','ZUM','Celiakia'],1,'Poinfekcyjne KZN po paciorkowcu – nadciśnienie i krwinkomocz to cechy nefrytyczne.'],
+['Bakteriomocz znamienny w moczu ze środkowego strumienia to:',['≥ 10² CFU/ml','≥ 10³ CFU/ml','≥ 10⁵ CFU/ml','Każda ilość bakterii'],2,'10⁵ ze środkowego strumienia, 10³ z cewnika.'],
+['Reguła 3 w kolce niemowlęcej:',['3 wymioty, 3 stolce, 3 dni','> 3 h dziennie, > 3 dni w tygodniu, > 3 tygodnie','Gorączka > 3 dni','3. miesiąc życia i 3 kg przyrostu'],1,'Między napadami dziecko jest zdrowe i dobrze się rozwija.'],
+['Noworodek bez smółki od 60 h, wzdęty, wymiotuje na zielono. Myślisz o:',['Kolce','Chorobie Hirschsprunga / niedrożności','Zaparciach czynnościowych','Celiakii'],1,'Brak smółki > 48 h i żółciowe wymioty to czerwone flagi.'],
+['Niemowlę 6 tyg.: przedłużająca się żółtaczka, jasny stolec, ciemny mocz:',['Fizjologiczna żółtaczka','Atrezja dróg żółciowych – pilna diagnostyka','Kolka','ZUM'],1,'Klasyczna triada cholestazy. Czas do operacji ma znaczenie.']];
+const z=document.getElementById('qz'),sc=document.getElementById('score');let ok=0,dn=0;
+Q.forEach((q,n)=>{const d=document.createElement('div');d.className='q';d.innerHTML='<p>'+(n+1)+'. '+q[0]+'</p>';
+q[1].forEach((a,k)=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');dn++;
+if(k===q[2]){b.classList.add('ok');ok++}else{b.classList.add('no');d.querySelectorAll('button')[q[2]].classList.add('ok')}sc.textContent=ok+' / '+dn+(dn===Q.length?' – koniec':'')};d.appendChild(b)});
+const e=document.createElement('div');e.className='ex';e.textContent='💡 '+q[3];d.appendChild(e);z.appendChild(d)});
+sc.textContent='0 / '+0;
+})();
+</script>
+</body>
+</html>
