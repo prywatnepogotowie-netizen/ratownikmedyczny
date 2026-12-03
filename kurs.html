@@ -169,7 +169,7 @@ function start(id){
       h='<div class="hd" style="--c:#0b1f3a" data-e="❓"><small>❓ Quiz · pytanie '+k+' z '+N+'</small><h2>Sprawdź, co zapamiętałeś</h2></div><div class="qq">'+esc(q.q)+'</div>'+
         q.o.map((o,j)=>'<button class="op" type="button" data-j="'+j+'" style="animation-delay:'+(j*70)+'ms">'+esc(o)+'</button>').join('')+'<div id="ex"></div>';
     } else if(s.t==='lock'){
-      h='<div class="lock"><div style="font-size:54px">🔒</div><h2>Kurs w pakiecie Pro</h2><p>12 pierwszych leków jest za darmo. Pełny dostęp do wszystkich kursów, kart i egzaminów: 99 zł za rok.</p><a href="cennik.html">Zobacz pakiet Pro</a></div>';
+      h='<div class="lock"><div style="font-size:54px">🔒</div><h2>Kurs w pakiecie Pro</h2><p>12 pierwszych leków jest za darmo. Pełny dostęp do wszystkich kursów, kart i egzaminów: 14,99 zł miesięcznie albo 99 zł za rok (cena startowa).</p><a href="cennik.html">Zobacz pakiet Pro</a></div>';
     } else {
       const N=S.filter(x=>x.t==='q').length,p=N?Math.round(score/N*100):100,nx=nextId();
       h='<div class="end"><div style="font-size:46px">'+(p>=80?'🏆':p>=50?'👍':'📖')+'</div><h2>'+(p>=80?'Świetnie!':p>=50?'Dobrze, jeszcze trochę!':'Warto powtórzyć')+'</h2>'+(N?'<div class="ring" style="--p:'+p+'"><b>'+score+'/'+N+'</b></div>':'')+
@@ -222,5 +222,4 @@ function monitor(){
 }
 function lenAt(pl,x){const pts=pl.points;let l=0;for(let i=1;i<pts.numberOfItems;i++){const a=pts.getItem(i-1),b=pts.getItem(i);if(b.x>x)break;l+=Math.hypot(b.x-a.x,b.y-a.y)}return l}
 </script>
-<div class="rmfirma" style="background:#0b1f3a;color:#c9d3e6;font:14px/1.7 system-ui,sans-serif;text-align:center;padding:14px 16px 18px"><b style="color:#fff">MedKrak Sp. z o.o.</b> · ul. Ujastek 1, 31-752 Kraków · NIP 9452286086 · KRS 0001083404<br>tel. <a href="tel:+48536465050" style="color:#fff">536 465 050</a> · e-mail <a href="mailto:biuro@medkrak.pl" style="color:#fff">biuro@medkrak.pl</a><br><a href="/kontakt.html" style="color:#fff">Dane kontaktowe</a> · <a href="/regulamin.html" style="color:#fff">Regulamin</a> · <a href="/prywatnosc.html" style="color:#fff">Polityka prywatności</a> · <a href="/cennik.html" style="color:#fff">Cennik</a></div>
 </body></html>

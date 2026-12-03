@@ -42,7 +42,7 @@ footer{background:var(--navy);color:#cbd5e1;padding:22px 0;margin-top:30px;font-
 <div class="acc" id="in" hidden>
  <h2>Jesteś zalogowany</h2><p id="em2"></p>
  <div class="st" id="st">Sprawdzam dostęp…</div>
- <a class="btn red" id="buy" href="cennik.html">Kup dostęp Pro – 99 zł / rok</a>
+ <a class="btn red" id="buy" href="cennik.html">Kup dostęp Pro – od 14,99 zł</a>
  <p class="sm" style="margin-top:14px">Masz kod dostępu?</p>
  <form id="cf2"><input id="code2" placeholder="RM-XXXX-XXXX" autocomplete="off" style="text-transform:uppercase"><button class="btn" type="submit">Aktywuj kod</button></form>
  <div class="msg" id="cm"></div>
@@ -76,5 +76,4 @@ $('lf2').onsubmit=async e=>{e.preventDefault();$('lm').className='msg';$('lm').t
 $('cf2').onsubmit=async e=>{e.preventDefault();try{await RM.redeem($('code2').value);$('cm').className='msg ok';$('cm').textContent='✅ Kod aktywny.';show()}catch(x){$('cm').className='msg er';$('cm').textContent=x.message}};
 $('out').onclick=()=>RM.logout();
 show();
-</script><div class="rmfirma" style="background:#0b1f3a;color:#c9d3e6;font:14px/1.7 system-ui,sans-serif;text-align:center;padding:14px 16px 18px"><b style="color:#fff">MedKrak Sp. z o.o.</b> · ul. Ujastek 1, 31-752 Kraków · NIP 9452286086 · KRS 0001083404<br>tel. <a href="tel:+48536465050" style="color:#fff">536 465 050</a> · e-mail <a href="mailto:biuro@medkrak.pl" style="color:#fff">biuro@medkrak.pl</a><br><a href="/kontakt.html" style="color:#fff">Dane kontaktowe</a> · <a href="/regulamin.html" style="color:#fff">Regulamin</a> · <a href="/prywatnosc.html" style="color:#fff">Polityka prywatności</a> · <a href="/cennik.html" style="color:#fff">Cennik</a></div>
-</body></html>
+</script></body></html>
