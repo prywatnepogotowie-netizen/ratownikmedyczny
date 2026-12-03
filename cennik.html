@@ -112,7 +112,7 @@ footer{background:var(--navy);color:#cbd5e1;padding:22px 0;margin-top:30px;font-
 </div>
 </div>
 
-<footer><div class="w">ratownikmedyczny.online · MedKrak sp. z o.o., ul. Ujastek 1, 31-752 Kraków · NIP 9452286086 · KRS 0001083404 · <a href="regulamin.html">Regulamin</a> · <a href="prywatnosc.html">Polityka prywatności</a> · <a href="mailto:biuro@medkrak.pl">biuro@medkrak.pl</a></div></footer>
+<footer><div class="w"></footer>
 
 <script>
 document.addEventListener('DOMContentLoaded',async()=>{
@@ -134,7 +134,7 @@ const C=RM_CFG,st=document.getElementById('st'),buy=document.getElementById('buy
   document.getElementById('loginbox').style.display=(e||!C.supabaseUrl)?'none':'';
  }
  if(C.payments&&C.supabaseUrl){buy.href='#konto';buy.onclick=async ev=>{ev.preventDefault();const m=document.getElementById('bmsg');if(!document.getElementById('zgoda').checked){m.textContent='Zaznacz zgodę powyżej, aby przejść do płatności.';return}m.textContent='Łączę z Przelewy24…';const inv=fvData();if(inv.err){m.textContent=inv.err;document.getElementById('fv').open=true;return}try{await RM.buy(inv)}catch(x){m.textContent=x.message;document.getElementById('konto').scrollIntoView({behavior:'smooth'})}}}
- else{buy.textContent='Płatności wkrótce – teraz Pro gratis';buy.href='egzamin.html';document.getElementById('fv').hidden=true;}
+ else{buy.href='#konto';buy.onclick=ev=>{ev.preventDefault();const m=document.getElementById('bmsg');if(!document.getElementById('zgoda').checked){m.textContent='Zaznacz akceptację regulaminu powyżej, aby przejść do płatności.';return}const inv=fvData();if(inv.err){m.textContent=inv.err;document.getElementById('fv').open=true;return}m.innerHTML='Bramka płatności Przelewy24 jest właśnie uruchamiana. Aby kupić Pro już teraz, napisz na <a href="mailto:biuro@medkrak.pl">biuro@medkrak.pl</a> lub zadzwoń <a href="tel:+48536465050">536 465 050</a> – wyślemy link do płatności.'}}
  if(location.search.includes('platnosc=ok'))st.insertAdjacentHTML('beforebegin','<p class="status ok">✓ Dziękujemy! Płatność jest przetwarzana. Pro włączy się w ciągu kilku minut, odśwież stronę.</p>');
  document.getElementById('cf').onsubmit=async ev=>{ev.preventDefault();const m=document.getElementById('cmsg');try{await RM.redeem(document.getElementById('code').value);m.textContent='✓ Dostęp Pro aktywny na tym urządzeniu przez 365 dni.';show()}catch(x){m.textContent=x.message}};
  document.getElementById('lf').onsubmit=async ev=>{ev.preventDefault();const m=document.getElementById('msg');
@@ -142,5 +142,6 @@ const C=RM_CFG,st=document.getElementById('st'),buy=document.getElementById('buy
  show();
 });
 </script>
+<div class="rmfirma" style="background:#0b1f3a;color:#c9d3e6;font:14px/1.7 system-ui,sans-serif;text-align:center;padding:14px 16px 18px"><b style="color:#fff">MedKrak Sp. z o.o.</b> · ul. Ujastek 1, 31-752 Kraków · NIP 9452286086 · KRS 0001083404<br>tel. <a href="tel:+48536465050" style="color:#fff">536 465 050</a> · e-mail <a href="mailto:biuro@medkrak.pl" style="color:#fff">biuro@medkrak.pl</a><br><a href="/kontakt.html" style="color:#fff">Dane kontaktowe</a> · <a href="/regulamin.html" style="color:#fff">Regulamin</a> · <a href="/prywatnosc.html" style="color:#fff">Polityka prywatności</a> · <a href="/cennik.html" style="color:#fff">Cennik</a></div>
 </body>
 </html>

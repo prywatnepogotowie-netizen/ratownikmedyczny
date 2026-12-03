@@ -72,4 +72,5 @@ const b=document.getElementById('dlb');b.innerHTML=o;const dl=document.getElemen
 document.addEventListener('click',ev=>{const a=ev.target.closest('a[data-lek]');if(!a||a.getAttribute('href')==='cennik.html')return;ev.preventDefault();lekOpen(a.dataset.lek)});
 if(location.hash.startsWith('#lek-'))addEventListener('load',()=>lekOpen(location.hash.slice(5)));
 </script>
+<div class="rmfirma" style="background:#0b1f3a;color:#c9d3e6;font:14px/1.7 system-ui,sans-serif;text-align:center;padding:14px 16px 18px"><b style="color:#fff">MedKrak Sp. z o.o.</b> · ul. Ujastek 1, 31-752 Kraków · NIP 9452286086 · KRS 0001083404<br>tel. <a href="tel:+48536465050" style="color:#fff">536 465 050</a> · e-mail <a href="mailto:biuro@medkrak.pl" style="color:#fff">biuro@medkrak.pl</a><br><a href="/kontakt.html" style="color:#fff">Dane kontaktowe</a> · <a href="/regulamin.html" style="color:#fff">Regulamin</a> · <a href="/prywatnosc.html" style="color:#fff">Polityka prywatności</a> · <a href="/cennik.html" style="color:#fff">Cennik</a></div>
 </body></html>
