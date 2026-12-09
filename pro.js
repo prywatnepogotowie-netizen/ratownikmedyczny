@@ -4,7 +4,7 @@
 window.RM_CFG = {
   supabaseUrl: 'https://djysqborsvrfdjgjbehm.supabase.co',
   supabaseKey: 'sb_publishable_UpzGJUWwaK7l8_hrQVTT0Q_WAn2DDtt',
-  payments: false,          // true = przycisk Kup łączy z Przelewy24 (funkcja Supabase "p24")
+  payments: true,           // true = przycisk Kup łączy z Przelewy24 (funkcja Supabase "p24")
   enforce: false,
   price: '99 zł / rok',
   // kody dostępu (zapisany tylko skrót SHA-256, nie sam kod)
