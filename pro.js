@@ -33,10 +33,16 @@ window.RM_CFG = {
   };
   // zakup: rejestracja transakcji w Przelewy24 i przejście do płatności
   RM.buy = async (inv) => {
+    inv = inv || {};
     const t = get('rm_token');
-    if (!t) throw new Error('Najpierw zaloguj się adresem e-mail (niżej). Na ten adres włączymy Pro.');
-    const r = await fetch(C.supabaseUrl + '/functions/v1/p24?a=register', { method: 'POST',
-      headers: { apikey: C.supabaseKey, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify(inv || {}) });
+    if (!t) {
+      const em = String(inv.email || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) throw new Error('Podaj swój adres e-mail – na niego włączymy Pro i wyślemy fakturę.');
+      set('rm_buy_email', em.toLowerCase());
+    }
+    const h = { apikey: C.supabaseKey, 'Content-Type': 'application/json' };
+    if (t) h.Authorization = 'Bearer ' + t;
+    const r = await fetch(C.supabaseUrl + '/functions/v1/p24?a=register', { method: 'POST', headers: h, body: JSON.stringify(inv) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok || !d.url) throw new Error(d.error || 'Nie udało się rozpocząć płatności. Spróbuj za chwilę.');
     location.href = d.url;
