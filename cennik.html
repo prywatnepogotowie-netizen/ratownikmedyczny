@@ -72,7 +72,7 @@ footer{background:var(--navy);color:#cbd5e1;padding:22px 0;margin-top:30px;font-
   </div><details class="fv" id="fv" open><summary>🧾 Dane do faktury</summary>
    <div class="fvtyp"><label><input type="radio" name="fvt" value="osoba" checked> Osoba prywatna</label><label><input type="radio" name="fvt" value="firma"> Firma (z NIP)</label></div>
    <div data-fv="osoba"><input id="fv_imie" placeholder="Imię" autocomplete="given-name"><input id="fv_nazwisko" placeholder="Nazwisko" autocomplete="family-name"></div>
-   <div data-fv="firma" hidden><input id="fv_nazwa" placeholder="Nazwa firmy" autocomplete="organization"><input id="fv_nip" placeholder="NIP (10 cyfr)" inputmode="numeric"><input id="fv_ulica" placeholder="Ulica i numer" autocomplete="address-line1"><div style="display:flex;gap:8px"><input id="fv_kod" placeholder="Kod" style="max-width:110px" autocomplete="postal-code"><input id="fv_miasto" placeholder="Miasto" autocomplete="address-level2"></div></div>
+   <div data-fv="firma" hidden><input id="fv_nip" placeholder="NIP (10 cyfr) – resztę uzupełnimy sami" inputmode="numeric"><small id="fv_info" style="display:block;margin:-4px 0 6px;font-size:13px"></small><input id="fv_nazwa" placeholder="Nazwa firmy" autocomplete="organization"><input id="fv_ulica" placeholder="Ulica i numer" autocomplete="address-line1"><div style="display:flex;gap:8px"><input id="fv_kod" placeholder="Kod" style="max-width:110px" autocomplete="postal-code"><input id="fv_miasto" placeholder="Miasto" autocomplete="address-level2"></div></div>
    <p class="note" style="margin:6px 0 0">Fakturę VAT wyślemy na adres e-mail, którym się logujesz.</p>
   </details>
   <label class="note" style="display:flex;gap:8px;align-items:flex-start;margin:0 0 10px;color:#14213d"><input type="checkbox" id="zgoda" style="margin-top:4px"> <span>Akceptuję <a href="regulamin.html">regulamin</a>. Żądam natychmiastowego dostępu do treści Pro i przyjmuję do wiadomości, że z chwilą jego udostępnienia tracę prawo odstąpienia od umowy.</span></label><a class="btn red" id="buy" href="#konto">Kup dostęp Pro – roczny 99 zł</a>
@@ -147,5 +147,8 @@ const C=RM_CFG,st=document.getElementById('st'),buy=document.getElementById('buy
  show();
 });
 </script>
+<script>document.getElementById('fv_nip').addEventListener('input',function(){var n=this.value.replace(/\D/g,""),i=document.getElementById('fv_info');if(n.length!==10){i.textContent="";return}i.textContent="⏳ Szukam firmy w białej liście VAT…";
+fetch("https://djysqborsvrfdjgjbehm.supabase.co/functions/v1/bystrzaki?a=nip&n="+n).then(function(r){return r.json()}).then(function(d){if(!d.ok){i.textContent="Nie znaleźliśmy firmy – wpisz dane ręcznie.";return}
+['nazwa','ulica','kod','miasto'].forEach(function(k){document.getElementById('fv_'+k).value=d[k]});i.textContent="✅ Dane pobrane z białej listy VAT – sprawdź i ewentualnie popraw."}).catch(function(){i.textContent=""})});</script>
 </body>
 </html>
