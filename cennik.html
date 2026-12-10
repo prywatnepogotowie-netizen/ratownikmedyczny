@@ -174,10 +174,12 @@ document.addEventListener('DOMContentLoaded',function(){var i=document.getElemen
  document.querySelectorAll('input[name=plan]').forEach(function(r){r.addEventListener('change',function(){i.value.trim()?check():upd()})});
  if(i.value)setTimeout(check,300)})})();</script>
 <script>(function(){var q=new URLSearchParams(location.search),s=q.get('aktywuj')||q.get('s');if(!s||!/^[0-9a-f-]{36}$/i.test(s))return;
-var F='https://djysqborsvrfdjgjbehm.supabase.co/functions/v1/p24?a=status&s='+encodeURIComponent(s),n=0;
+var dv='';try{dv=localStorage.getItem('rm_dev')||'';if(!/^[a-z0-9]{16,40}$/.test(dv)){dv=Array.from(crypto.getRandomValues(new Uint8Array(12)),function(x){return ('0'+x.toString(16)).slice(-2)}).join('');localStorage.setItem('rm_dev',dv)}}catch(e){dv='x'+Date.now()+'abcdefgh'}
+var F='https://djysqborsvrfdjgjbehm.supabase.co/functions/v1/p24?a=status&s='+encodeURIComponent(s)+'&d='+dv,n=0;
 function box(h,c){var b=document.getElementById('aktbox');if(!b){b=document.createElement('div');b.id='aktbox';b.style.cssText='position:sticky;top:0;z-index:50;padding:14px 18px;font:600 16px/1.5 system-ui,sans-serif;text-align:center';document.body.prepend(b)}b.style.background=c;b.style.color='#fff';b.innerHTML=h}
 box('⏳ Sprawdzam płatność i włączam Pro na tym urządzeniu…','#0b1f3a');
 async function poll(){n++;try{var d=await (await fetch(F,{cache:'no-store'})).json();
+ if(d.paid&&d.limit){box('⚠️ Ten link aktywacyjny został już użyty na 3 urządzeniach. Zaloguj się niżej adresem e-mail, na który kupiono dostęp – wyślemy link logowania na ten adres.','#b3261e');return}
  if(d.paid&&d.pro_until){try{localStorage.setItem('rm_pro_until',String(Date.parse(d.pro_until)));localStorage.setItem('rm_email',d.email)}catch(e){}
   box('✅ Pro aktywne do '+new Date(d.pro_until).toLocaleDateString('pl-PL')+' na tym urządzeniu ('+d.email+'). <a href="/egzamin.html" style="color:#fff;text-decoration:underline">Zacznij naukę →</a>','#1b7a3d');
   if(window.history&&history.replaceState)history.replaceState(null,'','/cennik.html?aktywne=1');setTimeout(function(){location.reload()},2500);return}
