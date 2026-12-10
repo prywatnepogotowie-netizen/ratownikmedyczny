@@ -113,6 +113,9 @@ window.RM_CFG = {
 .rm-lock b{font-size:17px}.rm-lock span{font-size:14px;background:#e63946;color:#fff;padding:6px 14px;border-radius:999px;font-weight:700}
 .rm-bar{background:linear-gradient(90deg,#2a9d8f,#457b9d);color:#fff;text-align:center;font:600 14px/1.4 system-ui,sans-serif;padding:8px 12px}
 .rm-bar a{color:#fff}
+.rm-buybar{display:block;background:linear-gradient(90deg,#e63946,#b5172a);color:#fff!important;text-align:center;font:600 14px/1.4 system-ui,sans-serif;padding:9px 12px;text-decoration:none}
+.rm-buybar span{display:inline-block;background:#fff;color:#b5172a;border-radius:999px;padding:2px 10px;margin-left:6px;font-weight:800}
+.rm-buyfab{position:fixed;left:14px;bottom:14px;z-index:9998;background:#e63946;color:#fff!important;text-decoration:none;font:800 15px system-ui,sans-serif;padding:12px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(230,57,70,.45)}
 .rm-acc{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;background:#0b1f3a;color:#fff!important;text-decoration:none;font:700 14px system-ui,sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(11,31,58,.3)}
 .rm-acc b{background:linear-gradient(135deg,#f4a261,#e63946);padding:1px 6px;border-radius:6px;font-size:11px}
 body.playing .rm-acc{display:none}
@@ -143,6 +146,14 @@ body.playing .rm-acc{display:none}
   RM.hit();
 
   document.addEventListener('DOMContentLoaded', () => {
+    // pasek „Kup Pro” dla osób bez dostępu Pro (na każdej stronie oprócz cennika)
+    if (!RM.trial() && !RM.isPro() && !/cennik\.html/.test(location.pathname) && !document.body.dataset.nobar) {
+      const b = document.createElement('a'); b.href = '/cennik.html'; b.className = 'rm-buybar';
+      b.innerHTML = '⭐ <b>Odblokuj wszystko z Pro</b> – egzaminy próbne, scenariusze, 51 kart leków · od 14,99 zł <span>Kup Pro →</span>';
+      document.body.prepend(b);
+      const fl = document.createElement('a'); fl.href = '/cennik.html'; fl.className = 'rm-buyfab'; fl.textContent = '⭐ Kup Pro';
+      document.body.appendChild(fl);
+    }
     if (RM.trial() && !document.body.dataset.nobar) {
       const b = document.createElement('div'); b.className = 'rm-bar';
       b.innerHTML = '🎁 Okres próbny: treści <b>PRO</b> są teraz dostępne bezpłatnie. <a href="cennik.html">Zobacz, co obejmuje Pro →</a>';
