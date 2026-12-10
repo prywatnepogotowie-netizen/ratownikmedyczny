@@ -173,5 +173,17 @@ document.addEventListener('DOMContentLoaded',function(){var i=document.getElemen
  i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check()}});
  document.querySelectorAll('input[name=plan]').forEach(function(r){r.addEventListener('change',function(){i.value.trim()?check():upd()})});
  if(i.value)setTimeout(check,300)})})();</script>
+<script>(function(){var q=new URLSearchParams(location.search),s=q.get('aktywuj')||q.get('s');if(!s||!/^[0-9a-f-]{36}$/i.test(s))return;
+var F='https://djysqborsvrfdjgjbehm.supabase.co/functions/v1/p24?a=status&s='+encodeURIComponent(s),n=0;
+function box(h,c){var b=document.getElementById('aktbox');if(!b){b=document.createElement('div');b.id='aktbox';b.style.cssText='position:sticky;top:0;z-index:50;padding:14px 18px;font:600 16px/1.5 system-ui,sans-serif;text-align:center';document.body.prepend(b)}b.style.background=c;b.style.color='#fff';b.innerHTML=h}
+box('⏳ Sprawdzam płatność i włączam Pro na tym urządzeniu…','#0b1f3a');
+async function poll(){n++;try{var d=await (await fetch(F,{cache:'no-store'})).json();
+ if(d.paid&&d.pro_until){try{localStorage.setItem('rm_pro_until',String(Date.parse(d.pro_until)));localStorage.setItem('rm_email',d.email)}catch(e){}
+  box('✅ Pro aktywne do '+new Date(d.pro_until).toLocaleDateString('pl-PL')+' na tym urządzeniu ('+d.email+'). <a href="/egzamin.html" style="color:#fff;text-decoration:underline">Zacznij naukę →</a>','#1b7a3d');
+  if(window.history&&history.replaceState)history.replaceState(null,'','/cennik.html?aktywne=1');setTimeout(function(){location.reload()},2500);return}
+}catch(e){}
+ if(n<40)setTimeout(poll,3000);else box('Płatność jeszcze się przetwarza. Za kilka minut kliknij przycisk „Aktywuj Pro” z maila, który od nas dostaniesz.','#b3261e')}
+poll()})();
+if(location.search.indexOf('aktywne=1')>-1)document.addEventListener('DOMContentLoaded',function(){var u=+localStorage.getItem('rm_pro_until')||0;if(u>Date.now()){var b=document.createElement('div');b.style.cssText='background:#1b7a3d;color:#fff;padding:14px 18px;font:600 16px/1.5 system-ui,sans-serif;text-align:center';b.innerHTML='✅ Pro aktywne do '+new Date(u).toLocaleDateString('pl-PL')+'. <a href="/egzamin.html" style="color:#fff;text-decoration:underline">Zacznij naukę →</a>';document.body.prepend(b)}});</script>
 </body>
 </html>
