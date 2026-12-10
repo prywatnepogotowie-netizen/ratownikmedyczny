@@ -75,6 +75,7 @@ footer{background:var(--navy);color:#cbd5e1;padding:22px 0;margin-top:30px;font-
    <div data-fv="firma" hidden><input id="fv_nip" placeholder="NIP (10 cyfr) – resztę uzupełnimy sami" inputmode="numeric"><small id="fv_info" style="display:block;margin:-4px 0 6px;font-size:13px"></small><input id="fv_nazwa" placeholder="Nazwa firmy" autocomplete="organization"><input id="fv_ulica" placeholder="Ulica i numer" autocomplete="address-line1"><div style="display:flex;gap:8px"><input id="fv_kod" placeholder="Kod" style="max-width:110px" autocomplete="postal-code"><input id="fv_miasto" placeholder="Miasto" autocomplete="address-level2"></div></div>
    <p class="note" style="margin:6px 0 0">Fakturę VAT wyślemy na adres e-mail, którym się logujesz.</p>
   </details>
+  <div class="rabatbox" style="background:#fff6d6;border:2px dashed #f2b705;border-radius:12px;padding:12px 14px;margin:0 0 12px"><label for="rabat" style="font-weight:800;color:#14213d">🎟️ Masz kod rabatowy?</label><div style="display:flex;gap:8px;margin-top:6px"><input id="rabat" placeholder="np. STUDENT30" autocomplete="off" style="flex:1;min-width:0;padding:12px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;text-transform:uppercase"><button type="button" id="rabatbtn" class="btn" style="width:auto;background:#0b1f3a;color:#fff">Zastosuj</button></div><small id="rabatinfo" style="display:block;margin-top:6px;font-size:14px"></small><small style="display:block;margin-top:4px;font-size:13px;color:#5b6b88">🎓 Dla studentów ratownictwa medycznego: kod <b>STUDENT30</b> = −30% do 31.01.2027.</small></div>
   <label class="note" style="display:flex;gap:8px;align-items:flex-start;margin:0 0 10px;color:#14213d"><input type="checkbox" id="zgoda" style="margin-top:4px"> <span>Akceptuję <a href="regulamin.html">regulamin</a>. Żądam natychmiastowego dostępu do treści Pro i przyjmuję do wiadomości, że z chwilą jego udostępnienia tracę prawo odstąpienia od umowy.</span></label><a class="btn red" id="buy" href="#konto">Kup dostęp Pro – roczny 99 zł</a>
   <p id="bmsg" class="note" style="color:#b3261e;font-weight:700"></p><p class="note">Bez automatycznego odnawiania: płacisz raz za wybrany okres. Płatność przez Przelewy24: BLIK, szybki przelew, karta, Google Pay, Apple Pay. Ceny zawierają 23% VAT: 14,99 zł = 12,19 zł netto + 2,80 zł VAT; 99 zł = 80,49 zł netto + 18,51 zł VAT; 149 zł = 121,14 zł netto + 27,86 zł VAT. Faktura VAT od MedKrak sp. z o.o. przychodzi e-mailem zaraz po płatności.</p></div>
  </div>
@@ -138,7 +139,7 @@ const C=RM_CFG,st=document.getElementById('st'),buy=document.getElementById('buy
   if(e) st.insertAdjacentHTML('beforeend','<p class="note"><a href="#" id="lo">Wyloguj</a></p>'),document.getElementById('lo').onclick=ev=>{ev.preventDefault();RM.logout()};
   document.getElementById('loginbox').style.display=(e||!C.supabaseUrl)?'none':'';
  }
- if(C.payments&&C.supabaseUrl){buy.href='#konto';buy.onclick=async ev=>{ev.preventDefault();const m=document.getElementById('bmsg');if(!document.getElementById('zgoda').checked){m.textContent='Zaznacz zgodę powyżej, aby przejść do płatności.';return}m.textContent='Łączę z Przelewy24…';const inv=fvData();if(inv.err){m.textContent=inv.err;document.getElementById('fv').open=true;return}inv.plan=(document.querySelector('input[name=plan]:checked')||{}).value||'y';try{await RM.buy(inv)}catch(x){m.textContent=x.message;document.getElementById('konto').scrollIntoView({behavior:'smooth'})}}}
+ if(C.payments&&C.supabaseUrl){buy.href='#konto';buy.onclick=async ev=>{ev.preventDefault();const m=document.getElementById('bmsg');if(!document.getElementById('zgoda').checked){m.textContent='Zaznacz zgodę powyżej, aby przejść do płatności.';return}m.textContent='Łączę z Przelewy24…';const inv=fvData();if(inv.err){m.textContent=inv.err;document.getElementById('fv').open=true;return}inv.plan=(document.querySelector('input[name=plan]:checked')||{}).value||'y';inv.rabat=window.RM_RABAT?RM_RABAT():'';try{await RM.buy(inv)}catch(x){m.textContent=x.message;document.getElementById('konto').scrollIntoView({behavior:'smooth'})}}}
  else{buy.textContent='Płatności wkrótce – teraz Pro gratis';buy.href='egzamin.html';document.getElementById('fv').hidden=true;}
  if(location.search.includes('platnosc=ok'))st.insertAdjacentHTML('beforebegin','<p class="status ok">✓ Dziękujemy! Płatność jest przetwarzana. Pro włączy się w ciągu kilku minut, odśwież stronę.</p>');
  document.getElementById('cf').onsubmit=async ev=>{ev.preventDefault();const m=document.getElementById('cmsg');try{await RM.redeem(document.getElementById('code').value);m.textContent='✓ Dostęp Pro aktywny na tym urządzeniu przez 365 dni.';show()}catch(x){m.textContent=x.message}};
@@ -150,5 +151,25 @@ const C=RM_CFG,st=document.getElementById('st'),buy=document.getElementById('buy
 <script>document.getElementById('fv_nip').addEventListener('input',function(){var n=this.value.replace(/\D/g,""),i=document.getElementById('fv_info');if(n.length!==10){i.textContent="";return}i.textContent="⏳ Szukam firmy w białej liście VAT…";
 fetch("https://djysqborsvrfdjgjbehm.supabase.co/functions/v1/bystrzaki?a=nip&n="+n).then(function(r){return r.json()}).then(function(d){if(!d.ok){i.textContent="Nie znaleźliśmy firmy – wpisz dane ręcznie.";return}
 ['nazwa','ulica','kod','miasto'].forEach(function(k){document.getElementById('fv_'+k).value=d[k]});i.textContent="✅ Dane pobrane z białej listy VAT – sprawdź i ewentualnie popraw."}).catch(function(){i.textContent=""})});</script>
+<script>(function(){var F='https://djysqborsvrfdjgjbehm.supabase.co/functions/v1/p24?a=kod',R=null;
+function plan(){return (document.querySelector('input[name=plan]:checked')||{}).value||'y'}
+function zl(g){var t=(g/100).toFixed(2).replace('.',',');return (t.slice(-3)===',00'?t.slice(0,-3):t)+' zł'}
+function upd(){var b=document.getElementById('buy');if(!b||!RM_CFG.payments)return;var p=plan(),base=p==='m'?1499:9900,nm=p==='m'?'miesięczny':'roczny';
+ b.textContent=(R&&R.p===p)?'Kup dostęp Pro – '+nm+' '+zl(R.amount)+' (zamiast '+zl(base)+')':'Kup dostęp Pro – '+nm+' '+zl(base)}
+async function check(){var i=document.getElementById('rabat'),info=document.getElementById('rabatinfo'),c=i.value.trim().toUpperCase();R=null;
+ if(!c){info.textContent='';upd();return}
+ info.style.color='#14213d';info.textContent='⏳ Sprawdzam kod…';
+ try{var d=await (await fetch(F+'&c='+encodeURIComponent(c)+'&p='+plan())).json();
+  if(d.ok){R={p:plan(),amount:d.amount};info.style.color='#1b7a3d';info.innerHTML='✅ Kod <b>'+d.kod+'</b>: −'+d.pct+'% · zapłacisz <b>'+zl(d.amount)+'</b> (kod ważny do '+new Date(Date.parse(d.until)-1).toLocaleDateString('pl-PL')+')'}
+  else{info.style.color='#b3261e';info.textContent='❌ Nieprawidłowy albo wygasły kod.'}
+ }catch(e){info.style.color='#b3261e';info.textContent='Nie udało się sprawdzić kodu – spróbuj za chwilę.'}
+ upd()}
+window.RM_RABAT=function(){return R?document.getElementById('rabat').value.trim().toUpperCase():''};
+document.addEventListener('DOMContentLoaded',function(){var i=document.getElementById('rabat');if(!i)return;
+ var q=new URLSearchParams(location.search).get('kod');if(q)i.value=q.toUpperCase();
+ document.getElementById('rabatbtn').onclick=check;i.addEventListener('change',check);
+ i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check()}});
+ document.querySelectorAll('input[name=plan]').forEach(function(r){r.addEventListener('change',function(){i.value.trim()?check():upd()})});
+ if(i.value)setTimeout(check,300)})})();</script>
 </body>
 </html>
