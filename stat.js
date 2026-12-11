@@ -9,3 +9,5 @@
   body:JSON.stringify({path:(location.pathname.replace(/\/$/,'/index.html')).slice(0,120),ref:ref.slice(0,80),entry:!own,
    dev:/Mobi|Android|iPhone/i.test(ua)?'telefon':(/iPad|Tablet/i.test(ua)?'tablet':'komputer')})}).catch(function(){});
 }catch(e){}})();
+
+(function(){try{var f=document.createElement('script');f.src='/feedback.js?v=20261211';f.defer=true;document.head.appendChild(f)}catch(e){}})();

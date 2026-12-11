@@ -144,6 +144,8 @@ body.playing .rm-acc{display:none}
     } catch(e) {}
   };
   RM.hit();
+  // zakładka „Pomóż nam się ulepszać”
+  try { var fs=document.createElement('script'); fs.src='/feedback.js?v=20261211'; fs.defer=true; document.head.appendChild(fs); } catch(e) {}
 
   document.addEventListener('DOMContentLoaded', () => {
     // pasek „Kup Pro” dla osób bez dostępu Pro (na każdej stronie oprócz cennika)
