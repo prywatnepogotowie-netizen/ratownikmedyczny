@@ -20,9 +20,21 @@ nav{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;letter-spacing:.2px}
 .logo i{width:30px;height:30px;border-radius:8px;background:var(--red);display:grid;place-items:center;font-style:normal;font-size:20px;font-weight:900}
-nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul{display:flex;gap:20px;list-style:none;margin:0 0 0 auto;padding:0;font-size:15px;white-space:nowrap}
 nav ul a{text-decoration:none;opacity:.85}nav ul a:hover{opacity:1}
-@media(max-width:700px){nav ul{display:none}}
+nav .right{display:flex;align-items:center;gap:14px;margin-left:22px}
+#rm-acc-slot a{background:rgba(255,255,255,.12);padding:7px 12px;border-radius:999px}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;font-size:20px;width:42px;height:38px;cursor:pointer}
+.menu-more{display:none}
+@media(max-width:1080px){
+ nav ul{display:none;position:absolute;top:60px;left:0;right:0;background:var(--navy);flex-direction:column;gap:0;padding:6px 0 12px;box-shadow:0 14px 24px rgba(0,0,0,.25);font-size:17px}
+ nav.open ul{display:flex}
+ nav ul li a{display:block;padding:12px 22px}
+ .menu-more{display:block;border-top:1px solid rgba(255,255,255,.15);margin-top:6px}
+ .burger{display:block}
+ nav .right{margin-left:auto}
+}
+@media(max-width:520px){.logo{font-size:14px;gap:7px}.logo i{width:26px;height:26px;font-size:17px}nav .right{gap:8px;margin-left:8px}#rm-acc-slot a{padding:6px 9px;font-size:13px!important}nav .wrap{padding-left:12px;padding-right:12px}}
 .hero{background:linear-gradient(90deg,rgba(11,31,58,.95) 0%,rgba(11,31,58,.78) 50%,rgba(11,31,58,.35) 100%),url(img/hero-karetka.jpg) center/cover;color:#fff;padding:70px 0 90px;position:relative;overflow:hidden}
 .hero:after{display:none;content:"";position:absolute;right:-120px;top:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(230,57,70,.35),transparent 70%)}
 .ecg{position:absolute;left:0;right:0;bottom:18px;opacity:.35}
@@ -64,10 +76,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <script src="pro.js?v=20261210b"></script>
 </head>
 <body>
-<nav><div class="wrap">
+<nav id="nav"><div class="wrap">
   <a class="logo" href="/"><i>+</i>ratownikmedyczny.online</a>
-  <ul><li><a href="egzamin.html">Egzamin próbny</a></li><li><a href="scenariusze.html">Scenariusze</a></li><li><a href="przypadki.html">Przypadki ZRM</a></li><li><a href="materialy.html">Materiały PDF</a><a href="cennik.html">Pro</a></li><li><a href="poradnik/">Poradnik</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="#narzedzia">Narzędzia</a></li><li><a href="#dla-kogo">Dla kogo</a></li><li><a href="#jak">Jak się uczyć</a></li></ul>
+  <ul><li><a href="#narzedzia">Narzędzia</a></li><li><a href="egzamin.html">Egzamin próbny</a></li><li><a href="przypadki.html">Przypadki ZRM</a></li><li><a href="scenariusze.html">Scenariusze</a></li><li><a href="materialy.html">Materiały PDF</a></li><li><a href="poradnik/">Poradnik</a></li><li class="menu-more"><a href="#dla-kogo">Dla kogo</a></li><li class="menu-more" style="border:0;margin:0"><a href="#jak">Jak się uczyć</a></li><li class="menu-more" style="border:0;margin:0"><a href="cennik.html">Cennik Pro</a></li><li class="menu-more" style="border:0;margin:0"><a href="kontakt.html">Kontakt</a></li></ul>
+  <div class="right"><span id="rm-acc-slot"></span><button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button></div>
 </div></nav>
+<script>document.getElementById('nav').addEventListener('click',e=>{if(e.target.closest('ul a'))e.currentTarget.classList.remove('open')})</script>
 
 <header class="hero">
   <div class="wrap" style="position:relative;z-index:1">
