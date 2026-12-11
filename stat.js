@@ -10,4 +10,4 @@
    dev:/Mobi|Android|iPhone/i.test(ua)?'telefon':(/iPad|Tablet/i.test(ua)?'tablet':'komputer')})}).catch(function(){});
 }catch(e){}})();
 
-(function(){try{var f=document.createElement('script');f.src='/feedback.js?v=20261211';f.defer=true;document.head.appendChild(f)}catch(e){}})();
+(function(){try{var f=document.createElement('script');f.src='/feedback.js?v=20261211';var mz=document.createElement('script');mz.src='/menu.js?v=20261211';document.head.appendChild(mz);void '';f.defer=true;document.head.appendChild(f)}catch(e){}})();

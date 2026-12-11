@@ -145,6 +145,7 @@ body.playing .rm-acc{display:none}
   };
   RM.hit();
   // zakładka „Pomóż nam się ulepszać”
+  try { var mz=document.createElement('script'); mz.src='/menu.js?v=20261211'; document.head.appendChild(mz); } catch(e) {}
   try { var fs=document.createElement('script'); fs.src='/feedback.js?v=20261211'; fs.defer=true; document.head.appendChild(fs); } catch(e) {}
 
   document.addEventListener('DOMContentLoaded', () => {
