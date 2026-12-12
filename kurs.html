@@ -106,7 +106,7 @@ body.playing #play{display:flex}body.playing #idx{display:none}
 <div class="nav"><button id="prev" type="button">← Wstecz</button><button class="nx" id="next" type="button">Dalej →</button></div>
 </div>
 
-<script src="leki-data.js"></script>
+<script src="leki-data.js?v=2"></script>
 <script src="cases.js"></script>
 <script src="cases2.js"></script>
 <script src="pro.js?v=20261210b"></script>
@@ -120,7 +120,7 @@ const ABR={RR:'ciśnienie tętnicze krwi (mierzone mankietem, metodą Riva-Rocci
 const ABRE=new RegExp('(?<![\\p{L}\\d])('+Object.keys(ABR).sort((a,b)=>b.length-a.length).join('|')+')(?![\\p{L}\\d])','gu');
 function ab(h){return h.split(/(<[^>]+>)/).map(p=>p[0]==='<'?p:p.replace(ABRE,m=>'<abbr class="rmab" data-t="'+ABR[m]+'">'+m+'</abbr>')).join('')}
 /* tekst sklejony z punktów listy (np. "Hipowolemia, odwodnienie Hipotensja, wstrząs") → osobne punkty */
-const SPL=/(?<=[a-ząćęłńóśźż0-9)%°²⁺])\s(?=[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż])/;
+const SPL=/(?<=[a-ząćęłńóśźż0-9)%°²⁺]|(?<![\p{L}])[A-ZĄĆĘŁŃÓŚŹŻ]{2,})\s(?=[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż])/u;
 function lst(t){if(/[.!?]\s|[.!?]$/.test(t)||t.length<25)return null;const p=t.split(SPL);return p.length>1&&p.every(x=>x.length>2)?p:null}
 function fmt(x){const m=String(x).match(/^§([^§]+)§(.*)$/),lab=m?'<b>'+esc(m[1])+':</b> ':'',body=m?m[2]:String(x),L=m&&/^Preparat/.test(m[1])?null:lst(body);
  return ab(lab+(L?'<ul class="li">'+L.map(z=>'<li>'+esc(z)+'</li>').join('')+'</ul>':esc(body)))}
@@ -159,9 +159,10 @@ function start(id){
       let n=0;const items=s.s.c.map((it,j)=>{const last=j===s.s.c.length-1,delay='style="animation-delay:'+(j*90)+'ms"';
         if(it.length===1&&/^Źródła:/.test(it[0]))it=[it[0].replace(/(r\.)\s*\d+\s*$/,'$1')];
         if(it.length===1&&!last){const v=it[0].match(/^([\d<>~≥≤][^A-ZĄĆĘŁŃÓŚŹŻ§]*?)\s+([A-ZĄĆĘŁŃÓŚŹŻ].*)$/);if(v&&v[1].length<=30)it=['§'+v[1]+'§'+v[2]]}
-        if(it.length===1){const m=it[0].match(/^§([^§]+)§(.*)$/);if(m){n++;return '<div class="it rv" '+delay+'><div class="t">'+ab(esc(m[1]))+'</div><div class="b">'+fmt(m[2])+'</div></div>'}
+        if(it.length===1){const m=it[0].match(/^§([^§]+)§(.*)$/);if(m){n++;return '<div class="it rv" '+delay+'><div class="t"><span>'+ab(esc(m[1]))+'</span></div><div class="b">'+fmt(m[2])+'</div></div>'}
           if(last&&it[0].length>40)return '<div class="it tip" '+delay+'>⚠️ '+ab(esc(it[0]))+'</div>';return '<div class="it txt" '+delay+'>'+fmt(it[0])+'</div>'}
-        n++;const t=it[0].replace(/^§([^§]+)§(.*)$/,'$1 · $2');return '<div class="it rv" '+delay+'><div class="t">'+ab(esc(t))+'</div><div class="b">'+it.slice(1).map(fmt).join('<br>')+'</div></div>'}).join('');
+        if(!/^§/.test(it[0])&&/^(Niepożądane|Przeciwwskazania|Ostrożność|Wywiad|Powikłania|Serce i inne|Krwawienie)/.test(it[0]))it=[it[0]].concat([].concat.apply([],it.slice(1).map(x=>{const q=String(x).match(/^§([^§]+)§(.*)$/);return q?[q[1],q[2]]:[x]})));
+        n++;const t=it[0].replace(/^§([^§]+)§(.*)$/,'$1 · $2');return '<div class="it rv" '+delay+'><div class="t"><span>'+ab(esc(t))+'</span></div><div class="b">'+it.slice(1).map(fmt).join('<br>')+'</div></div>'}).join('');
       if(!s.open){h='<div class="fc"><div class="fcard" id="fcard"><div class="front" id="front" style="--c:'+c+'"><small>'+esc(lab)+'</small><h2>'+esc(s.s.h[1]||'')+'</h2><div class="big">'+ico(lab)+'</div><p>👆 Dotknij karty, aby ją odwrócić</p><button class="rot" type="button" aria-label="Odwróć kartę">🔄</button></div></div></div>'}
       else h='<div class="fc"><div class="fcard" id="fcard"><div class="backc"><div class="hd" style="--c:'+c+'" data-e="'+ico(lab)+'"><small>'+ico(lab)+' '+esc(lab)+'</small><h2>'+esc(s.s.h[1]||'')+'</h2></div><div class="its" style="--c:'+c+'">'+items+'</div>'+
         '<div class="hint"><span>'+(n?'👆 Dotknij kafelek, aby go odsłonić · <u style="text-decoration-style:dotted">podkreślony</u> skrót = najedź lub dotknij':'')+'</span><span>'+(n?'<button type="button" id="all">Pokaż wszystko</button> · ':'')+'<button type="button" id="flipb">🔄 Odwróć</button></span></div></div></div></div>';
