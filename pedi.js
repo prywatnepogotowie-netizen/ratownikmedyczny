@@ -92,11 +92,11 @@ function rule(r){
 const CSS='.pf{background:#fff7e6;border:2px solid #f4a261;border-radius:16px;padding:12px 14px;margin:12px 0}.pf h4{margin:0 0 6px;font-size:17px;color:#9a4a00}.pf .pf-rule{font-weight:800;background:#fff;border-radius:10px;padding:8px 10px;margin:6px 0;color:#14213d;border-left:5px solid #f4a261}'+
 '.pf-kg{display:flex;align-items:center;gap:10px;margin:8px 0;font-weight:700}.pf-kg input[type=range]{flex:1;accent-color:#e63946}.pf-kg output{min-width:64px;text-align:right;font-size:18px;color:#e63946}'+
 '.pf-st{background:#fff;border-radius:10px;padding:8px 10px 8px 40px;margin:5px 0;position:relative;font-size:15px;line-height:1.4}.pf-st .n{position:absolute;left:8px;top:8px;width:24px;height:24px;border-radius:50%;background:#457b9d;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}'+
-'.pf-st.warn{background:#ffe3e3}.pf-st.warn .n{background:#e63946}.pf-st.ok .n{background:#2a9d8f}.pf-st small{display:block;color:#5b6b82;font-size:12.5px}.pf-ml{color:#e63946;font-size:17px}.pf .pf-w{font-weight:800;margin:10px 0 2px;color:#14213d}.pf .pf-n{font-size:13.5px;color:#5b6b82;margin:4px 0 0}.pf-no{background:#ffe3e3;border:2px solid #e63946;border-radius:14px;padding:10px 12px;margin:12px 0;font-weight:700}';
+'.pf-st.warn{background:#ffe3e3}.pf-st.warn .n{background:#e63946}.pf-st.ok .n{background:#2a9d8f}.pf-st small{display:block;color:#5b6b82;font-size:12.5px}.pf-ml{color:#e63946;font-size:17px}.pf .pf-w{font-weight:800;margin:10px 0 2px;color:#14213d}.pf .pf-n{font-size:13.5px;color:#5b6b82;margin:4px 0 0}.pf-no{background:#ffe3e3;border:3px solid #e63946;border-radius:18px;padding:18px 16px;margin:14px 0;font-weight:700;font-size:19px;line-height:1.4;display:flex;gap:14px;align-items:center}.pf-no b{font-size:44px;line-height:1}.pf-no small{display:block;font-weight:600;font-size:15px;color:#5b6b82;margin-top:6px}';
 let cssOn=false;function css(){if(cssOn)return;cssOn=true;const s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s)}
 // box do karty leku / kursu; kg startowe 20
 function box(id,kg0){
- css();if(NO[id])return '<div class="pf-no">🧒 Dzieci: '+NO[id]+'</div>';
+ css();if(NO[id])return '<div class="pf-no"><b>⛔</b><div>'+NO[id]+'<small>Dlatego w tym kursie nie ma wzoru na dawkę dla dziecka. Dawki dla dzieci przećwiczysz w Grze Leki.</small></div></div>';
  const R=P[id];if(!R)return '';
  const hasCalc=R.some(r=>!r.fx),uid='pf'+Math.random().toString(36).slice(2,7),kg=kg0||20;
  let o='<div class="pf" id="'+uid+'"><h4>🧒 Dzieci – wzór do zapamiętania</h4>';

@@ -108,7 +108,7 @@ body.playing #play{display:flex}body.playing #idx{display:none}
 <script src="cases.js"></script>
 <script src="cases2.js"></script>
 <script src="pro.js?v=20261210b"></script>
-<script src="pedi.js"></script>
+<script src="pedi.js?v=2"></script>
 <script>
 const SC=['#457b9d','#8e5bd6','#2a9d8f','#e63946','#d62828','#f4a261','#1d4e89','#6a994e','#c1121f','#0096c7','#b5179e'];
 const ICO={Charakter:'🧬',Mechan:'⚙️',Farmakokin:'⏱️',Wskaz:'🎯',Dawk:'💉',Techn:'🩺',Przygot:'🧪',Działania:'⚠️',Niepoż:'⚠️',Przeciw:'⛔',Interak:'🔗',Kompet:'⚖️',Podsum:'⭐',Zatru:'☠️',Dzieci:'🧒',Ciąż:'🤰',Monitor:'📈',Odtrut:'🛟',Postać:'💊'};
@@ -163,7 +163,7 @@ function start(id){
       const C=s.C,x=s.x,N=C.steps.length;
       h='<div class="case" style="padding:14px 18px"><small>🚑 '+esc(C.title)+' · decyzja '+(s.k+1)+' z '+N+'</small></div><div class="cq">'+esc(x.q)+'</div>'+x.o.map((o,j)=>'<button class="op" type="button" data-j="'+j+'" style="animation-delay:'+(j*70)+'ms">'+esc(o[0])+'</button>').join('')+'<div id="cfb"></div>'+(s.k===N-1?'<div id="cend" style="display:none" class="ok2">🏁 <b>Podsumowanie przypadku:</b> '+esc(C.end)+'</div>':'');
     } else if(s.t==='pedi'){
-      h='<div class="hd" style="--c:#f77f00" data-e="🧒"><small>🧒 Dawka u dzieci</small><h2>Policz sam – wzór krok po kroku</h2></div>'+PEDI.box(id,20);
+      h=PEDI.NO[id]?'<div class="hd" style="--c:#e63946" data-e="⛔"><small>🧒 Dzieci</small><h2>Tego leku nie podajesz dziecku</h2></div>'+PEDI.box(id,20):'<div class="hd" style="--c:#f77f00" data-e="🧒"><small>🧒 Dawka u dzieci</small><h2>Policz sam – wzór krok po kroku</h2></div>'+PEDI.box(id,20);
     } else if(s.t==='q'){
       const q=s.q,k=S.slice(0,cur).filter(x=>x.t==='q').length+1,N=S.filter(x=>x.t==='q').length;
       h='<div class="hd" style="--c:#0b1f3a" data-e="❓"><small>❓ Quiz · pytanie '+k+' z '+N+'</small><h2>Sprawdź, co zapamiętałeś</h2></div><div class="qq">'+esc(q.q)+'</div>'+
