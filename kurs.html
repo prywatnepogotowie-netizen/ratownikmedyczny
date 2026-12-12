@@ -38,6 +38,8 @@ body.playing #play{display:flex}body.playing #idx{display:none}
 @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
 .it.txt{border-left:0;background:none;box-shadow:none;padding:2px 4px;font-size:17px;font-weight:600}
 .it.tip{background:#fff7e6;border-left-color:#e9a400}
+.ab{border-bottom:2px dotted currentColor;cursor:help;font-weight:inherit}.ul,.li{margin:4px 0 0;padding-left:20px}.li li{margin:3px 0}.li li::marker{color:var(--c)}
+#abt{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);max-width:92vw;background:#0b1f3a;color:#fff;border-radius:14px;padding:10px 14px;font:600 15px/1.4 system-ui,sans-serif;z-index:10001;box-shadow:0 8px 24px rgba(0,0,0,.3);display:none}#abt b{color:#ffd166}
 .it.rv{cursor:pointer}.it.rv .t{display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:800;color:var(--c);font-size:16px}
 .it.rv .t::after{content:"＋";font-size:20px;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,#fff);display:grid;place-items:center;flex:0 0 auto;transition:transform .25s}
 .it.rv.open .t::after{content:"−"}.it .b{display:none;margin-top:6px;font-size:16px}.it.rv.open .b{display:block;animation:pop .3s ease}
@@ -114,7 +116,14 @@ const SC=['#457b9d','#8e5bd6','#2a9d8f','#e63946','#d62828','#f4a261','#1d4e89',
 const ICO={Charakter:'🧬',Mechan:'⚙️',Farmakokin:'⏱️',Wskaz:'🎯',Dawk:'💉',Techn:'🩺',Przygot:'🧪',Działania:'⚠️',Niepoż:'⚠️',Przeciw:'⛔',Interak:'🔗',Kompet:'⚖️',Podsum:'⭐',Zatru:'☠️',Dzieci:'🧒',Ciąż:'🤰',Monitor:'📈',Odtrut:'🛟',Postać:'💊'};
 function ico(l){for(const k in ICO)if(l.indexOf(k)>=0)return ICO[k];return '📌'}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-function fmt(x){return esc(x).replace(/^§([^§]+)§/,'<b>$1:</b> ')}
+const ABR={RR:'ciśnienie tętnicze krwi (mierzone mankietem, metodą Riva-Rocciego)',HR:'częstość akcji serca (tętno)',SBP:'ciśnienie skurczowe',MAP:'średnie ciśnienie tętnicze',SpO2:'wysycenie krwi tętniczej tlenem (pulsoksymetr)','SpO₂':'wysycenie krwi tętniczej tlenem (pulsoksymetr)',EtCO2:'stężenie CO₂ w powietrzu wydychanym (kapnografia)','EtCO₂':'stężenie CO₂ w powietrzu wydychanym (kapnografia)',EKG:'elektrokardiogram',QT:'odstęp QT w EKG – od początku QRS do końca załamka T',QRS:'zespół QRS w EKG – pobudzenie komór',AV:'przedsionkowo-komorowy (węzeł / blok AV)',NZK:'nagłe zatrzymanie krążenia',ROSC:'powrót spontanicznego krążenia',VF:'migotanie komór',pVT:'częstoskurcz komorowy bez tętna',VT:'częstoskurcz komorowy',PEA:'aktywność elektryczna bez tętna',SVT:'częstoskurcz nadkomorowy',TdP:'torsade de pointes – częstoskurcz komorowy „skręcający się”',WPW:'zespół Wolffa-Parkinsona-White’a (dodatkowa droga przewodzenia)',OZW:'ostry zespół wieńcowy',STEMI:'zawał z uniesieniem odcinka ST',NSTEMI:'zawał bez uniesienia odcinka ST',PCI:'przezskórna interwencja wieńcowa (koronarografia z udrożnieniem tętnicy)',CABG:'pomostowanie aortalno-wieńcowe (bypassy)',NLPZ:'niesteroidowe leki przeciwzapalne (np. ibuprofen, ketoprofen)',POChP:'przewlekła obturacyjna choroba płuc',GCS:'skala śpiączki Glasgow',ZRM:'zespół ratownictwa medycznego',ChPL:'Charakterystyka Produktu Leczniczego',ERC:'Europejska Rada Resuscytacji',OUN:'ośrodkowy układ nerwowy',BZD:'benzodiazepiny',TLPD:'trójpierścieniowe leki przeciwdepresyjne',INR:'wskaźnik krzepnięcia krwi (przy warfarynie)',NaCl:'chlorek sodu – sól fizjologiczna 0,9%',PDE5:'fosfodiesteraza 5 (sildenafil, tadalafil)','PDE-5':'fosfodiesteraza 5 (sildenafil, tadalafil)',SOR:'szpitalny oddział ratunkowy',TK:'tomografia komputerowa',GABA:'główny hamujący neuroprzekaźnik w mózgu',COX:'cyklooksygenaza – enzym hamowany przez NLPZ',ESC:'Europejskie Towarzystwo Kardiologiczne – wydaje wytyczne kardiologiczne; liczba obok to rok wydania (np. ESC 2021)',ESH:'Europejskie Towarzystwo Nadciśnienia Tętniczego',GINA:'światowe wytyczne leczenia astmy',GOLD:'światowe wytyczne leczenia POChP',EMA:'Europejska Agencja Leków',MZ:'Ministerstwo Zdrowia',ALS:'zaawansowane zabiegi resuscytacyjne u dorosłych',PLS:'zaawansowane zabiegi resuscytacyjne u dzieci',SSC:'wytyczne leczenia sepsy (Surviving Sepsis Campaign)',PTD:'Polskie Towarzystwo Diabetologiczne',NAC:'N-acetylocysteina – odtrutka na paracetamol',NKCC2:'białko w pętli Henlego przenoszące Na⁺, K⁺ i Cl⁻ – blokowane przez furosemid'};
+const ABRE=new RegExp('(?<![\\p{L}\\d])('+Object.keys(ABR).sort((a,b)=>b.length-a.length).join('|')+')(?![\\p{L}\\d])','gu');
+function ab(h){return h.split(/(<[^>]+>)/).map(p=>p[0]==='<'?p:p.replace(ABRE,m=>'<span class="ab" data-t="'+m+'">'+m+'</span>')).join('')}
+/* tekst sklejony z punktów listy (np. "Hipowolemia, odwodnienie Hipotensja, wstrząs") → osobne punkty */
+const SPL=/(?<=[a-ząćęłńóśźż0-9)%°²⁺])\s(?=[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż])/;
+function lst(t){if(/[.!?]\s|[.!?]$/.test(t)||t.length<25)return null;const p=t.split(SPL);return p.length>1&&p.every(x=>x.length>2)?p:null}
+function fmt(x){const m=String(x).match(/^§([^§]+)§(.*)$/),lab=m?'<b>'+esc(m[1])+':</b> ':'',body=m?m[2]:String(x),L=m&&/^Preparat/.test(m[1])?null:lst(body);
+ return ab(lab+(L?'<ul class="li">'+L.map(z=>'<li>'+esc(z)+'</li>').join('')+'</ul>':esc(body)))}
 const P=new URLSearchParams(location.search), ID=P.get('lek');
 function locked(id){return FREE.indexOf(id)<0 && !(window.RM&&RM.isPro&&RM.isPro())}
 
@@ -148,12 +157,14 @@ function start(id){
     } else if(s.t==='sec'){
       const lab=(s.s.h[0]||'').replace(/^\d\d · /,''),sum=/Podsum/.test(lab),c=sum?'#2b9348':SC[s.i%SC.length];
       let n=0;const items=s.s.c.map((it,j)=>{const last=j===s.s.c.length-1,delay='style="animation-delay:'+(j*90)+'ms"';
-        if(it.length===1){const m=it[0].match(/^§([^§]+)§(.*)$/);if(m){n++;return '<div class="it rv" '+delay+'><div class="t">'+esc(m[1])+'</div><div class="b">'+esc(m[2])+'</div></div>'}
-          if(last&&it[0].length>40)return '<div class="it tip" '+delay+'>⚠️ '+esc(it[0])+'</div>';return '<div class="it txt" '+delay+'>'+esc(it[0])+'</div>'}
-        n++;const t=it[0].replace(/^§([^§]+)§(.*)$/,'$1 · $2');return '<div class="it rv" '+delay+'><div class="t">'+esc(t)+'</div><div class="b">'+it.slice(1).map(fmt).join('<br>')+'</div></div>'}).join('');
+        if(it.length===1&&/^Źródła:/.test(it[0]))it=[it[0].replace(/(r\.)\s*\d+\s*$/,'$1')];
+        if(it.length===1&&!last){const v=it[0].match(/^([\d<>~≥≤][^A-ZĄĆĘŁŃÓŚŹŻ§]*?)\s+([A-ZĄĆĘŁŃÓŚŹŻ].*)$/);if(v&&v[1].length<=30)it=['§'+v[1]+'§'+v[2]]}
+        if(it.length===1){const m=it[0].match(/^§([^§]+)§(.*)$/);if(m){n++;return '<div class="it rv" '+delay+'><div class="t">'+ab(esc(m[1]))+'</div><div class="b">'+fmt(m[2])+'</div></div>'}
+          if(last&&it[0].length>40)return '<div class="it tip" '+delay+'>⚠️ '+ab(esc(it[0]))+'</div>';return '<div class="it txt" '+delay+'>'+fmt(it[0])+'</div>'}
+        n++;const t=it[0].replace(/^§([^§]+)§(.*)$/,'$1 · $2');return '<div class="it rv" '+delay+'><div class="t">'+ab(esc(t))+'</div><div class="b">'+it.slice(1).map(fmt).join('<br>')+'</div></div>'}).join('');
       if(!s.open){h='<div class="fc"><div class="fcard" id="fcard"><div class="front" id="front" style="--c:'+c+'"><small>'+esc(lab)+'</small><h2>'+esc(s.s.h[1]||'')+'</h2><div class="big">'+ico(lab)+'</div><p>👆 Dotknij karty, aby ją odwrócić</p><button class="rot" type="button" aria-label="Odwróć kartę">🔄</button></div></div></div>'}
       else h='<div class="fc"><div class="fcard" id="fcard"><div class="backc"><div class="hd" style="--c:'+c+'" data-e="'+ico(lab)+'"><small>'+ico(lab)+' '+esc(lab)+'</small><h2>'+esc(s.s.h[1]||'')+'</h2></div><div class="its" style="--c:'+c+'">'+items+'</div>'+
-        '<div class="hint"><span>'+(n?'👆 Dotknij kafelek, aby go odsłonić':'')+'</span><span>'+(n?'<button type="button" id="all">Pokaż wszystko</button> · ':'')+'<button type="button" id="flipb">🔄 Odwróć</button></span></div></div></div></div>';
+        '<div class="hint"><span>'+(n?'👆 Dotknij kafelek, aby go odsłonić · <span class="ab" style="cursor:default">podkreślony</span> skrót – dotknij, by zobaczyć znaczenie':'')+'</span><span>'+(n?'<button type="button" id="all">Pokaż wszystko</button> · ':'')+'<button type="button" id="flipb">🔄 Odwróć</button></span></div></div></div></div>';
     } else if(s.t==='mon'){
       h='<div class="hd" style="--c:#0b1f3a" data-e="📈"><small>📈 Zobacz na monitorze</small><h2>Co się dzieje po bolusie adenozyny?</h2></div>'+
       '<div class="mon"><div class="hr"><span>II · 25 mm/s</span><span>HR <b id="hr">180</b></span></div>'+ADENO+'<div class="msg" id="msg">Częstoskurcz nadkomorowy 180/min, wąskie QRS. Pacjent stabilny, manewr Valsalvy nie pomógł.</div><button type="button" id="bolus">💉 Podaj 6 mg szybkim bolusem + 20 ml NaCl</button></div>';
@@ -224,4 +235,5 @@ function monitor(){
 function lenAt(pl,x){const pts=pl.points;let l=0;for(let i=1;i<pts.numberOfItems;i++){const a=pts.getItem(i-1),b=pts.getItem(i);if(b.x>x)break;l+=Math.hypot(b.x-a.x,b.y-a.y)}return l}
 </script>
 <script src="/menu.js?v=20261211" defer></script>
+<script>document.addEventListener('click',e=>{const a=e.target.closest('.ab[data-t]');const t=document.getElementById('abt')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'abt'}));if(!a){t.style.display='none';return}const p=a.closest('.it.rv');if(p&&!p.classList.contains('open'))return;e.stopPropagation();t.innerHTML='<b>'+a.dataset.t+'</b> = '+ABR[a.dataset.t];t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',5000)},true)</script>
 </body></html>
