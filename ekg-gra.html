@@ -3,7 +3,7 @@
 <title>Gra EKG – rozpoznaj rytm i lecz pacjenta | ratownikmedyczny.online</title>
 <meta name="description" content="Gra EKG dla ratownika medycznego na prawdziwych zapisach: tryb nauki z podpowiedziami i tryb zaawansowany. Rozpoznajesz rytm i EKG 12-odprowadzeniowe, decydujesz – defibrylacja, kardiowersja, adenozyna, atropina, stymulacja. Złe decyzje mają następstwa.">
 <link rel="canonical" href="https://ratownikmedyczny.online/ekg-gra.html">
-<script src="pro.js?v=20261210b"></script><script src="ekgdata.js?v=5"></script><script src="ekg.js?v=6"></script>
+<script src="pro.js"></script><script src="ekg-hub.js?v=1"></script><script src="ekgdata.js?v=5"></script><script src="ekg.js?v=6"></script>
 <style>
 :root{--navy:#0b1f3a;--red:#e63946;--ink:#14213d;--mute:#5b6b82;--bg:#eef2f7;--line:#dfe6ef;--g:#2a9d8f}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
@@ -243,7 +243,7 @@ function midCase(id){const m=MID[id];C={m,id,opts:shuf([m.n,...m.d])};drawMid()}
 function drawMid(pick){const m=C.m,e=EKGD.s[C.id];
  let h=`<div class="pt" style="--c:#f77f00"><b>🧩 Rozpoznaj zapis</b><br>${m.t}</div><div class="mon"><div class="hd"><span>📟 25 mm/s · 10 mm/mV</span><span>${e.hr?'częstość komór '+e.hr+'/min':''}</span></div><div class="strip"><div>${EKGL.strip(C.id,{secs:10})}</div></div><button class="zoom" type="button" data-z="${C.id}">🔍 Powiększ EKG</button>${btn12(C.id)}</div>`;
  if(pick==null)h+=`<div class="q">Co widzisz na zapisie?</div>`+C.opts.map((o,j)=>`<button class="op" data-mq="${j}" type="button">${o}</button>`).join('');
- else{const ok=C.opts[pick]===m.n,p=ok?10:0;score+=p;res[qi]={ok,typ:ok?'win':'fail',p,name:m.n,idOk:ok,id:C.id,mid:C.opts[pick]};
+ else{const ok=C.opts[pick]===m.n,p=ok?10:0;score+=p;res[qi]={ok,typ:ok?'win':'fail',p,name:m.n,idOk:ok,id:C.id,mid:C.opts[pick]};window.EKGP&&EKGP.rec(C.id,ok);
   h+=`<div class="deb"><div class="sumh"><span class="tag" style="background:${ok?'#2a9d8f':'#e63946'}">${ok?'✅ Dobrze':'❌ Błędne rozpoznanie'}</span><b>+${p} pkt</b></div>
   <h3>1️⃣ Rozpoznanie</h3><p><b>${m.n}</b>${ok?'':`<br>Twoja odpowiedź: ${C.opts[pick]}`}</p>
   ${opis(C.id)}<h3>2️⃣ Po czym poznać</h3><ul>${m.f.map(x=>`<li>${x}</li>`).join('')}</ul><p>${m.e}</p>
@@ -332,7 +332,7 @@ function howTo(s){const o=s.o,nm=k=>ACT[k],W=Object.keys(o).filter(k=>o[k][0]===
  return `<ol class="how"><li>${st}</li><li>✅ <b>Leczenie z wyboru:</b> ${W.map(nm).join(' <i>lub</i> ')}</li>${P.length?`<li>🟡 <b>Też dopuszczalne, ale nie najlepsze:</b> ${P.map(k=>nm(k)+' – <small>'+o[k][1]+'</small>').join('<br>')}</li>`:''}${X.length?`<li>⛔ <b>Nie rób:</b> ${X.map(k=>nm(k)+' – <small>'+o[k][1]+'</small>').join('<br>')}</li>`:''}</ol><p class="e12h">💡 ${s.why}</p>`}
 function endCase(typ){C.done=true;C.typ=typ;document.querySelectorAll('#cs .op,#cs .q,#cs .hint,#cs .ag').forEach(e=>e.remove());const s0=ST[C.start],sE=ST[C.st],idOk=C.firstId===cor(),L=MODE==='learn';
  const pId=idOk?5:(L&&C.idAns===cor()?2:0),pTr=typ==='win'?Math.max(2,10-3*C.bad):typ==='winp'?Math.max(1,6-3*C.bad):0,p=pId+pTr;
- score+=p;const ok=typ==='win'||typ==='winp';res[qi]={ok,typ,p,name:NAMES[cor()],idOk,id:C.firstId,crit:(C.crit||[]).length};
+ score+=p;const ok=typ==='win'||typ==='winp';res[qi]={ok,typ,p,name:NAMES[cor()],idOk,id:C.firstId,crit:(C.crit||[]).length};window.EKGP&&EKGP.rec(cor(),idOk);
  const best=s0.best||Object.entries(s0.o).filter(e=>e[1][0]==='win').map(e=>e[0]);
  const tag={win:['#2a9d8f','✅ Pacjent ustabilizowany'],winp:['#2a9d8f','✅ Ustabilizowany – ale był lepszy wybór'],fail:['#f77f00','⚠️ Powikłanie'],die:['#3d0a0f','🕯️ Zgon']}[typ];
  const f=factsOf(cor(),s0),why=s0.why;const crit=[...new Set(C.crit||[])];
@@ -372,7 +372,7 @@ function draw12(done){const c=C.c,L=MODE==='learn',opts=C.opts||(C.opts=shuf([c.
  $('cs').innerHTML=h;if(!C.a12||!C.a12.length)window.scrollTo(0,0);
  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const k=b.dataset.d;if(C.first==null)C.first=k;
   if(L&&k!==c.dx){C.wrong=k;(C.tried=C.tried||[]).push(k);return draw12()}
-  const ok=C.first===c.dx,p=ok?10:(L&&k===c.dx?4:0);score+=p;res[qi]={ok,typ:ok?'win':'fail',p,name:DX[c.dx]+' (12 odpr.)',idOk:ok,id:C.first,dx:1};draw12(true);
+  const ok=C.first===c.dx,p=ok?10:(L&&k===c.dx?4:0);score+=p;res[qi]={ok,typ:ok?'win':'fail',p,name:DX[c.dx]+' (12 odpr.)',idOk:ok,id:C.first,dx:1};window.EKGP&&EKGP.rec('dx:'+c.dx,ok);draw12(true);
   $('cs').insertAdjacentHTML('beforeend',`<div class="deb"><span class="tag" style="background:${ok?'#2a9d8f':'#e63946'}">${ok?'✅ Dobrze':'❌ Błędne rozpoznanie'}</span> <b style="float:right">+${p} pkt</b>
    <h3 style="margin-top:10px">📋 ${DX[c.dx]}</h3>${ok?'':`<p>Twoja odpowiedź: ${DX[C.first]}</p>`}<p>${c.tip}</p>${zoom12(c)}<p><b>Co robisz:</b> ${c.do}</p>${WALLS}<p class="disc">Zapis: ${C.rec.src} (prawdziwe EKG pacjenta).</p>
    <button class="btn big n" id="nx" type="button">${qi<Q.length-1?'Następny pacjent →':'🏁 Wynik końcowy'}</button></div>`);
@@ -385,6 +385,4 @@ function finish(){document.querySelectorAll('.scr').forEach(s=>s.classList.toggl
  <div style="display:grid;gap:8px"><button class="btn big" onclick="location.reload()" type="button">🔁 Nowy dyżur</button><a class="btn big n" href="ekg.html#rytmy">📈 Powtórz rytmy w kursie EKG</a><a class="btn big g" href="wyjazdy.html">🚑 Scenariusze wyjazdowe</a></div>
  <p class="disc">${EKGL.SRC}</p>`;window.scrollTo(0,0)}
 </script>
-<div class="rmfirma" style="background:#0b1f3a;color:#c9d3e6;font:14px/1.7 system-ui,sans-serif;text-align:center;padding:14px 16px 18px"><b style="color:#fff">MedKrak Sp. z o.o.</b> · ul. Ujastek 1, 31-752 Kraków · NIP 9452286086 · KRS 0001083404<br>tel. <a href="tel:+48536465050" style="color:#fff">536 465 050</a> · e-mail <a href="mailto:biuro@medkrak.pl" style="color:#fff">biuro@medkrak.pl</a><br><a href="/kontakt.html" style="color:#fff">Dane kontaktowe</a> · <a href="/regulamin.html" style="color:#fff">Regulamin</a> · <a href="/prywatnosc.html" style="color:#fff">Polityka prywatności</a> · <a href="/cennik.html" style="color:#fff">Cennik</a></div>
-<script src="/menu.js?v=20261211" defer></script>
 </body></html>
