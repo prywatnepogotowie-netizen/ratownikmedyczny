@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gra Leki – dawka, lek, droga i postać | ratownikmedyczny.online</title>
+<meta name="description" content="Gra z lekami dla ratownika medycznego: który lek, jaka dawka, ile ml, jaka droga podania i postać w ZRM. Dorosły i dziecko z wagą – różne kombinacje, wzory przy każdej odpowiedzi.">
+<link rel="canonical" href="https://ratownikmedyczny.online/leki-gra.html">
+<script src="pro.js?v=20261210b"></script>
+<style>
+:root{--navy:#0b1f3a;--red:#e63946;--ink:#14213d;--mute:#5b6b82;--bg:#eef2f7;--line:#dfe6ef;--g:#2a9d8f;--o:#f4a261;--b:#4361ee;--p:#9d4edd}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.top{background:var(--navy)}.top .w{display:flex;justify-content:space-between;align-items:center;height:50px}.top a{color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.w{max-width:760px;margin:0 auto;padding:0 12px}.scr{display:none;padding:14px 0 70px}.scr.on{display:block}
+.hero{background:linear-gradient(135deg,#0b1f3a,#e63946);color:#fff;border-radius:22px;padding:22px}.hero h1{margin:0 0 6px;font-size:28px}.hero p{margin:0 0 6px;opacity:.95}
+.box{background:#fff;border-radius:18px;padding:14px;margin:12px 0}
+.lbl{font:800 13px system-ui;color:var(--mute);text-transform:uppercase;letter-spacing:.6px;margin:4px 0 8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 6px;font:800 15px system-ui;color:var(--ink);cursor:pointer}
+.seg button.on{border-color:var(--k,#e63946);background:var(--k,#e63946);color:#fff}
+.seg button small{display:block;font-weight:600;font-size:12px;opacity:.85}
+.btn{display:inline-block;border:0;border-radius:14px;padding:13px 18px;font:800 16px system-ui;cursor:pointer;background:var(--red);color:#fff;text-decoration:none}.btn.big{display:block;width:100%;font-size:18px;padding:16px;text-align:center}.btn.n{background:var(--navy)}.btn.g{background:var(--g)}
+.tgl{display:flex;align-items:center;gap:10px;font-weight:700}.tgl input{width:22px;height:22px}
+.hud{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin:4px 0 8px}.hud .pt{background:var(--navy);color:#fff;border-radius:999px;padding:4px 12px}
+.bar{height:8px;background:#dfe6ef;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2a9d8f,#4361ee);transition:width .3s}
+.tbar{height:6px;background:#ffe3e6;border-radius:99px;overflow:hidden;margin-top:6px}.tbar i{display:block;height:100%;background:var(--red);transition:width .2s linear}
+.qc{background:#fff;border-radius:20px;padding:16px;margin:12px 0;border-top:8px solid var(--k,#e63946)}
+.typ{display:inline-block;border-radius:999px;padding:3px 10px;font:800 12px system-ui;color:#fff;background:var(--k,#e63946);margin-bottom:8px}
+.pat{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.pat span{background:#eef2f7;border-radius:10px;padding:5px 10px;font-weight:800;font-size:14px}
+.pat .kid{background:#fff3d6;color:#8a5a00}.pat .adu{background:#e3ecff;color:#22409a}
+.q{font-size:20px;font-weight:800;margin:4px 0 12px}
+.drug{display:inline-block;background:var(--k,#e63946);color:#fff;border-radius:10px;padding:2px 9px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px;font:700 17px system-ui;color:var(--ink);cursor:pointer}
+.opt b{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+.opt.ok{border-color:#2a9d8f;background:#e8fff3}.opt.bad{border-color:#e63946;background:#fdecee}.opt:disabled{cursor:default}
+.ex{border-radius:18px;padding:14px;margin:12px 0;background:#fff;border:3px solid #2a9d8f}.ex.no{border-color:#e63946}
+.ex h3{margin:0 0 8px;font-size:19px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chip{border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.35}
+.chip i{display:block;font-style:normal;font:800 11px system-ui;text-transform:uppercase;letter-spacing:.5px;opacity:.75}
+.c1{background:#fdecee}.c2{background:#e8fff3}.c3{background:#e3ecff}.c4{background:#fff3d6}.c5{background:#f1e6ff}.c6{background:#e6f7fb}
+.wz{grid-column:1/-1;background:#0b1f3a;color:#fff}.wz i{opacity:.8}
+.tip{font-size:14px;color:#334;margin:8px 0 0}
+.end{text-align:center;background:#fff;border-radius:22px;padding:20px}.end .big{font-size:44px;font-weight:900;color:var(--red)}
+.rl div{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.rl div:last-child{border:0}
+.lockinfo{background:#fff3d6;border-radius:14px;padding:10px 12px;font-size:14px;margin-top:10px}
+body.playing .rm-buyfab,body.playing .rm-buybar,body.playing .rm-bar,body.playing .fbw-tab{display:none!important}
+.disc{font-size:12px;color:var(--mute);margin-top:14px}
+</style></head><body>
+
+<div class="w">
+<div class="scr on" id="s0">
+ <div class="hero"><h1>💊 Gra Leki</h1><p>Który lek, jaka dawka, ile ml, jaka droga i jaka postać w ZRM. Dorosły albo dziecko z wagą – za każdym razem inna kombinacja.</p><p style="font-size:14px">Po każdej odpowiedzi: pełna karta leku i wzór, jak to policzyć.</p></div>
+ <div class="box"><div class="lbl">Pacjent</div><div class="seg" id="who">
+  <button data-v="M" class="on" style="--k:#9d4edd">🎲 Mieszane<small>dorośli i dzieci</small></button>
+  <button data-v="A" style="--k:#4361ee">🧑 Dorosły<small>dawki stałe</small></button>
+  <button data-v="P" style="--k:#f4a261">🧒 Dziecko<small>wiek i waga</small></button></div></div>
+ <div class="box"><div class="lbl">Rodzaj pytań</div><div class="seg" id="typ">
+  <button data-v="all" class="on" style="--k:#e63946">🌈 Wszystko<small>5 rodzajów</small></button>
+  <button data-v="dose" style="--k:#2a9d8f">💉 Dawki i ml<small>liczenie</small></button>
+  <button data-v="drug" style="--k:#0b1f3a">🎯 Jaki lek?<small>lek, droga, postać</small></button></div>
+  <label class="tgl" style="margin-top:12px"><input type="checkbox" id="timed"> ⏱️ Na czas – 25 s na pytanie, szybciej = więcej punktów</label>
+  <div id="lockinfo"></div></div>
+ <button class="btn big" type="button" onclick="start()">▶️ Zaczynamy – 10 pytań</button>
+ <p class="disc">Dawki według kursów leków na stronie (wytyczne ERC, ChPL, rozporządzenie MZ z 22.06.2023 r.). Gra służy do nauki – w pracy zawsze sprawdzaj aktualne wytyczne, procedury i etykietę leku.</p>
+</div>
+
+<div class="scr" id="s1">
+ <div class="hud"><span id="cnt">1/10</span><span class="pt" id="pts">0 pkt</span><span id="str">🔥 0</span></div>
+ <div class="bar"><i id="prog" style="width:0"></i></div><div class="tbar" id="tb" style="display:none"><i id="tim" style="width:100%"></i></div>
+ <div id="qa"></div>
+</div>
+
+<div class="scr" id="s2"><div id="fin"></div></div>
+</div>
+
+<script>
+/* ---------- baza: przypadki (dane zgodne z kursami leków na stronie) ---------- */
+const DR={
+adrenalina:{n:'Adrenalina',f:'Amp. 1 mg / 1 ml (1:1000)',k:'#e63946'},
+amiodaron:{n:'Amiodaron',f:'Amp. 150 mg / 3 ml (50 mg/ml)',k:'#e63946'},
+atropina:{n:'Atropina',f:'Amp. 0,5 mg/ml lub 1 mg/ml',k:'#e63946'},
+adenozyna:{n:'Adenozyna',f:'Amp. 6 mg / 2 ml (3 mg/ml)',k:'#e63946'},
+budezonid:{n:'Budezonid',f:'Zawiesina do nebulizacji 0,25 lub 0,5 mg/ml (2 ml)',k:'#2a9d8f'},
+deksametazon:{n:'Deksametazon',f:'Amp. 4 mg/ml (1 ml lub 2 ml)',k:'#2a9d8f'},
+diazepam:{n:'Diazepam',f:'Amp. 10 mg / 2 ml; wlewki doodbytnicze 5 mg i 10 mg',k:'#9d4edd'},
+drotaweryna:{n:'Drotaweryna',f:'Amp. 40 mg / 2 ml (20 mg/ml)',k:'#f4a261'},
+fentanyl:{n:'Fentanyl',f:'Amp. 0,1 mg / 2 ml (50 µg/ml)',k:'#f4a261'},
+flumazenil:{n:'Flumazenil',f:'Amp. 0,5 mg / 5 ml',k:'#9d4edd'},
+furosemid:{n:'Furosemid',f:'Amp. 20 mg / 2 ml',k:'#4361ee'},
+glukagon:{n:'Glukagon',f:'Zestaw 1 mg: proszek + rozpuszczalnik',k:'#2a9d8f'},
+glukoza:{n:'Glukoza',f:'Roztwór 10% i 20%',k:'#2a9d8f'},
+heparyna:{n:'Heparyna',f:'Fiolka 5000 j.m./ml',k:'#4361ee'},
+hydrokortyzon:{n:'Hydrokortyzon',f:'Fiolka 100 mg: proszek + rozpuszczalnik',k:'#2a9d8f'},
+hydroksyzyna:{n:'Hydroksyzyna',f:'Amp. 100 mg / 2 ml',k:'#9d4edd'},
+ibuprofen:{n:'Ibuprofen',f:'Zawiesina 100 mg / 5 ml; tabletki',k:'#f4a261'},
+ipratropium:{n:'Ipratropium',f:'Roztwór do nebulizacji 0,25 mg/ml',k:'#2a9d8f'},
+ketoprofen:{n:'Ketoprofen',f:'Amp. 100 mg / 2 ml',k:'#f4a261'},
+klemastyna:{n:'Klemastyna',f:'Amp. 2 mg / 2 ml (1 mg/ml)',k:'#2a9d8f'},
+klonazepam:{n:'Klonazepam',f:'Amp. 1 mg / 1 ml + amp. rozpuszczalnika',k:'#9d4edd'},
+klopidogrel:{n:'Klopidogrel',f:'Tabletki 75 mg lub 300 mg',k:'#4361ee'},
+'kwas-acetylosalicylowy':{n:'Kwas acetylosalicylowy',f:'Tabletki (rozgryźć)',k:'#4361ee'},
+lidokaina:{n:'Lidokaina',f:'Roztwór 1% (10 mg/ml) lub 2% (20 mg/ml)',k:'#e63946'},
+mannitol:{n:'Mannitol',f:'Roztwór 15% lub 20%',k:'#4361ee'},
+metamizol:{n:'Metamizol',f:'Amp. 1 g / 2 ml',k:'#f4a261'},
+metoklopramid:{n:'Metoklopramid',f:'Amp. 10 mg / 2 ml',k:'#f4a261'},
+metoprolol:{n:'Metoprolol',f:'Amp. 5 mg / 5 ml',k:'#e63946'},
+midazolam:{n:'Midazolam',f:'Amp. 5 mg/ml',k:'#9d4edd'},
+morfina:{n:'Morfina',f:'Amp. 10 mg / 1 ml',k:'#f4a261'},
+nalokson:{n:'Nalokson',f:'Amp. 0,4 mg / 1 ml',k:'#9d4edd'},
+nitrogliceryna:{n:'Nitrogliceryna',f:'Aerozol 0,4 mg / dawkę',k:'#4361ee'},
+paracetamol:{n:'Paracetamol',f:'Roztwór do infuzji 10 mg/ml (100 ml)',k:'#f4a261'},
+salbutamol:{n:'Salbutamol',f:'Roztwór do nebulizacji 2,5 mg / 2,5 ml',k:'#2a9d8f'},
+'siarczan-magnezu':{n:'Siarczan magnezu',f:'Amp. 20% / 10 ml (2 g)',k:'#e63946'},
+'sol-fizjologiczna-nacl-09':{n:'NaCl 0,9%',f:'Worki 100–1000 ml',k:'#4361ee'},
+tietylperazyna:{n:'Tietylperazyna',f:'Amp. 6,5 mg / 1 ml',k:'#f4a261'},
+tikagrelor:{n:'Tikagrelor',f:'Tabletki 90 mg',k:'#4361ee'},
+urapidyl:{n:'Urapidyl',f:'Amp. 25 mg / 5 ml',k:'#4361ee'},
+'kwas-traneksamowy':{n:'Kwas traneksamowy',f:'Amp. 500 mg / 5 ml',k:'#e63946'},
+'wodoroweglan-sodu-84':{n:'Wodorowęglan sodu 8,4%',f:'Roztwór 8,4% (1 ml = 1 mmol)',k:'#4361ee'}
+};
+/* who: A dorosły, P dziecko. dose: tekst albo {kg:na kg, u:jednostka, max, ml:ml na jednostkę} albo {age:[[do lat,'dawka','ml']]} albo {w:[[do kg,'dawka']]}.
+   bad: błędne dawki (dla dawek tekstowych). r: droga. why: krótko po co / uwaga. age:[od,do] lat dla dzieci. */
+const C=[
+{d:'adrenalina',who:'A',ind:'NZK – asystolia / PEA',sc:'Dorosły, NZK, na monitorze asystolia. Masz dostęp iv. Lek od razu po uzyskaniu dostępu?',dose:'1 mg',bad:['0,5 mg','0,1 mg','3 mg'],r:'iv/io',ml:'1 ml (lub rozcieńczona do 10 ml)',why:'Rytm nie do defibrylacji – 1 mg jak najszybciej, potem co 3–5 min. Przepłucz 20 ml płynu.'},
+{d:'adrenalina',who:'P',age:[1,12],ind:'NZK u dziecka',sc:'Dziecko w NZK, asystolia, masz dostęp doszpikowy. Pierwszy lek?',dose:{kg:10,u:'µg',max:1000,dil:'1 mg rozcieńczony do 10 ml = 100 µg/ml',per:100},r:'iv/io',why:'10 µg/kg, maks. 1 mg, co 3–5 min. Po rozcieńczeniu 1 mg do 10 ml: 0,1 ml/kg.'},
+{d:'adrenalina',who:'A',ind:'Anafilaksja',sc:'Dorosła kobieta po użądleniu: obrzęk warg, świst, RR 80/50. Pierwszy lek?',dose:'0,5 mg',bad:['1 mg','0,1 mg','0,05 mg'],r:'im (w udo)',ml:'0,5 ml nierozcieńczonej',why:'Domięśniowo w przednio-boczną część uda, powtórka co 5 min. Nigdy bolus 1 mg iv u pacjenta z tętnem.'},
+{d:'adrenalina',who:'P',age:[2,14],ind:'Anafilaksja u dziecka',sc:'Dziecko po zjedzeniu orzeszków: pokrzywka, obrzęk języka, świst. Pierwszy lek?',dose:{age:[[5,'150 µg','0,15 ml'],[12,'300 µg','0,3 ml'],[99,'500 µg','0,5 ml']]},r:'im (w udo)',why:'Dawka wg wieku: < 6 lat 150 µg, 6–12 lat 300 µg, > 12 lat 500 µg. Roztwór 1 mg/ml, nierozcieńczony.'},
+{d:'adrenalina',who:'P',age:[1,5],ind:'Ciężki krup',sc:'Dziecko z krupem: stridor w spoczynku, wciąganie mostka, niepokój. Lek do nebulizacji, który działa najszybciej?',dose:{kg:0.5,u:'ml',max:5,ml0:1},r:'nebulizacja',why:'0,5 ml/kg roztworu 1 mg/ml (maks. 5 ml) w ciężkim krupie. Efekt szybki, ale krótki – obserwuj.'},
+{d:'amiodaron',who:'A',ind:'NZK – VF/pVT po 3. defibrylacji',sc:'Dorosły, VF utrzymuje się po 3. defibrylacji. Lek antyarytmiczny?',dose:'300 mg',bad:['150 mg','450 mg','5 mg/kg'],r:'iv/io (szybki bolus)',ml:'6 ml',why:'Po 3. defibrylacji 300 mg, po 5. – 150 mg. Rozpuszczalnik: tylko 5% glukoza.'},
+{d:'amiodaron',who:'P',age:[1,12],ind:'NZK u dziecka – VF/pVT',sc:'Dziecko, VF po 3. defibrylacji. Lek antyarytmiczny?',dose:{kg:5,u:'mg',max:300,per:50},r:'iv/io',why:'5 mg/kg, maks. 300 mg na dawkę. Ampułka 50 mg/ml → 0,1 ml/kg.'},
+{d:'atropina',who:'A',ind:'Bradykardia objawowa',sc:'Dorosły, HR 34/min, zawroty głowy, RR 80/50. Pierwszy lek?',dose:'0,5 mg',bad:['1 mg','3 mg','0,1 mg'],r:'iv',why:'0,5 mg co 3–5 min, łącznie maks. 3 mg. Nie w NZK. Przy bloku poniżej AV myśl o stymulacji.'},
+{d:'atropina',who:'P',age:[1,12],ind:'Bradykardia u dziecka',sc:'Dziecko z objawową bradykardią z pobudzenia nerwu błędnego, natlenione. Lek?',dose:{kg:20,u:'µg',max:500},r:'iv/io',why:'20 µg/kg, maks. 0,5 mg. U dzieci bradykardia to najczęściej niedotlenienie – najpierw tlen i wentylacja.'},
+{d:'adenozyna',who:'A',ind:'Miarowy częstoskurcz z wąskimi QRS',sc:'Dorosła, stabilna, HR 190/min, wąskie QRS, manewry wagalne nie pomogły. Lek?',dose:'6 mg',bad:['3 mg','12 mg','0,6 mg'],r:'iv – szybki bolus + 20 ml NaCl',ml:'2 ml',why:'6 → 12 → 18 mg. Duża żyła (dół łokciowy), szybki bolus i od razu 20 ml NaCl. Uprzedź pacjenta o dyskomforcie.'},
+{d:'budezonid',who:'P',age:[1,6],ind:'Krup (łagodny/umiarkowany)',sc:'Dziecko z krupem: szczekający kaszel, stridor tylko przy płaczu. Lek wziewny?',dose:'2 mg',bad:['0,2 mg','20 mg','0,5 mg/kg'],r:'nebulizacja',why:'2 mg w jednej nebulizacji (lub 2 × 1 mg co 30 min). Zawiesina – wstrząśnij.'},
+{d:'deksametazon',who:'P',age:[1,6],ind:'Krup',sc:'Dziecko z krupem, stan stabilny. Steroid działający do 2 dni, także doustnie?',dose:'0,15–0,6 mg/kg',bad:['1,5–6 mg/kg','0,015 mg/kg','4 mg/kg'],r:'iv/im lub doustnie',why:'Jednorazowo 0,15–0,6 mg/kg. Działa godzinami – to nie lek ratunkowy.'},
+{d:'diazepam',who:'A',ind:'Drgawki',sc:'Dorosły, drgawki uogólnione od 6 minut, glikemia 110 mg/dl, masz dostęp iv. Lek?',dose:'10 mg',bad:['1 mg','20 mg','50 mg'],r:'iv (powoli, duża żyła)',ml:'2 ml',why:'Zwykle 10 mg (0,15–0,2 mg/kg), można powtórzyć raz. Maks. 5 mg/min, bez rozcieńczania.'},
+{d:'diazepam',who:'P',age:[1,8],ind:'Drgawki u dziecka',sc:'Dziecko drgawki od 6 minut, brak dostępu iv. Lek doodbytniczo?',dose:{w:[[14.9,'5 mg'],[999,'10 mg']]},r:'doodbytniczo (wlewka)',why:'Wlewka: poniżej 15 kg – 5 mg, od 15 kg – 10 mg. Przed szpitalem maks. 2 dawki benzodiazepiny.'},
+{d:'drotaweryna',who:'A',ind:'Kolka (nerkowa, żółciowa)',sc:'Dorosły z kolką nerkową, wykluczone groźne przyczyny. Lek rozkurczowy?',dose:'40–80 mg',bad:['4–8 mg','400 mg','240 mg'],r:'iv powoli',ml:'2–4 ml',why:'40–80 mg iv powoli, pacjent leży. Maks. 240 mg na dobę.'},
+{d:'fentanyl',who:'A',kgA:[60,100],ind:'Silny ból',sc:'Dorosły ze złamaniem uda, ból 9/10. Silny opioid, dawka początkowa?',dose:{kg:1,u:'µg',per:50},r:'iv (powoli)',why:'1 µg/kg, potem 0,5 µg/kg co 5 min do ulgi. 1 ml = 50 µg. Odtrutka: nalokson.'},
+{d:'flumazenil',who:'A',ind:'Zatrucie benzodiazepinami',sc:'Dorosła, po przedawkowaniu benzodiazepiny, oddech słaby, bez padaczki w wywiadzie. Odtrutka?',dose:'0,2 mg',bad:['2 mg','0,02 mg','1 mg od razu'],r:'iv',ml:'2 ml',why:'0,2 mg, potem 0,1 mg co 60 s, zwykle do 1 mg. Najpierw ABC i worek. Ryzyko drgawek i resedacji.'},
+{d:'furosemid',who:'A',ind:'Obrzęk płuc',sc:'Dorosły z obrzękiem płuc, RR 170/100, nie bierze diuretyków. Diuretyk?',dose:'20–40 mg',bad:['200 mg','2–4 mg','1 mg/kg'],r:'iv powoli',ml:'2–4 ml',why:'20–40 mg iv, maks. 4 mg/min. Nie we wstrząsie i odwodnieniu. Leczonym przewlekle 1–2× dawka domowa.'},
+{d:'glukagon',who:'A',ind:'Hipoglikemia bez dostępu iv',sc:'Dorosły cukrzyk, glikemia 30 mg/dl, nieprzytomny, nie da się założyć wkłucia. Lek?',dose:'1 mg',bad:['0,1 mg','5 mg','0,5 mg'],r:'im',why:'1 mg im (cała strzykawka). Brak poprawy po 10–15 min → glukoza iv. Nie działa po alkoholu i głodzeniu.'},
+{d:'glukagon',who:'P',age:[1,6],ind:'Hipoglikemia u małego dziecka bez dostępu iv',sc:'Dziecko z cukrzycą, glikemia 35 mg/dl, nieprzytomne, brak dostępu iv. Lek domięśniowo?',dose:{w:[[24.9,'0,5 mg'],[999,'1 mg']]},r:'im',why:'Poniżej 25 kg – 0,5 mg (pół strzykawki), od 25 kg – 1 mg.'},
+{d:'glukoza',who:'A',ind:'Hipoglikemia',sc:'Dorosły, glikemia 38 mg/dl, splątany, nie połyka, masz dostęp iv. Lek?',dose:'15–20 g',bad:['1–2 g','50–100 g','0,2 g'],r:'iv',ml:'75–100 ml 20% (lub 150–200 ml 10%)',why:'15–20 g glukozy. 20% tylko do dużej żyły, z przepłukaniem. Kontrola glikemii po 10–15 min.'},
+{d:'glukoza',who:'P',age:[1,12],ind:'Hipoglikemia u dziecka',sc:'Dziecko, glikemia 40 mg/dl, senne, nie połyka, masz dostęp iv. Lek?',dose:{kg:0.2,u:'g',per:0.1,sol:'glukozy 10%'},r:'iv',why:'0,2 g/kg = 2 ml/kg glukozy 10%. Kontrola glikemii po 10–15 min.'},
+{d:'heparyna',who:'A',ind:'STEMI przed PCI',sc:'STEMI, transport do pracowni hemodynamiki, wykluczone rozwarstwienie aorty. Lek przeciwkrzepliwy wg protokołu?',dose:'5000 j.m.',bad:['500 j.m.','50 000 j.m.','5000 mg'],r:'iv',ml:'1 ml',why:'70–100 j.m./kg, w wielu protokołach 5000 j.m. Jednostki, nie miligramy – sprawdzaj z drugą osobą.'},
+{d:'hydrokortyzon',who:'A',ind:'Przełom nadnerczowy',sc:'Dorosły z niedoczynnością kory nadnerczy, wymioty, RR 70/40. Lek od razu przy samym podejrzeniu?',dose:'100 mg',bad:['10 mg','1 g','25 mg'],r:'iv/im',why:'100 mg iv/im od razu. W ciężkiej astmie 100–200 mg. Kontroluj glikemię.'},
+{d:'hydrokortyzon',who:'P',age:[1,14],ind:'Przełom nadnerczowy u dziecka',sc:'Dziecko z wrodzonym przerostem nadnerczy, wymioty, apatia, hipotensja. Steroid?',dose:{age:[[2,'25 mg'],[12,'50 mg'],[99,'100 mg']]},r:'iv/im',why:'Wg wieku: < 3 lat 25 mg, 3–12 lat 50 mg, > 12 lat 100 mg.'},
+{d:'hydroksyzyna',who:'A',ind:'Lęk, pobudzenie (po wykluczeniu przyczyn)',sc:'Dorosły z silnym lękiem, glikemia i SpO₂ w normie, QT prawidłowy. Lek uspokajający bez uzależnienia?',dose:'50–100 mg',bad:['5–10 mg','500 mg','1 mg/kg'],r:'im',ml:'1–2 ml',why:'50–100 mg im, maks. 100 mg/dobę, u starszych 50 mg. Nie przy wydłużonym QT.'},
+{d:'ibuprofen',who:'P',age:[1,12],ind:'Gorączka/ból u dziecka',sc:'Dziecko z gorączką 39,5°C, dobrze nawodnione. Lek doustny w zawiesinie?',dose:{kg:10,u:'mg',max:400,per:20},r:'doustnie',why:'10 mg/kg co 6–8 h. Zawiesina 100 mg/5 ml → 0,5 ml/kg. W odwodnieniu wybierz paracetamol.'},
+{d:'ibuprofen',who:'A',ind:'Ból/gorączka',sc:'Dorosły z bólem zęba, bez przeciwwskazań do NLPZ. Dawka doustna?',dose:'400 mg',bad:['40 mg','4 g','1200 mg jednorazowo'],r:'doustnie',why:'200–400 mg, maks. 1200 mg/dobę bez nadzoru lekarza.'},
+{d:'ipratropium',who:'A',ind:'Zaostrzenie astmy/POChP',sc:'Dorosły z ciężkim zaostrzeniem astmy, dostał już salbutamol. Co dodasz do nebulizacji?',dose:'500 µg',bad:['50 µg','5 mg','0,05 mg'],r:'nebulizacja',ml:'2 ml',why:'500 µg = 2 ml roztworu 0,25 mg/ml, zawsze jako dodatek do salbutamolu.'},
+{d:'ketoprofen',who:'A',ind:'Kolka nerkowa',sc:'Dorosły z kolką nerkową, nerki wydolne, nie krwawi. Silny NLPZ we wlewie?',dose:'100 mg',bad:['10 mg','1 g','300 mg'],r:'iv wlew w 100 ml NaCl (30–60 min)',ml:'2 ml',why:'100 mg we wlewie lub głęboko im, maks. 200 mg/dobę. Tylko dorośli.'},
+{d:'klemastyna',who:'A',ind:'Pokrzywka, świąd (nie wstrząs)',sc:'Dorosły z pokrzywką po leku, bez duszności, RR prawidłowe. Lek przeciwhistaminowy?',dose:'2 mg',bad:['20 mg','0,2 mg','10 mg'],r:'iv powoli (2–3 min) lub im',ml:'2 ml',why:'2 mg, maks. 4 mg/dobę. W anafilaksji najpierw adrenalina.'},
+{d:'klonazepam',who:'A',ind:'Drgawki',sc:'Dorosły w stanie padaczkowym, glikemia prawidłowa, dostęp iv. Benzodiazepina z ampułką + rozpuszczalnikiem?',dose:'1 mg',bad:['10 mg','0,1 mg','5 mg'],r:'iv powoli',why:'1 mg iv powoli, u dzieci 0,5 mg. Maks. 2 dawki benzodiazepin przed szpitalem.'},
+{d:'klopidogrel',who:'A',ind:'STEMI przed pierwotną PCI',sc:'STEMI, ośrodek PCI zlecił drugi lek przeciwpłytkowy (tabletki). Dawka nasycająca klopidogrelu?',dose:'600 mg',bad:['75 mg','60 mg','1200 mg'],r:'doustnie',why:'600 mg przed PCI razem z ASA. Fibrynoliza: 300 mg (do 75 lat) / 75 mg (powyżej 75 lat).'},
+{d:'kwas-acetylosalicylowy',who:'A',ind:'OZW',sc:'Dorosły z bólem wieńcowym, STEMI w EKG, bez alergii, bez krwawienia. Pierwszy lek przeciwpłytkowy?',dose:'150–300 mg',bad:['15–30 mg','1 g','75 mg'],r:'doustnie (rozgryźć)',why:'150–300 mg, tabletka bez powłoki – rozgryźć. Nigdy przy rozwarstwieniu aorty.'},
+{d:'lidokaina',who:'A',ind:'NZK – VF, brak amiodaronu',sc:'Dorosły, VF po 3. defibrylacji, w ambulansie nie ma amiodaronu. Zamiennik?',dose:'100 mg',bad:['10 mg','300 mg','1 g'],r:'iv/io',ml:'5 ml roztworu 2%',why:'100 mg po 3. wyładowaniu, 50 mg po 5. Czytaj etykietę: 2% = 20 mg/ml.'},
+{d:'lidokaina',who:'P',age:[1,12],ind:'NZK u dziecka – VF, brak amiodaronu',sc:'Dziecko, VF po 3. defibrylacji, brak amiodaronu. Zamiennik?',dose:{kg:1,u:'mg',max:100,per:20,sol:'roztworu 2%'},r:'iv/io',why:'1 mg/kg (maks. 100 mg). Roztwór 2% = 20 mg/ml.'},
+{d:'mannitol',who:'A',kgA:[60,100],ind:'Objawy wgłobienia',sc:'Dorosły po urazie głowy, anizokoria, spadek GCS o 3 pkt, RR prawidłowe. Lek osmotyczny?',dose:{kg:0.5,u:'g',per:0.2,sol:'roztworu 20%'},r:'iv w 15–20 min',why:'0,5 g/kg. 20% = 0,2 g/ml, więc 80 kg = 40 g = 200 ml. Nie przy hipotensji.'},
+{d:'metamizol',who:'A',ind:'Ból, kolka',sc:'Dorosły z kolką żółciową. Lek przeciwbólowy i rozkurczowy w ampułce 1 g / 2 ml?',dose:'1 g',bad:['100 mg','5 g','10 mg/kg'],r:'iv powoli (pacjent leży)',ml:'2 ml',why:'1 g = 2 ml, maks. 1 ml/min. Na dobę maks. 4–5 g.'},
+{d:'metoklopramid',who:'A',ind:'Nudności i wymioty',sc:'Dorosły z uporczywymi wymiotami, wykluczona niedrożność. Lek przeciwwymiotny?',dose:'10 mg',bad:['1 mg','100 mg','30 mg'],r:'iv powoli (min. 3 min)',ml:'2 ml',why:'10 mg = 2 ml. Maks. 30 mg/dobę. Uwaga na dystonię u młodych.'},
+{d:'metoprolol',who:'A',ind:'Tachyarytmia u stabilnego pacjenta',sc:'Dorosły stabilny, szybka czynność komór, decyzja o β-blokerze iv pod EKG. Dawka?',dose:'5 mg',bad:['50 mg','0,5 mg','15 mg od razu'],r:'iv 1–2 mg/min',ml:'5 ml',why:'5 mg = 5 ml, powtarzać co 5 min. Nigdy z werapamilem iv.'},
+{d:'midazolam',who:'A',ind:'Drgawki bez dostępu iv',sc:'Dorosły (75 kg), drgawki 7 minut, brak dostępu iv. Benzodiazepina domięśniowo?',dose:'10 mg',bad:['1 mg','50 mg','0,5 mg'],r:'im',ml:'2 ml (amp. 5 mg/ml)',why:'10 mg im u dorosłego > 40 kg. Sprawdź stężenie ampułki: 5 mg/ml czy 1 mg/ml.'},
+{d:'midazolam',who:'P',age:[1,12],ind:'Drgawki u dziecka',sc:'Dziecko drgawki 6 minut, brak dostępu iv. Benzodiazepina im lub donosowo – zakres dawki?',dose:'0,2–0,3 mg/kg',bad:['2–3 mg/kg','0,02 mg/kg','10 mg niezależnie od wagi'],r:'im, donosowo lub podpoliczkowo',why:'0,2–0,3 mg/kg wg wieku i drogi. Worek i ssak w gotowości.'},
+{d:'morfina',who:'A',ind:'Ból (miareczkowanie)',sc:'Dorosły po urazie, ból 8/10. Opioid miareczkowany po kilka mg co 5 min?',dose:'2–3 mg co 5 min',bad:['20–30 mg','0,2 mg','10 mg jednorazowo'],r:'iv',ml:'2–3 ml (10 mg rozcieńczone do 10 ml)',why:'Rozcieńcz 10 mg do 10 ml → 1 mg = 1 ml. Do 0,1 mg/kg łącznie. Odtrutka: nalokson.'},
+{d:'nalokson',who:'A',ind:'Zatrucie opioidami',sc:'Dorosły, 5 oddechów/min, szpilkowate źrenice. Wentylujesz workiem. Odtrutka iv?',dose:'0,04–0,4 mg',bad:['4 mg','0,004 mg','2 mg od razu'],r:'iv (lub 0,4 mg im/sc)',ml:'1–2 ml rozcieńczonego (0,04 mg/ml)',why:'Rozcieńcz 0,4 mg do 10 ml i miareczkuj do wydolnego oddechu. Działa krócej niż opioid.'},
+{d:'nalokson',who:'P',age:[1,12],ind:'Zatrucie opioidami u dziecka',sc:'Dziecko połknęło tabletki z opioidem, bradypnoe, szpilkowate źrenice. Odtrutka iv?',dose:{kg:0.01,u:'mg'},r:'iv',why:'0,01 mg/kg wg ChPL, kolejna dawka wg efektu. Najpierw drożność i wentylacja.'},
+{d:'nitrogliceryna',who:'A',ind:'Ból wieńcowy',sc:'Dorosły z bólem wieńcowym, RR 150/90, bez PDE-5, V4R bez uniesienia. Lek pod język?',dose:'0,4 mg',bad:['4 mg','0,04 mg','1 mg'],r:'podjęzykowo',why:'0,4 mg co 5 min, zwykle maks. 3 dawki. RR ≥ 90 przed każdą dawką. Nie po sildenafilu (24 h).'},
+{d:'paracetamol',who:'A',ind:'Ból/gorączka (> 50 kg)',sc:'Dorosły 80 kg z gorączką i bólem, wątroba zdrowa. Wlew przeciwbólowy?',dose:'1 g',bad:['100 mg','4 g','15 mg'],r:'iv wlew 15 min',ml:'100 ml',why:'1 g = 100 ml, co najmniej co 4 h, maks. 4 g/dobę (3 g przy ryzyku uszkodzenia wątroby).'},
+{d:'paracetamol',who:'P',age:[1,10],ind:'Ból/gorączka u dziecka (10–33 kg)',sc:'Dziecko z gorączką, nie może przyjmować doustnie. Wlew dożylny?',dose:{kg:15,u:'mg',per:10},r:'iv wlew 15 min',why:'15 mg/kg (dzieci 10–33 kg). Roztwór 10 mg/ml → 1,5 ml/kg.'},
+{d:'salbutamol',who:'A',ind:'Napad astmy',sc:'Dorosła z napadem astmy, świsty, mówi zdaniami, SpO₂ 92%. Pierwszy lek?',dose:'2,5–5 mg',bad:['0,25 mg','25 mg','100 µg w nebulizacji'],r:'nebulizacja (tlen 6–8 l/min)',ml:'2,5–5 ml',why:'2,5–5 mg co 20 min w 1. godzinie. Drżenie i tachykardia to typowe działania.'},
+{d:'salbutamol',who:'P',age:[2,10],ind:'Napad astmy u dziecka',sc:'Dziecko z napadem astmy, świsty, SpO₂ 93%. Pierwszy lek do nebulizacji?',dose:'2,5 mg',bad:['25 mg','0,25 mg','10 mg'],r:'nebulizacja',ml:'2,5 ml',why:'2,5 mg, starsze dzieci do 5 mg wg wytycznych.'},
+{d:'siarczan-magnezu',who:'A',ind:'Torsade de pointes',sc:'Dorosły z nawracającym torsade de pointes, ma tętno. Lek?',dose:'2 g',bad:['200 mg','20 g','4 g'],r:'iv',ml:'10 ml roztworu 20%',why:'2 g = 1 ampułka 20% (10 ml). W rzucawce 4 g. Odtrutka: wapń.'},
+{d:'siarczan-magnezu',who:'A',ind:'Rzucawka',sc:'Ciężarna w 36. tygodniu, drgawki, RR 180/110. Dawka nasycająca leku?',dose:'4 g',bad:['2 g','40 g','400 mg'],r:'iv przez 15–20 min',ml:'20 ml roztworu 20%',why:'4 g przez 15–20 min. Zanik odruchu kolanowego = przedawkowanie.'},
+{d:'sol-fizjologiczna-nacl-09',who:'A',ind:'Wstrząs hipowolemiczny',sc:'Dorosły odwodniony, RR 80/50, płuca czyste. Bolus płynu?',dose:'250–500 ml',bad:['25–50 ml','2–3 litry od razu','10 ml/kg'],r:'iv szybko',why:'Bolus 250–500 ml i ocena po każdym. W urazie z krwotokiem – małe bolusy (hipotensja permisywna).'},
+{d:'sol-fizjologiczna-nacl-09',who:'P',age:[1,12],ind:'Wstrząs u dziecka',sc:'Dziecko odwodnione, tachykardia, nawrót kapilarny 4 s. Bolus płynu?',dose:{kg:10,u:'ml'},r:'iv/io',why:'10 ml/kg w bolusie, potem ponowna ocena.'},
+{d:'tietylperazyna',who:'A',ind:'Wymioty, zawroty błędnikowe',sc:'Dorosły z zawrotami głowy i wymiotami, wykluczony udar. Lek z fenotiazyn domięśniowo?',dose:'6,5 mg',bad:['65 mg','0,65 mg','10 mg'],r:'im',ml:'1 ml',why:'6,5 mg = 1 ampułka. Nie u dzieci. Pacjent leży – możliwa hipotensja.'},
+{d:'tikagrelor',who:'A',ind:'OZW – po konsultacji',sc:'STEMI, lekarz w teletransmisji zlecił tikagrelor. Dawka nasycająca?',dose:'180 mg',bad:['90 mg','18 mg','600 mg'],r:'doustnie',why:'180 mg = 2 tabletki po 90 mg, razem z ASA. Tylko po konsultacji.'},
+{d:'urapidyl',who:'A',ind:'Stan nagły nadciśnieniowy',sc:'Dorosły, RR 230/130 z obrzękiem płuc. Lek obniżający RR bez odruchowej tachykardii?',dose:'10–50 mg',bad:['100–200 mg','1–5 mg','25 mg/kg'],r:'iv powoli',ml:'2–10 ml',why:'10–50 mg iv powoli, ocena po 5 min. MAP maks. −25% w 1. godzinie.'},
+{d:'kwas-traneksamowy',who:'A',ind:'Uraz z krwotokiem',sc:'Dorosły po wypadku, krwotok, wstrząs, 40 minut od urazu. Lek hamujący fibrynolizę?',dose:'1 g',bad:['100 mg','5 g','15 mg/kg'],r:'iv powoli przez 10 min',ml:'10 ml (2 amp. 500 mg/5 ml)',why:'1 g przez 10 min, im wcześniej, tym lepiej. Szybki bolus może obniżyć RR.'},
+{d:'kwas-traneksamowy',who:'P',age:[2,12],ind:'Uraz z krwotokiem u dziecka',sc:'Dziecko po urazie, krwotok, wstrząs. Lek hamujący fibrynolizę?',dose:{kg:15,u:'mg',max:1000,per:100},r:'iv przez 10 min',why:'15 mg/kg, maks. 1 g, przez 10 min. Ampułka 500 mg/5 ml = 100 mg/ml.'},
+{d:'wodoroweglan-sodu-84',who:'A',kgA:[60,90],ind:'Zatrucie TLPD z szerokim QRS',sc:'Dorosły po przedawkowaniu trójpierścieniowych leków przeciwdepresyjnych, QRS 160 ms. Lek?',dose:{kg:1,u:'mmol',kgMax:2,per:1},r:'iv (osobna linia)',why:'1–2 mmol/kg, powtarzać wg QRS. 8,4%: 1 ml = 1 mmol. Nie z wapniem i katecholaminami.'}
+];
+const FREE=["adenozyna","adrenalina","amiodaron","atropina","budezonid","deksametazon","diazepam","drotaweryna","fentanyl","flumazenil","furosemid","glukagon"];
+const ROUTES=['iv','im','doustnie','podjęzykowo','nebulizacja','doodbytniczo','iv/io','donosowo','sc','iv wlew'];
+const COL=['#e63946','#f4a261','#2a9d8f','#4361ee'];
+
+/* ---------- narzędzia ---------- */
+const $=id=>document.getElementById(id),R=a=>a[Math.floor(Math.random()*a.length)],sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const nf=x=>{const r=x>=100?Math.round(x):x>=10?Math.round(x*10)/10:x>=1?Math.round(x*100)/100:Math.round(x*1000)/1000;return String(r).replace('.',',')};
+const isPro=()=>window.RM&&RM.isPro?RM.isPro():true;
+let WHO='M',TYP='all',Q=[],I=0,score=0,streak=0,res=[],T=null,t0=0;
+document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));if(s.id==='who')WHO=b.dataset.v;else TYP=b.dataset.v}));
+function lockInfo(){if(!isPro())$('lockinfo').innerHTML=`<div class="lockinfo">🔓 W wersji darmowej losujesz z ${FREE.length} leków (adenozyna – glukagon). <a href="cennik.html"><b>Pro</b></a> = wszystkie ${Object.keys(DR).length} leków w grze.</div>`}
+lockInfo();
+
+/* pacjent: wiek → waga (APLS: (wiek+4)×2 do 10 lat, potem ~3×wiek) */
+function patient(c){if(c.who==='A'){const kg=c.kgA?Math.round((c.kgA[0]+Math.random()*(c.kgA[1]-c.kgA[0]))/5)*5:null;return{a:1,kg}}
+ const age=c.age[0]+Math.floor(Math.random()*(c.age[1]-c.age[0]+1)),kg=age<=10?(age+4)*2:Math.round(age*3.2);return{age,kg}}
+const lat=n=>n===1?'rok':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'lata':'lat';
+
+/* dawka dla przypadku i pacjenta → {txt, ml, wz (wzór), alt:[błędne]} */
+function doseOf(c,p){const D=c.dose;
+ if(typeof D==='string')return{txt:D,ml:c.ml||null,alt:c.bad};
+ if(D.age){const r=D.age.find(x=>p.age<=x[0]);const all=D.age.map(x=>x[1]);return{txt:r[1],ml:r[2]||null,wz:`Wiek ${p.age} ${lat(p.age)} → ${r[1]}${r[2]?' = '+r[2]:''}`,alt:all.filter(x=>x!==r[1]).concat(['1 mg','5 mg','50 mg'])}}
+ if(D.w){const r=D.w.find(x=>p.kg<=x[0]);const all=D.w.map(x=>x[1]);return{txt:r[1],wz:`Waga ${p.kg} kg → ${r[1]}`,alt:all.filter(x=>x!==r[1]).concat(['20 mg','1 mg','0,1 mg'])}}
+ const raw=D.kg*p.kg,capped=D.max&&raw>D.max,v=capped?D.max:raw,u=D.u;
+ let txt=nf(v)+' '+u,wz=`${nf(D.kg)} ${u}/kg × ${p.kg} kg = ${nf(raw)} ${u}`+(capped?` → maks. ${nf(D.max)} ${u}`:'');
+ if(D.kgMax){txt=nf(v)+'–'+nf(D.kgMax*p.kg)+' '+u;wz=`${nf(D.kg)}–${nf(D.kgMax)} ${u}/kg × ${p.kg} kg = ${txt}`}
+ let ml=null;if(D.per){const m=v/D.per;ml=nf(m)+' ml'+(D.sol?' '+D.sol:'');wz+=` · ${D.dil||('stężenie '+nf(D.per)+' '+u+'/ml')} → ${nf(v)} : ${nf(D.per)} = ${nf(m)} ml`}
+ if(D.ml0){ml=null;}
+ const alt=[v*10,v/10,v*2,capped?raw:v/2].map(x=>nf(x)+' '+u);if(D.kgMax)alt.splice(0,4,nf(v*10)+'–'+nf(D.kgMax*p.kg*10)+' '+u,nf(v/10)+'–'+nf(D.kgMax*p.kg/10)+' '+u,nf(v*5)+' '+u);
+ return{txt,ml,wz,alt,v,D}}
+
+/* opisy pacjenta */
+const patTxt=(c,p)=>c.who==='A'?`<span class="adu">🧑 Dorosły${p.kg?', '+p.kg+' kg':''}</span>`:`<span class="kid">🧒 Dziecko, ${p.age} ${lat(p.age)}</span><span class="kid">⚖️ ok. ${p.kg} kg</span>`;
+
+/* ---------- budowa pytań ---------- */
+function pool(){return C.filter(c=>(WHO==='M'||c.who===WHO)&&(isPro()||FREE.includes(c.d)))}
+function mk(c){const p=patient(c),ds=doseOf(c,p),d=DR[c.d],types=[];
+ if(TYP!=='dose'){types.push('lek','droga','postac')}
+ if(TYP!=='drug'){types.push('dawka','dawka');if(ds.ml)types.push('ml')}
+ const t=R(types);let q,ok,opts;
+ const others=()=>sh(Object.keys(DR).filter(x=>x!==c.d&&!EX.some(g=>g.includes(x)&&g.includes(c.d))));
+ if(t==='lek'){q=c.sc;ok=d.n;opts=others().slice(0,3).map(k=>DR[k].n)}
+ if(t==='dawka'){q=`<span class="drug">${d.n}</span> – ${c.ind}. Jaka dawka?`;ok=ds.txt;opts=ds.alt}
+ if(t==='ml'){q=`<span class="drug">${d.n}</span> – ${c.ind}. Dawka ${ds.txt}. Ile ml podasz?`+(c.dose.dil?` <small>(${c.dose.dil})</small>`:'');ok=ds.ml;opts=[10,0.1,2,0.5].map(f=>scl(ok,f))}
+ if(t==='droga'){q=`<span class="drug">${d.n}</span> – ${c.ind}. Jak podasz?`;ok=c.r;const lo=c.r.toLowerCase();opts=sh(ROUTES.filter(x=>!x.split(/[\/ ]/).some(p=>p.length>1&&lo.includes(p))))}
+ if(t==='postac'){q=`W jakiej postaci jest <span class="drug">${d.n}</span> w ZRM?`;ok=d.f;opts=others().slice(0,3).map(k=>DR[k].f)}
+ opts=[...new Set(opts.filter(x=>x&&x!==ok))].slice(0,3);for(const f of ['0,5 mg','2 mg','25 mg','100 µg','10 ml']){if(opts.length>=3)break;if(f!==ok&&!opts.includes(f))opts.push(f)}
+ return{c,p,ds,t,q,ok,opts:sh([ok].concat(opts))}}
+/* liczby przed pierwszym "ml" przemnożone przez f (błędne odpowiedzi) */
+function scl(s,f){const i=s.indexOf('ml');const a=i<0?s:s.slice(0,i),b=i<0?'':s.slice(i);return a.replace(/\d+(,\d+)?/g,m=>nf(parseFloat(m.replace(',','.'))*f))+b}
+/* leki, które w tym samym scenariuszu mogłyby być też poprawne – nie są dystraktorami dla siebie */
+const EX=[['diazepam','midazolam','klonazepam'],['klopidogrel','tikagrelor','kwas-acetylosalicylowy','heparyna'],['amiodaron','lidokaina'],['metamizol','ketoprofen','drotaweryna','paracetamol','ibuprofen','morfina','fentanyl'],['budezonid','deksametazon','adrenalina'],['glukoza','glukagon'],['metoklopramid','tietylperazyna'],['salbutamol','ipratropium','siarczan-magnezu','hydrokortyzon'],['urapidyl','furosemid','nitrogliceryna'],['flumazenil','nalokson']];
+const TL={lek:['🎯 Jaki lek?','#0b1f3a'],dawka:['💉 Dawka','#2a9d8f'],ml:['🧪 Ile ml?','#4361ee'],droga:['🛣️ Droga podania','#9d4edd'],postac:['📦 Postać w ZRM','#f4a261']};
+
+function start(){const P=pool();if(P.length<4){alert('Za mało leków dla tego wyboru.');return}
+ const pick=sh(P);Q=[];const used={};for(const c of pick.concat(sh(P))){if(Q.length>=10)break;const key=c.d+c.who+c.ind;if(used[key]&&Q.length<P.length)continue;used[key]=1;Q.push(mk(c))}
+ I=0;score=0;streak=0;res=[];show('s1');document.body.classList.add('playing');ask()}
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
+function ask(){const x=Q[I],tl=TL[x.t];$('cnt').textContent=(I+1)+'/'+Q.length;$('pts').textContent=score+' pkt';$('str').textContent='🔥 '+streak;$('prog').style.width=(I/Q.length*100)+'%';
+ $('qa').innerHTML=`<div class="qc" style="--k:${tl[1]}"><span class="typ">${tl[0]}</span><div class="pat">${patTxt(x.c,x.p)}<span>🎯 ${x.c.ind}</span></div><div class="q">${x.q}</div>
+ <div class="opts">${x.opts.map((o,i)=>`<button class="opt" type="button" data-i="${i}"><b style="background:${COL[i]}">${'ABCD'[i]}</b><span>${o}</span></button>`).join('')}</div></div><div id="ex"></div>`;
+ $('qa').querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+ clearInterval(T);const timed=$('timed').checked;$('tb').style.display=timed?'block':'none';t0=Date.now();
+ if(timed){T=setInterval(()=>{const left=Math.max(0,25-(Date.now()-t0)/1000);$('tim').style.width=(left/25*100)+'%';if(left<=0){clearInterval(T);answer(-1)}},200)}}
+function card(x,ok){const d=DR[x.c.d],ds=x.ds;
+ return `<div class="ex ${ok?'':'no'}"><h3>${ok?'✅ Dobrze!':'❌ Poprawnie: '+x.ok}</h3><div class="chips">
+ <div class="chip c1"><i>💊 Lek</i><b>${d.n}</b></div><div class="chip c2"><i>🎯 Wskazanie</i>${x.c.ind}</div>
+ <div class="chip c3"><i>💉 Dawka</i><b>${ds.txt}</b></div><div class="chip c4"><i>🛣️ Droga</i>${x.c.r}</div>
+ <div class="chip c5"><i>📦 Postać w ZRM</i>${d.f}</div><div class="chip c6"><i>🧪 Objętość</i>${ds.ml||'—'}</div>
+ ${ds.wz?`<div class="chip wz"><i>🧮 Wzór dla tego pacjenta</i><b>${ds.wz}</b></div>`:''}</div>
+ <p class="tip">💡 ${x.c.why}</p></div>
+ <button class="btn big ${I+1<Q.length?'n':'g'}" type="button" onclick="next()">${I+1<Q.length?'Dalej ➜':'🏁 Wynik'}</button>`}
+function answer(i){clearInterval(T);const x=Q[I],btn=[...$('qa').querySelectorAll('.opt')];const ok=i>=0&&x.opts[i]===x.ok;
+ btn.forEach((b,j)=>{b.disabled=true;if(x.opts[j]===x.ok)b.classList.add('ok');else if(j===i)b.classList.add('bad')});
+ let p=0;if(ok){streak++;p=10+Math.min(streak-1,5)*2;if($('timed').checked)p+=Math.round(Math.max(0,25-(Date.now()-t0)/1000)/25*10)}else streak=0;
+ score+=p;res.push({x,ok,p,timeout:i<0});$('pts').textContent=score+' pkt';$('str').textContent='🔥 '+streak;
+ $('ex').innerHTML=card(x,ok);$('ex').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function next(){I++;if(I<Q.length)ask();else fin()}
+function fin(){document.body.classList.remove('playing');const ok=res.filter(r=>r.ok).length,kb='rm_lekigra',best=+(localStorage.getItem(kb)||0);try{if(score>best)localStorage.setItem(kb,score)}catch(e){}
+ const pc=Math.round(ok/Q.length*100);
+ $('fin').innerHTML=`<div class="end"><div style="font-size:54px">${pc>=80?'🏆':pc>=50?'💪':'📚'}</div><h2>${pc>=80?'Świetnie!':pc>=50?'Dobrze, jeszcze trochę!':'Warto powtórzyć'}</h2><div class="big">${score} pkt</div><p>Dobrze: ${ok}/${Q.length} · rekord: ${Math.max(score,best)} pkt</p></div>
+ <div class="box rl">${res.map(r=>`<div><span>${r.ok?'✅':r.timeout?'⏱️':'❌'}</span><span><b>${DR[r.x.c.d].n}</b> – ${r.x.c.ind} (${r.x.c.who==='A'?'dorosły':'dziecko '+r.x.p.kg+' kg'}): ${TL[r.x.t][0].replace(/^\S+\s/,'')} → <b>${r.x.ok}</b></span><b style="margin-left:auto">+${r.p}</b></div>`).join('')}</div>
+ <div style="display:grid;gap:8px"><button class="btn big" onclick="start()" type="button">🔁 Kolejne 10 pytań</button><button class="btn big n" onclick="show('s0')" type="button">⚙️ Zmień ustawienia</button><a class="btn big g" href="kurs.html">💊 Powtórz w kursach leków</a><a class="btn big n" href="leki-obliczenia.html" style="background:#9d4edd">🧮 Koło pediatryczne i kalkulator</a></div>
+ <p class="disc">Dawki według kursów leków na stronie. Gra służy do nauki – w pracy obowiązują aktualne wytyczne, procedury i ChPL.</p>`;show('s2')}
+</script>
+<div class="rmfirma" style="background:#0b1f3a;color:#c9d3e6;font:14px/1.7 system-ui,sans-serif;text-align:center;padding:14px 16px 18px"><b style="color:#fff">MedKrak Sp. z o.o.</b> · ul. Ujastek 1, 31-752 Kraków · NIP 9452286086 · KRS 0001083404<br>tel. <a href="tel:+48536465050" style="color:#fff">536 465 050</a> · e-mail <a href="mailto:biuro@medkrak.pl" style="color:#fff">biuro@medkrak.pl</a><br><a href="/kontakt.html" style="color:#fff">Dane kontaktowe</a> · <a href="/regulamin.html" style="color:#fff">Regulamin</a> · <a href="/prywatnosc.html" style="color:#fff">Polityka prywatności</a> · <a href="/cennik.html" style="color:#fff">Cennik</a></div>
+<script src="/menu.js?v=20261211" defer></script>
+</body></html>
