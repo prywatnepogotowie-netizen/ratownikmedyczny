@@ -79,7 +79,7 @@
   var keys = Object.keys(A).sort(function (a, b) { return b.length - a.length; });
   // „im” to też polskie słowo („pomóż im”) – jako skrót tylko przy dawce lub w zapisie drogi (iv/im, im lub sc)
   var RE = new RegExp('(?<![\\p{L}\\d.\\-])(' + keys.filter(function (k) { return k !== 'im'; }).map(esc).join('|') +
-    '|(?<=(?:\\d\\s?(?:mg|µg|g|ml|j\\.m\\.)\\s)|\\/)im|im(?=\\s?\\/|\\s(?:lub|w udo|\\(|lub sc))' + ')(?![\\p{L}\\d])', 'gu');
+    '|(?<=;\\s)im(?!\\s+\\p{L}+(?:szy|szym|ej)(?!\\p{L}))|(?<=(?:\\d\\s?(?:mg|µg|g|ml|j\\.m\\.)\\s)|\\/|(?:iv|io|sc|sl|i\\.v\\.)\\s?[·,]\\s|iniekcj\\p{L}*\\s|wstrzyknię\\p{L}*\\s|domięśniowo \\()im|im(?=\\s?\\/|\\s?·\\s?(?:iv|io|sc)|,\\s?(?:iv|io|sc|gdy|jeśli|gdy brak)|\\s(?:lub|albo|i iv|w udo|w mięsień|\\(|lub sc))' + ')(?![\\p{L}\\d])', 'gu');
   var SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|CODE|PRE|SVG|ABBR|TITLE|NOSCRIPT)$/;
   function ok(el) {
     for (var e = el; e && e !== document.body; e = e.parentNode) {
