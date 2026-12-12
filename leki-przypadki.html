@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gra: Przypadek – jakie leki podasz? | ratownikmedyczny.online</title>
+<meta name="description" content="Gra dla ratownika medycznego: dostajesz przypadek z ZRM i wybierasz wszystkie leki, które podasz – często więcej niż jeden. Dawki, drogi podania i błędy krytyczne z wyjaśnieniem.">
+<link rel="canonical" href="https://ratownikmedyczny.online/leki-przypadki.html">
+<script src="pro.js?v=20261210b"></script>
+<style>
+:root{--navy:#0b1f3a;--red:#e63946;--ink:#14213d;--mute:#5b6b82;--bg:#eef2f7;--line:#dfe6ef;--g:#2a9d8f;--o:#f4a261;--b:#4361ee;--p:#9d4edd}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.w{max-width:760px;margin:0 auto;padding:0 12px}.scr{display:none;padding:14px 0 70px}.scr.on{display:block}
+.hero{background:linear-gradient(135deg,#0b1f3a,#9d4edd 60%,#e63946);color:#fff;border-radius:22px;padding:22px}.hero h1{margin:0 0 6px;font-size:28px}.hero p{margin:0 0 6px;opacity:.95}
+.box{background:#fff;border-radius:18px;padding:14px;margin:12px 0}
+.lbl{font:800 13px system-ui;color:var(--mute);text-transform:uppercase;letter-spacing:.6px;margin:4px 0 8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 6px;font:800 15px system-ui;color:var(--ink);cursor:pointer}
+.seg button.on{border-color:var(--k,#e63946);background:var(--k,#e63946);color:#fff}
+.seg button small{display:block;font-weight:600;font-size:12px;opacity:.85}
+.btn{display:inline-block;border:0;border-radius:14px;padding:13px 18px;font:800 16px system-ui;cursor:pointer;background:var(--red);color:#fff;text-decoration:none}.btn.big{display:block;width:100%;font-size:18px;padding:16px;text-align:center}.btn.n{background:var(--navy)}.btn.g{background:var(--g)}.btn:disabled{opacity:.45;cursor:default}
+.hud{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin:4px 0 8px}.hud .pt{background:var(--navy);color:#fff;border-radius:999px;padding:4px 12px}
+.bar{height:8px;background:#dfe6ef;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2a9d8f,#9d4edd);transition:width .3s}
+.qc{background:#fff;border-radius:20px;padding:16px;margin:12px 0;border-top:8px solid var(--k,#9d4edd)}
+.typ{display:inline-block;border-radius:999px;padding:3px 10px;font:800 12px system-ui;color:#fff;background:var(--k,#9d4edd);margin-bottom:8px}
+.pat{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.pat span{background:#eef2f7;border-radius:10px;padding:5px 10px;font-weight:800;font-size:14px}
+.pat .kid{background:#fff3d6;color:#8a5a00}.pat .adu{background:#e3ecff;color:#22409a}
+.sc{font-size:18px;font-weight:700;margin:4px 0 10px}
+.vit{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:6px;margin:0 0 12px}
+.vit div{border-radius:12px;padding:6px 8px;font-weight:800;font-size:15px;background:#f3f6fb}.vit i{display:block;font:800 11px system-ui;font-style:normal;color:var(--mute);text-transform:uppercase;letter-spacing:.4px}
+.vit .al{background:#fdecee;color:#b3122a}.vit .wa{background:#fff3d6;color:#8a5a00}
+.q{font-size:17px;font-weight:800;margin:6px 0 10px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{position:relative;text-align:left;border:3px solid var(--line);background:#fff;border-radius:16px;padding:12px 12px 12px 14px;font:800 16px system-ui;color:var(--ink);cursor:pointer;border-left:8px solid var(--k,#9d4edd);min-height:56px}
+.tile small{display:block;font:600 12px system-ui;color:var(--mute);margin-top:2px}
+.tile.sel{background:color-mix(in srgb,var(--k,#9d4edd) 14%,#fff);border-color:var(--k,#9d4edd)}
+.tile.sel:after{content:"✓";position:absolute;right:10px;top:8px;font-size:20px;color:var(--k,#9d4edd)}
+.tile:disabled{cursor:default}
+.tile.r-ok{background:#e8fff3;border-color:#2a9d8f}.tile.r-miss{background:#fff;border-color:#2a9d8f;border-style:dashed}
+.tile.r-bad{background:#fdecee;border-color:#e63946}.tile.r-crit{background:#3d0a12;color:#fff;border-color:#e63946}.tile.r-crit small{color:#ffc9cf}
+.tile.r-opt{background:#f3f6fb;border-color:#b7c3d4}
+.tile.r-ok:after,.tile.r-miss:after,.tile.r-bad:after,.tile.r-crit:after,.tile.r-opt:after{position:absolute;right:10px;top:8px;font-size:18px}
+.tile.r-ok:after{content:"✅"}.tile.r-miss:after{content:"➕"}.tile.r-bad:after{content:"❌"}.tile.r-crit:after{content:"⛔"}.tile.r-opt:after{content:"➖"}
+.hint{font-size:13px;color:var(--mute);margin:8px 0}
+.ex{border-radius:18px;padding:14px;margin:12px 0;background:#fff;border:3px solid #2a9d8f}.ex.no{border-color:#e63946}.ex.crit{border-color:#3d0a12}
+.ex h3{margin:0 0 8px;font-size:19px}
+.rw{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:9px 10px;margin:6px 0;font-size:15px;line-height:1.4}
+.rw b{white-space:nowrap}.rw .ic{flex:none;font-size:18px}
+.rw.ok{background:#e8fff3}.rw.miss{background:#e6f7fb}.rw.bad{background:#fdecee}.rw.crit{background:#3d0a12;color:#fff}.rw.opt{background:#f3f6fb}.rw.tip{background:#fff3d6}
+.end{text-align:center;background:#fff;border-radius:22px;padding:20px}.end .big{font-size:44px;font-weight:900;color:var(--red)}
+.rl div{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.rl div:last-child{border:0}
+.lockinfo{background:#fff3d6;border-radius:14px;padding:10px 12px;font-size:14px;margin-top:10px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px}.legend span{background:#f3f6fb;border-radius:10px;padding:6px 8px}
+body.playing .rm-buyfab,body.playing .rm-buybar,body.playing .rm-bar,body.playing .fbw-tab{display:none!important}
+.disc{font-size:12px;color:var(--mute);margin-top:14px}
+@media(max-width:420px){.tiles{grid-template-columns:1fr}}
+</style></head><body>
+
+<div class="w">
+<div class="scr on" id="s0">
+ <div class="hero"><h1>🚑 Przypadek – jakie leki?</h1><p>Dostajesz pacjenta z wezwania: wywiad, parametry, EKG. Zaznacz <b>wszystkie</b> leki, które podasz – czasem jeden, czasem kilka, a czasem żaden.</p><p style="font-size:14px">Po każdej odpowiedzi: dawki, drogi podania i co było błędem krytycznym.</p></div>
+ <div class="box"><div class="lbl">Pacjent</div><div class="seg" id="who">
+  <button data-v="M" class="on" style="--k:#9d4edd">🎲 Mieszane<small>dorośli i dzieci</small></button>
+  <button data-v="A" style="--k:#4361ee">🧑 Dorosły<small>dawki stałe</small></button>
+  <button data-v="P" style="--k:#f4a261">🧒 Dziecko<small>wiek i waga</small></button></div>
+  <div id="lockinfo"></div></div>
+ <div class="box"><div class="lbl">Punktacja</div><div class="legend">
+  <span>✅ trafiony lek: +</span><span>➕ pominięty lek: −3</span><span>❌ lek niepotrzebny: −3</span><span>⛔ błąd krytyczny: 0 pkt za przypadek</span></div>
+  <p class="hint">➖ = lek, który można rozważyć – nie dodaje i nie odejmuje punktów. Maks. 10 pkt za przypadek.</p></div>
+ <button class="btn big" type="button" onclick="start()">▶️ Zaczynamy – 8 przypadków</button>
+ <p class="disc">Dawki według kursów leków na stronie (wytyczne ERC 2025, ChPL, rozporządzenie MZ). Gra służy do nauki – w pracy obowiązują aktualne wytyczne, procedury i konsultacja tam, gdzie wymaga jej procedura.</p>
+</div>
+
+<div class="scr" id="s1">
+ <div class="hud"><span id="cnt">1/8</span><span class="pt" id="pts">0 pkt</span><span id="str">🔥 0</span></div>
+ <div class="bar"><i id="prog" style="width:0"></i></div>
+ <div id="qa"></div>
+</div>
+
+<div class="scr" id="s2"><div id="fin"></div></div>
+</div>
+
+<script>
+/* Leki z karetki (nazwy i postacie jak w kursach leków) + tlen, płyny i „żaden lek” */
+const DR={
+adrenalina:['Adrenalina','#e63946'],amiodaron:['Amiodaron','#e63946'],atropina:['Atropina','#e63946'],adenozyna:['Adenozyna','#e63946'],
+lidokaina:['Lidokaina','#e63946'],'siarczan-magnezu':['Siarczan magnezu','#e63946'],'kwas-traneksamowy':['Kwas traneksamowy','#e63946'],
+metoprolol:['Metoprolol','#e63946'],budezonid:['Budezonid','#2a9d8f'],deksametazon:['Deksametazon','#2a9d8f'],hydrokortyzon:['Hydrokortyzon','#2a9d8f'],
+salbutamol:['Salbutamol','#2a9d8f'],ipratropium:['Ipratropium','#2a9d8f'],klemastyna:['Klemastyna','#2a9d8f'],glukagon:['Glukagon','#2a9d8f'],glukoza:['Glukoza','#2a9d8f'],
+diazepam:['Diazepam','#9d4edd'],midazolam:['Midazolam','#9d4edd'],klonazepam:['Klonazepam','#9d4edd'],flumazenil:['Flumazenil','#9d4edd'],nalokson:['Nalokson','#9d4edd'],hydroksyzyna:['Hydroksyzyna','#9d4edd'],
+fentanyl:['Fentanyl','#f4a261'],morfina:['Morfina','#f4a261'],metamizol:['Metamizol','#f4a261'],paracetamol:['Paracetamol','#f4a261'],ibuprofen:['Ibuprofen','#f4a261'],
+ketoprofen:['Ketoprofen','#f4a261'],drotaweryna:['Drotaweryna','#f4a261'],metoklopramid:['Metoklopramid','#f4a261'],tietylperazyna:['Tietylperazyna','#f4a261'],
+'kwas-acetylosalicylowy':['Kwas acetylosalicylowy','#4361ee'],heparyna:['Heparyna','#4361ee'],tikagrelor:['Tikagrelor','#4361ee'],klopidogrel:['Klopidogrel','#4361ee'],
+nitrogliceryna:['Nitrogliceryna','#4361ee'],furosemid:['Furosemid','#4361ee'],urapidyl:['Urapidyl','#4361ee'],mannitol:['Mannitol','#4361ee'],
+'wodoroweglan-sodu-84':['Wodorowęglan sodu 8,4%','#4361ee'],
+tlen:['Tlen','#0b1f3a'],plyny:['Płyny (NaCl 0,9% / PWE)','#0b1f3a'],zaden:['Żaden lek – monitorowanie i transport','#5b6b82']
+};
+/* Przypadek: who A/P, f=1 darmowy, t tytuł, a wiek, kg, sc opis, v parametry [etykieta,wartość,'al'|'wa'|''],
+   ok: lista; element = [lek,'dawka i droga'] albo grupa [[lek,'…'],[lek,'…']] (wystarczy jeden z grupy),
+   opt: [lek,'kiedy można'] – bez punktów, bad: [lek,'dlaczego nie'], crit: [lek,'dlaczego groźne'], tip: co poza lekami */
+const C=[
+{f:1,who:'A',t:'Anafilaksja',a:'34 lata',kg:65,sc:'Kobieta użądlona przez osę 10 minut temu. Obrzęk warg, świszczący oddech, pokrzywka, jest blada i spocona.',v:[['RR','80/50','al'],['HR','124/min','wa'],['SpO₂','91%','wa'],['Oddech','28/min','wa']],
+ ok:[['adrenalina','0,5 mg im w przednio-boczną część uda (0,5 ml roztworu 1 mg/ml); powtórz po 5 min, jeśli brak poprawy'],['tlen','wysoki przepływ, maska z rezerwuarem'],['plyny','bolus 500–1000 ml krystaloidu – jest hipotensja']],
+ opt:[['salbutamol','dodatkowo, gdy skurcz oskrzeli utrzymuje się po adrenalinie'],['hydrokortyzon','nie jest lekiem pierwszego rzutu – ewentualnie po adrenalinie, wg procedury'],['klemastyna','tylko na objawy skórne, po adrenalinie – nie zamiast niej']],
+ bad:[['furosemid','pogłębi hipotensję – w anafilaksji brak wskazań']],tip:'Pozycja leżąca z uniesionymi nogami (przy duszności – półsiedząca). Nigdy bolus 1 mg adrenaliny iv u pacjenta z tętnem.'},
+{f:1,who:'A',t:'STEMI ściany przedniej',a:'58 lat',kg:80,sc:'Ucisk za mostkiem od 50 minut, promieniuje do żuchwy. EKG: uniesienie ST w V2–V5. Bez alergii, bez krwawienia, nie bierze leków na potencję. Teletransmisja – pracownia przyjmuje.',v:[['RR','145/90',''],['HR','88/min',''],['SpO₂','97%',''],['Ból','8/10','wa']],
+ ok:[['kwas-acetylosalicylowy','150–300 mg doustnie – rozgryźć'],['heparyna','70–100 j.m./kg iv wg protokołu (w wielu protokołach 5000 j.m.)'],['nitrogliceryna','0,4 mg podjęzykowo, RR ≥ 90 przed każdą dawką']],
+ opt:[['tikagrelor','180 mg doustnie – tylko po konsultacji z pracownią'],['morfina','gdy ból utrzymuje się mimo nitrogliceryny – miareczkowanie 2–3 mg']],
+ bad:[['tlen','SpO₂ 97% – w OZW tlen tylko przy SpO₂ < 90%'],['ketoprofen','NLPZ w ostrym zespole wieńcowym – nie']],tip:'12 odprowadzeń + teletransmisja, bezpośrednio do pracowni hemodynamiki z pominięciem SOR.'},
+{f:1,who:'A',t:'Zawał ściany dolnej i prawej komory',a:'66 lat',kg:85,sc:'Ból w klatce i nudności od godziny. EKG: uniesienie ST w II, III, aVF, w V4R uniesienie ST 1,5 mm. Płuca czyste.',v:[['RR','95/60','wa'],['HR','58/min','wa'],['SpO₂','95%',''],['Ból','7/10','wa']],
+ ok:[['kwas-acetylosalicylowy','150–300 mg doustnie – rozgryźć'],['heparyna','70–100 j.m./kg iv wg protokołu']],
+ opt:[['plyny','mały bolus 250 ml przy hipotensji – prawa komora potrzebuje obciążenia wstępnego'],['tikagrelor','180 mg – po konsultacji z pracownią']],
+ bad:[['furosemid','zmniejszy obciążenie wstępne prawej komory – spadek RR']],crit:[['nitrogliceryna','zawał prawej komory + RR 95 – nitrogliceryna może wywołać gwałtowny spadek ciśnienia']],tip:'Przy zawale dolnym zawsze zapisz V4R.'},
+{f:1,who:'A',t:'Ból wieńcowy po sildenafilu',a:'61 lat',kg:90,sc:'Ból w klatce od 30 minut. EKG: uniesienie ST w V1–V4. W wywiadzie: wczoraj wieczorem (10 h temu) wziął sildenafil.',v:[['RR','150/90',''],['HR','92/min',''],['SpO₂','96%',''],['Ból','8/10','wa']],
+ ok:[['kwas-acetylosalicylowy','150–300 mg doustnie – rozgryźć'],['heparyna','70–100 j.m./kg iv wg protokołu']],
+ opt:[['morfina','na ból – miareczkowanie 2–3 mg iv co 5 min'],['tikagrelor','180 mg – po konsultacji z pracownią']],
+ bad:[['urapidyl','RR 150/90 nie wymaga obniżania']],crit:[['nitrogliceryna','sildenafil < 24 h (tadalafil < 48 h) – ciężka, oporna hipotensja']],tip:'Zawsze pytaj o leki na potencję i nadciśnienie płucne przed nitrogliceryną.'},
+{f:1,who:'A',t:'Hipoglikemia – jest wkłucie',a:'70 lat',kg:72,sc:'Cukrzyk na insulinie, znaleziony przez żonę splątany, nie połyka. Założyłeś wkłucie do żyły łokciowej.',v:[['Glikemia','32 mg/dl','al'],['GCS','11','wa'],['RR','150/85',''],['SpO₂','97%','']],
+ ok:[['glukoza','15–20 g iv: 75–100 ml glukozy 20% do dużej żyły (lub 150–200 ml 10%), kontrola po 10–15 min']],
+ opt:[['glukagon','1 mg im – zostaw na sytuację bez dostępu iv']],
+ bad:[['nalokson','zaburzenia świadomości wyjaśnia hipoglikemia'],['flumazenil','brak wskazań – przyczyną jest niski cukier']],tip:'Po wybudzeniu – posiłek z węglowodanami złożonymi; pochodne sulfonylomocznika = ryzyko nawrotu.'},
+{f:1,who:'A',t:'Hipoglikemia – brak dostępu iv',a:'45 lat',kg:80,sc:'Nieprzytomny cukrzyk, drży, spocony. Dwie próby wkłucia nieudane.',v:[['Glikemia','29 mg/dl','al'],['GCS','8','al'],['RR','140/80',''],['SpO₂','96%','']],
+ ok:[['glukagon','1 mg im (cała strzykawka); brak poprawy po 10–15 min → glukoza iv/io']],
+ bad:[['diazepam','to nie drgawki – drżenie od hipoglikemii'],['nalokson','brak cech zatrucia opioidami']],tip:'Glukagon nie zadziała u osoby po alkoholu albo wygłodzonej – wtedy dostęp doszpikowy i glukoza.'},
+{f:1,who:'A',t:'Drgawki – brak dostępu iv',a:'29 lat',kg:75,sc:'Drgawki uogólnione trwają 7 minut. Nie ma dostępu iv. Glikemia zmierzona.',v:[['Glikemia','118 mg/dl',''],['SpO₂','90%','wa'],['HR','130/min','wa'],['Czas','7 min','al']],
+ ok:[['midazolam','10 mg im (> 40 kg) – sprawdź stężenie ampułki'],['tlen','przez maskę, udrożnij drogi oddechowe']],
+ opt:[['diazepam','wlewka doodbytnicza 10 mg – gdy brak midazolamu']],
+ bad:[['glukoza','glikemia 118 mg/dl – nie'],['flumazenil','to nie zatrucie benzodiazepinami']],tip:'Przed szpitalem maks. 2 dawki benzodiazepiny. Po drugiej bez efektu – transport, przygotuj się do zabezpieczenia dróg oddechowych.'},
+{f:1,who:'P',t:'Drgawki u dziecka',a:'3 lata',kg:14,sc:'Drgawki od 6 minut, temperatura 39,2°C. Nie ma dostępu iv.',v:[['Glikemia','96 mg/dl',''],['SpO₂','92%','wa'],['Temp.','39,2°C','wa'],['Czas','6 min','al']],
+ ok:[[['diazepam','wlewka doodbytnicza 5 mg (poniżej 15 kg)'],['midazolam','0,2–0,3 mg/kg (≈ 3–4 mg) donosowo, podpoliczkowo lub im']],['tlen','przez maskę, worek i ssak w gotowości']],
+ opt:[['paracetamol','po ustąpieniu drgawek – 15 mg/kg na gorączkę']],
+ bad:[['glukoza','glikemia prawidłowa']],tip:'Jedna benzodiazepina naraz – dwie różne od razu sumują depresję oddechową.'},
+{f:1,who:'A',t:'Ciężki napad astmy',a:'24 lata',kg:62,sc:'Duszność od 2 godzin, mówi pojedynczymi słowami, siedzi pochylona do przodu. Świsty nad polami płucnymi.',v:[['SpO₂','90%','al'],['HR','125/min','wa'],['Oddech','30/min','al'],['RR','130/80','']],
+ ok:[['salbutamol','5 mg w nebulizacji na tlenie, powtarzaj co 20 min'],['ipratropium','500 µg w nebulizacji razem z salbutamolem'],['hydrokortyzon','100–200 mg iv'],['tlen','cel SpO₂ 94–98%']],
+ opt:[['siarczan-magnezu','2 g iv w 20 min – gdy brak poprawy po nebulizacjach']],
+ bad:[['morfina','depresja oddechowa u duszącego się pacjenta']],crit:[['metoprolol','β-bloker w astmie – nasila skurcz oskrzeli']],tip:'Pozycja siedząca. Narastające zmęczenie i „cicha klatka” = zagrożenie życia.'},
+{f:1,who:'P',t:'Anafilaksja u dziecka',a:'7 lat',kg:24,sc:'Po zjedzeniu batonika z orzechami: obrzęk języka, chrypka, świszczący oddech, pokrzywka na całym ciele.',v:[['SpO₂','92%','wa'],['HR','140/min','wa'],['RR','90/55','wa'],['Oddech','32/min','wa']],
+ ok:[['adrenalina','300 µg im w udo (0,3 ml roztworu 1 mg/ml) – dziecko 6–12 lat'],['tlen','wysoki przepływ']],
+ opt:[['salbutamol','przy utrzymujących się świstach po adrenalinie'],['plyny','10 ml/kg = 240 ml przy objawach wstrząsu'],['klemastyna','po adrenalinie, na objawy skórne']],
+ bad:[['metoklopramid','brak wskazań']],tip:'Dawka adrenaliny im wg wieku: < 6 lat 150 µg, 6–12 lat 300 µg, > 12 lat 500 µg.'},
+
+{who:'A',t:'Stan padaczkowy – jest wkłucie',a:'52 lata',kg:78,sc:'Drgawki od 8 minut, chory na padaczkę, nie wziął leków. Wkłucie założone.',v:[['Glikemia','104 mg/dl',''],['SpO₂','91%','wa'],['HR','128/min','wa'],['Czas','8 min','al']],
+ ok:[[['diazepam','10 mg iv powoli (maks. 5 mg/min)'],['klonazepam','1 mg iv powoli'],['midazolam','5–10 mg iv/im wg procedury']],['tlen','przez maskę']],
+ bad:[['glukoza','glikemia prawidłowa'],['flumazenil','to nie zatrucie benzodiazepinami']],tip:'Jedna benzodiazepina; maks. 2 dawki przed szpitalem.'},
+{who:'P',t:'Drgawki gorączkowe – ustąpiły',a:'2 lata',kg:12,sc:'Matka mówi, że dziecko miało drgawki przez 2 minuty. Teraz płacze, jest przytomne, poznaje matkę.',v:[['Temp.','39,4°C','wa'],['SpO₂','98%',''],['HR','150/min','wa'],['Glikemia','102 mg/dl','']],
+ ok:[[['paracetamol','15 mg/kg = 180 mg'],['ibuprofen','10 mg/kg = 120 mg doustnie']]],
+ bad:[['diazepam','drgawki ustąpiły – benzodiazepina tylko przy trwających drgawkach'],['hydrokortyzon','brak wskazań']],tip:'Rozbierz dziecko, chłodne otoczenie. Pierwsze drgawki gorączkowe – transport na ocenę.'},
+{who:'A',t:'Astma zagrażająca życiu',a:'31 lat',kg:70,sc:'„Cicha klatka” – prawie nie słychać szmeru, pacjent splątany, wyczerpany, nie mówi.',v:[['SpO₂','86%','al'],['HR','140/min','al'],['Oddech','8/min','al'],['RR','100/60','wa']],
+ ok:[['salbutamol','5 mg w nebulizacji na tlenie'],['ipratropium','500 µg w nebulizacji'],['hydrokortyzon','100–200 mg iv'],['siarczan-magnezu','2 g iv w 20 min'],['tlen','wysoki przepływ']],
+ bad:[['morfina','depresja oddechowa']],crit:[['diazepam','sedacja wyczerpanego, duszącego się pacjenta może zatrzymać oddech']],tip:'Przygotuj wentylację workiem i wsparcie zespołu z lekarzem.'},
+{who:'A',t:'Zaostrzenie POChP',a:'72 lata',kg:68,sc:'Palacz, POChP od lat. Od 3 dni więcej duszności i odkrztusza ropną plwocinę. Świsty, wydłużony wydech.',v:[['SpO₂','84%','al'],['HR','108/min','wa'],['Oddech','26/min','wa'],['RR','140/85','']],
+ ok:[['salbutamol','2,5–5 mg w nebulizacji'],['ipratropium','500 µg w nebulizacji'],['tlen','ostrożnie – cel SpO₂ 88–92%']],
+ opt:[['hydrokortyzon','100 mg iv – steroid ogólnoustrojowy w zaostrzeniu']],
+ bad:[['furosemid','brak cech przewodnienia'],['diazepam','depresja oddechowa przy hiperkapnii']],tip:'Nebulizator najlepiej napędzany powietrzem, tlen osobno przez kaniulę – ryzyko hiperkapnii.'},
+{who:'P',t:'Krup – łagodny',a:'3 lata',kg:14,sc:'W nocy obudziło się ze szczekającym kaszlem i chrypką. Stridor słychać tylko przy płaczu. Bawi się, pije.',v:[['SpO₂','97%',''],['HR','125/min',''],['Temp.','37,9°C',''],['Oddech','30/min','']],
+ ok:[['deksametazon','0,15–0,6 mg/kg (≈ 2–8 mg) doustnie lub im – jednorazowo']],
+ opt:[['budezonid','2 mg w nebulizacji – zamiast lub obok deksametazonu']],
+ bad:[['adrenalina','stridor tylko przy płaczu – adrenalina w nebulizacji tylko w ciężkim krupie'],['salbutamol','krup to obrzęk krtani, nie skurcz oskrzeli']],tip:'Nie badaj gardła szpatułką, dziecko na rękach rodzica.'},
+{who:'P',t:'Krup – ciężki',a:'2 lata',kg:12,sc:'Stridor w spoczynku, wciąganie mostka i międzyżebrzy, dziecko niespokojne.',v:[['SpO₂','92%','wa'],['HR','160/min','al'],['Oddech','44/min','al'],['Temp.','38,2°C','']],
+ ok:[['adrenalina','nebulizacja 0,5 ml/kg roztworu 1 mg/ml – tu maks. 5 ml'],['deksametazon','0,6 mg/kg ≈ 7 mg im/iv'],['tlen','bez stresowania dziecka']],
+ bad:[['salbutamol','to nie skurcz oskrzeli']],crit:[['diazepam','„uspokajanie” dziecka z niedrożnością dróg oddechowych może zatrzymać oddech']],tip:'Efekt adrenaliny jest krótki – transport z obserwacją.'},
+{who:'A',t:'NZK – VF po 3. defibrylacji',a:'60 lat',kg:80,sc:'Resuscytacja trwa, na monitorze nadal migotanie komór po 3. wyładowaniu. Masz dostęp doszpikowy.',v:[['Rytm','VF','al'],['Tętno','brak','al'],['EtCO₂','18 mmHg','wa'],['Wyładowania','3','']],
+ ok:[['adrenalina','1 mg iv/io, potem co 3–5 min'],['amiodaron','300 mg iv/io w szybkim bolusie']],
+ bad:[['atropina','nie w NZK'],['wodoroweglan-sodu-84','nie rutynowo w NZK'],['lidokaina','tylko gdy brak amiodaronu – nie łącz']],tip:'Po 5. wyładowaniu amiodaron 150 mg. Szukaj odwracalnych przyczyn 4H i 4T.'},
+{who:'A',t:'NZK – asystolia',a:'78 lat',kg:70,sc:'Pacjent znaleziony nieprzytomny, nie oddycha. Na monitorze asystolia, potwierdzona w dwóch odprowadzeniach. Wkłucie założone.',v:[['Rytm','asystolia','al'],['Tętno','brak','al'],['EtCO₂','12 mmHg','wa'],['Glikemia','140 mg/dl','']],
+ ok:[['adrenalina','1 mg iv jak najszybciej, potem co 3–5 min']],
+ bad:[['amiodaron','tylko w VF/pVT'],['atropina','nie w NZK'],['wodoroweglan-sodu-84','nie rutynowo']],tip:'Wysokiej jakości uciski, ogranicz przerwy, szukaj przyczyn odwracalnych.'},
+{who:'P',t:'NZK u dziecka – VF',a:'6 lat',kg:20,sc:'Dziecko po porażeniu prądem, VF utrzymuje się po 3. defibrylacji (4 J/kg). Dostęp doszpikowy.',v:[['Rytm','VF','al'],['Tętno','brak','al'],['Wyładowania','3',''],['Waga','20 kg','']],
+ ok:[['adrenalina','10 µg/kg = 200 µg iv/io (2 ml rozcieńczonej 1 mg do 10 ml)'],['amiodaron','5 mg/kg = 100 mg iv/io (2 ml)']],
+ bad:[['atropina','nie w NZK'],['lidokaina','tylko gdy brak amiodaronu']],tip:'U dzieci adrenalina i amiodaron po 3. wyładowaniu, kolejna adrenalina co 3–5 min.'},
+{who:'A',t:'Bradykardia niestabilna',a:'81 lat',kg:65,sc:'Zawroty głowy i omdlenie w domu. EKG: rytm zatokowy wolny, wąskie QRS. Skóra blada, chłodna.',v:[['HR','32/min','al'],['RR','75/45','al'],['SpO₂','94%',''],['GCS','14','wa']],
+ ok:[['atropina','0,5 mg iv, powtarzaj co 3–5 min, łącznie maks. 3 mg']],
+ opt:[['adrenalina','wlew 2–10 µg/min, gdy atropina nie działa (albo stymulacja przezskórna)']],
+ bad:[['amiodaron','zwolni jeszcze bardziej']],crit:[['metoprolol','β-bloker w bradykardii z hipotensją']],tip:'Przy bloku AV III° z szerokimi QRS atropina często nie działa – stymulacja.'},
+{who:'A',t:'Częstoskurcz z wąskimi QRS',a:'35 lat',kg:60,sc:'Nagłe kołatanie serca od 40 minut. EKG: miarowy częstoskurcz z wąskimi QRS. Przytomna, bez bólu, bez duszności. Manewr Valsalvy nie pomógł.',v:[['HR','190/min','al'],['RR','120/80',''],['SpO₂','98%',''],['QRS','wąskie','']],
+ ok:[['adenozyna','6 mg szybki bolus + 20 ml NaCl, potem 12 mg, potem 18 mg']],
+ opt:[['metoprolol','gdy adenozyna nieskuteczna – 5 mg iv pod EKG']],
+ bad:[['amiodaron','stabilny miarowy częstoskurcz z wąskimi QRS – najpierw adenozyna']],crit:[['atropina','przyspieszy czynność serca']],tip:'Nagrywaj EKG w trakcie podania adenozyny – zobaczysz, co kryje się pod częstoskurczem.'},
+{who:'A',t:'Częstoskurcz u chorej na astmę',a:'27 lat',kg:58,sc:'Kołatanie serca, stabilna. EKG: miarowy częstoskurcz z wąskimi QRS. Ciężka astma, w zeszłym roku na OIT. Manewry wagalne bez efektu.',v:[['HR','185/min','al'],['RR','115/75',''],['SpO₂','97%',''],['QRS','wąskie','']],
+ ok:[['zaden','pacjentka stabilna: powtórz manewry wagalne (zmodyfikowany Valsalva), monitoruj, transport; przy niestabilności – kardiowersja']],
+ crit:[['adenozyna','ciężka astma – adenozyna może wywołać skurcz oskrzeli'],['metoprolol','β-bloker w ciężkiej astmie – skurcz oskrzeli']],
+ bad:[['amiodaron','nie jest lekiem pierwszego wyboru w tym rytmie']],tip:'W szpitalu u takiej chorej rozważa się werapamil lub diltiazem – nie ma ich w karetce.'},
+{who:'A',t:'Obrzęk płuc',a:'74 lata',kg:82,sc:'Nagła duszność w nocy, siedzi, różowa pienista plwocina. Trzeszczenia nad całymi płucami. Nie bierze leków moczopędnych.',v:[['RR','190/110','al'],['HR','118/min','wa'],['SpO₂','85%','al'],['Oddech','32/min','al']],
+ ok:[['nitrogliceryna','0,4 mg podjęzykowo co 5 min (RR ≥ 90)'],['furosemid','20–40 mg iv powoli'],['tlen','cel SpO₂ > 90%, rozważ CPAP']],
+ opt:[['urapidyl','10–50 mg iv – jako dodatek przy RR > 180 mimo nitrogliceryny']],
+ bad:[['morfina','w obrzęku płuc nie rutynowo – więcej powikłań']],crit:[['plyny','przewodnienie – płyny nasilą obrzęk płuc']],tip:'Pozycja siedząca ze spuszczonymi nogami.'},
+{who:'A',t:'Złamanie uda',a:'40 lat',kg:80,sc:'Upadek z drabiny, zniekształcone udo, ból 9/10. Bez urazu głowy, przytomny, stabilny krążeniowo.',v:[['RR','135/85',''],['HR','105/min','wa'],['SpO₂','97%',''],['Ból','9/10','al']],
+ ok:[[['fentanyl','1 µg/kg = 80 µg iv, potem 0,5 µg/kg co 5 min'],['morfina','2–3 mg iv co 5 min, do 0,1 mg/kg']]],
+ opt:[['paracetamol','1 g iv – jako dodatek'],['metamizol','1 g iv powoli – jako dodatek']],
+ bad:[['nalokson','to odtrutka – nie podajesz bez depresji oddechowej'],['diazepam','nie łącz z opioidem bez wskazań']],tip:'Unieruchomienie (szyna wyciągowa) też łagodzi ból. Jeden opioid naraz.'},
+{who:'A',t:'Uraz z krwotokiem',a:'26 lat',kg:75,sc:'Motocyklista, otwarte złamanie miednicy i uda, duża utrata krwi. 30 minut od wypadku.',v:[['RR','75/40','al'],['HR','138/min','al'],['SpO₂','93%','wa'],['GCS','14','wa']],
+ ok:[['kwas-traneksamowy','1 g iv przez 10 min – jak najszybciej, do 3 h od urazu'],['plyny','małe bolusy 250 ml, cel RR skurczowe ok. 80–90 (hipotensja permisywna)'],['tlen','wysoki przepływ']],
+ opt:[['fentanyl','małe dawki na ból – ostrożnie przy hipotensji']],
+ bad:[['ketoprofen','NLPZ przy krwotoku – nie'],['morfina','hipotensja – morfina obniży RR']],crit:[['furosemid','we wstrząsie krwotocznym – pogłębi wstrząs']],tip:'Pas miednicowy, opaska uciskowa przy krwotoku z kończyny, szybki transport do centrum urazowego.'},
+{who:'A',t:'Zatrucie opioidami',a:'33 lata',kg:70,sc:'Znaleziony w toalecie, obok strzykawka. Szpilkowate źrenice, sinica.',v:[['Oddech','5/min','al'],['SpO₂','80%','al'],['HR','60/min',''],['Glikemia','98 mg/dl','']],
+ ok:[['nalokson','0,04–0,4 mg iv miareczkowany do wydolnego oddechu (lub 0,4 mg im)'],['tlen','wentylacja workiem z tlenem']],
+ bad:[['flumazenil','to opioid, nie benzodiazepina'],['glukoza','glikemia prawidłowa']],tip:'Nalokson działa krócej niż wiele opioidów – obserwuj, możliwy nawrót depresji oddechowej.'},
+{who:'A',t:'Zatrucie benzodiazepinami',a:'48 lat',kg:66,sc:'Połknęła garść tabletek diazepamu. Leczy się na padaczkę od lat i przyjmuje benzodiazepiny codziennie. Senna, budzi się na głos.',v:[['GCS','12','wa'],['Oddech','14/min',''],['SpO₂','96%',''],['RR','120/75','']],
+ ok:[['zaden','oddech wydolny – monitorowanie, ABC, transport']],
+ crit:[['flumazenil','padaczka + przewlekłe benzodiazepiny – flumazenil może wywołać drgawki']],
+ bad:[['nalokson','to nie opioidy'],['tlen','SpO₂ 96% – nie jest potrzebny']],tip:'Pozycja bezpieczna, ssak w gotowości, zabierz opakowania leków.'},
+{who:'A',t:'Kolka nerkowa',a:'38 lat',kg:82,sc:'Nagły, falujący ból w prawej okolicy lędźwiowej promieniujący do pachwiny. Nerki zdrowe, bez krwawień, bez gorączki.',v:[['RR','150/90',''],['HR','98/min',''],['Temp.','36,8°C',''],['Ból','9/10','al']],
+ ok:[['ketoprofen','100 mg iv we wlewie w 100 ml NaCl (30–60 min)']],
+ opt:[['metamizol','1 g iv powoli'],['drotaweryna','40–80 mg iv powoli'],['paracetamol','1 g iv']],
+ bad:[['furosemid','nie „wypłukuje” kamienia – brak wskazań']],tip:'U kobiety w wieku rozrodczym myśl o ciąży pozamacicznej, u starszych – o tętniaku aorty.'},
+{who:'A',t:'Przełom nadnerczowy',a:'44 lata',kg:60,sc:'Choroba Addisona, od 2 dni wymioty i biegunka, nie przyjmuje leków. Osłabiona, splątana.',v:[['RR','70/40','al'],['HR','122/min','wa'],['Glikemia','58 mg/dl','al'],['GCS','13','wa']],
+ ok:[['hydrokortyzon','100 mg iv lub im od razu'],['plyny','bolus 500–1000 ml krystaloidu'],['glukoza','15–20 g iv – glikemia 58 mg/dl']],
+ bad:[['furosemid','pogłębi odwodnienie i hipotensję']],tip:'Zapytaj o kartę lub zestaw ratunkowy pacjenta z niewydolnością nadnerczy.'},
+{who:'A',t:'Rzucawka',a:'31 lat',kg:72,sc:'Ciężarna w 36. tygodniu, ból głowy i mroczki od rana, teraz drgawki uogólnione.',v:[['RR','180/110','al'],['HR','110/min','wa'],['SpO₂','93%','wa'],['Ciąża','36 tydz.','']],
+ ok:[['siarczan-magnezu','4 g iv przez 15–20 min (20 ml roztworu 20%)'],['tlen','przez maskę']],
+ opt:[['diazepam','tylko gdy brak siarczanu magnezu']],
+ bad:[['furosemid','brak wskazań']],tip:'Pozycja na lewym boku, transport do ośrodka z oddziałem położniczym. Zanik odruchu kolanowego = przedawkowanie magnezu.'},
+{who:'A',t:'Torsade de pointes',a:'67 lat',kg:70,sc:'Nawracające omdlenia. Na monitorze napady wielokształtnego częstoskurczu komorowego, który sam ustępuje; między napadami tętno jest. Przyjmuje leki wydłużające QT.',v:[['Rytm','TdP – napadami','al'],['RR','110/70',''],['QTc','590 ms','al'],['SpO₂','95%','']],
+ ok:[['siarczan-magnezu','2 g iv (10 ml roztworu 20%)']],
+ crit:[['amiodaron','wydłuża QT – nasili torsade de pointes']],
+ bad:[['adenozyna','to częstoskurcz komorowy – nie'],['hydroksyzyna','wydłuża QT']],tip:'Odstaw leki wydłużające QT; przy utracie tętna – defibrylacja.'},
+{who:'A',t:'Zatrucie trójpierścieniowymi',a:'39 lat',kg:70,sc:'Połknęła tabletki amitryptyliny. Senna, sucha skóra, szerokie źrenice. EKG: szerokie QRS.',v:[['QRS','160 ms','al'],['HR','128/min','wa'],['RR','95/60','wa'],['GCS','11','wa']],
+ ok:[['wodoroweglan-sodu-84','1–2 mmol/kg = 70–140 ml 8,4% iv, powtarzaj wg QRS']],
+ crit:[['flumazenil','zatrucie mieszane z TLPD – flumazenil może wywołać drgawki'],['amiodaron','wydłuża QT – nie w zatruciu TLPD']],
+ bad:[['nalokson','to nie opioidy']],tip:'Monitoruj EKG, zabezpiecz drogi oddechowe przy spadku świadomości.'},
+{who:'A',t:'Podejrzenie udaru',a:'69 lat',kg:80,sc:'Nagły niedowład prawych kończyn i zaburzenia mowy, początek 40 minut temu. Bez urazu głowy.',v:[['RR','175/95','wa'],['HR','84/min',''],['SpO₂','96%',''],['Glikemia','112 mg/dl','']],
+ ok:[['zaden','szybki transport do ośrodka udarowego (leczenie trombolityczne lub trombektomia)']],
+ crit:[['kwas-acetylosalicylowy','przed TK nie wiadomo, czy to nie krwotok – nie podawaj ASA']],
+ bad:[['urapidyl','RR < 220/120 – przed szpitalem nie obniżaj'],['glukoza','glikemia prawidłowa']],tip:'Zapisz dokładną godzinę zachorowania i leki przeciwkrzepliwe.'},
+{who:'A',t:'Pokrzywka po leku',a:'50 lat',kg:85,sc:'Po tabletce antybiotyku swędząca pokrzywka na tułowiu. Bez duszności, bez obrzęku warg, bez bólu brzucha.',v:[['RR','135/80',''],['HR','86/min',''],['SpO₂','98%',''],['Oddech','16/min','']],
+ ok:[['klemastyna','2 mg iv powoli (2–3 min) lub im']],
+ bad:[['adrenalina','brak objawów anafilaksji (oddech, krążenie)'],['tlen','SpO₂ 98% – nie jest potrzebny']],tip:'Obserwuj – objawy mogą narastać. Pojawienie się duszności lub spadku RR = anafilaksja i adrenalina.'},
+{who:'P',t:'Hipoglikemia u dziecka – jest wkłucie',a:'5 lat',kg:18,sc:'Dziecko z cukrzycą typu 1, po treningu senne, nie chce pić. Wkłucie założone.',v:[['Glikemia','38 mg/dl','al'],['GCS','12','wa'],['HR','120/min',''],['SpO₂','98%','']],
+ ok:[['glukoza','0,2 g/kg = 3,6 g = 36 ml glukozy 10% iv']],
+ opt:[['glukagon','0,5 mg im – zostaw na sytuację bez dostępu iv']],
+ bad:[['nalokson','brak wskazań']],tip:'Kontrola glikemii po 10–15 min, potem posiłek.'},
+{who:'P',t:'Hipoglikemia u dziecka – bez wkłucia',a:'4 lata',kg:16,sc:'Dziecko z cukrzycą, nieprzytomne, nie da się założyć wkłucia.',v:[['Glikemia','34 mg/dl','al'],['GCS','8','al'],['HR','130/min','wa'],['SpO₂','96%','']],
+ ok:[['glukagon','0,5 mg im (poniżej 25 kg – pół strzykawki)']],
+ bad:[['diazepam','to nie drgawki']],tip:'Brak poprawy po 10–15 min – dostęp doszpikowy i glukoza 10%.'},
+{who:'P',t:'Zatrucie opioidem u dziecka',a:'6 lat',kg:20,sc:'Dziecko połknęło tabletki dziadka z opioidem. Szpilkowate źrenice, oddycha rzadko.',v:[['Oddech','8/min','al'],['SpO₂','86%','al'],['HR','80/min',''],['GCS','9','al']],
+ ok:[['nalokson','0,01 mg/kg = 0,2 mg iv, kolejne dawki wg efektu'],['tlen','wentylacja workiem z tlenem']],
+ bad:[['flumazenil','to opioid']],tip:'Najpierw drożność dróg oddechowych i wentylacja, potem odtrutka.'},
+{who:'P',t:'Napad astmy u dziecka',a:'8 lat',kg:25,sc:'Duszność po bieganiu, świsty, mówi krótkimi zdaniami.',v:[['SpO₂','91%','wa'],['HR','130/min','wa'],['Oddech','34/min','wa'],['Temp.','36,7°C','']],
+ ok:[['salbutamol','2,5–5 mg w nebulizacji na tlenie'],['tlen','cel SpO₂ 94–98%']],
+ opt:[['ipratropium','w ciężkim napadzie – dodatkowo do salbutamolu'],['hydrokortyzon','przy ciężkim napadzie – wg procedury']],
+ bad:[['adrenalina','to nie anafilaksja']],tip:'Pozycja siedząca, rodzic obok.'},
+{who:'P',t:'Wstrząs z odwodnienia',a:'2 lata',kg:12,sc:'Od 2 dni wymioty i biegunka, nie oddaje moczu, apatyczne, skóra marmurkowa.',v:[['HR','170/min','al'],['CRT','4 s','al'],['RR','75/40','wa'],['Glikemia','85 mg/dl','']],
+ ok:[['plyny','10 ml/kg = 120 ml bolus iv/io, potem ponowna ocena']],
+ bad:[['furosemid','pogłębi odwodnienie'],['metoklopramid','u małych dzieci lek drugiego rzutu – ryzyko dystonii']],tip:'Jeśli nie ma dostępu iv w 1–2 próbach – dostęp doszpikowy.'},
+{who:'P',t:'Uraz z krwotokiem u dziecka',a:'10 lat',kg:30,sc:'Potrącony przez samochód, uraz brzucha, blady, niespokojny. 25 minut od wypadku.',v:[['HR','150/min','al'],['RR','80/45','al'],['CRT','4 s','al'],['SpO₂','94%','wa']],
+ ok:[['kwas-traneksamowy','15 mg/kg = 450 mg iv przez 10 min'],['plyny','10 ml/kg = 300 ml bolus, ponowna ocena'],['tlen','wysoki przepływ']],
+ bad:[['ketoprofen','NLPZ przy krwotoku – nie (i nie u dzieci)']],tip:'Szybki transport do centrum urazowego dla dzieci.'},
+{who:'P',t:'Anafilaksja u małego dziecka',a:'3 lata',kg:14,sc:'Po zjedzeniu krewetki: obrzęk twarzy, świsty, wymioty, pokrzywka.',v:[['SpO₂','91%','wa'],['HR','165/min','al'],['RR','80/45','wa'],['Oddech','40/min','al']],
+ ok:[['adrenalina','150 µg im w udo (0,15 ml roztworu 1 mg/ml) – dziecko < 6 lat'],['tlen','wysoki przepływ']],
+ opt:[['plyny','10 ml/kg = 140 ml przy objawach wstrząsu'],['salbutamol','przy utrzymujących się świstach']],
+ bad:[['diazepam','brak drgawek']],tip:'Powtórz adrenalinę po 5 min, jeśli brak poprawy.'}
+];
+const FREE=C.filter(c=>c.f).length;
+const $=id=>document.getElementById(id),sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let who='M',Q=[],I=0,score=0,streak=0,res=[],sel=new Set();
+const pro=()=>window.RM&&RM.isPro&&RM.isPro();
+document.querySelectorAll('#who button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#who button').forEach(x=>x.classList.toggle('on',x===b));who=b.dataset.v});
+function lockinfo(){$('lockinfo').innerHTML=pro()?'':`<div class="lockinfo">🔓 Za darmo: ${FREE} przypadków. <a href="cennik.html"><b>Pro</b></a> = wszystkie ${C.length} przypadków (dorośli i dzieci).</div>`}
+setTimeout(lockinfo,300);
+function pool(){let P=C.filter(c=>who==='M'||c.who===who);if(!pro())P=P.filter(c=>c.f);if(!P.length)P=C.filter(c=>c.f);return P}
+function start(){const P=sh(pool());Q=P.slice(0,Math.min(8,P.length));I=0;score=0;streak=0;res=[];document.body.classList.add('playing');show('s1');ask()}
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
+const okFlat=c=>c.ok.flatMap(x=>Array.isArray(x[0])?x:[x]);
+function opts(c){const s=new Set();okFlat(c).forEach(x=>s.add(x[0]));['opt','bad','crit'].forEach(k=>(c[k]||[]).forEach(x=>s.add(x[0])));
+ const pad=sh(Object.keys(DR).filter(k=>!s.has(k)&&k!=='zaden'&&k!=='tlen'&&k!=='plyny'));while(s.size<8&&pad.length)s.add(pad.pop());s.add('zaden');return sh([...s])}
+function ask(){const c=Q[I];sel=new Set();$('cnt').textContent=(I+1)+'/'+Q.length;$('prog').style.width=(I/Q.length*100)+'%';
+ const k=c.who==='P'?'#f4a261':'#4361ee';
+ $('qa').innerHTML=`<div class="qc" style="--k:${k}"><span class="typ">${c.who==='P'?'🧒 Dziecko':'🧑 Dorosły'} · ${c.t}</span>
+ <div class="pat"><span class="${c.who==='P'?'kid':'adu'}">${c.a}</span><span>${c.kg} kg</span></div>
+ <div class="sc">${c.sc}</div><div class="vit">${c.v.map(v=>`<div class="${v[2]||''}"><i>${v[0]}</i>${v[1]}</div>`).join('')}</div>
+ <div class="q">Które leki podasz? Zaznacz wszystkie.</div><div class="tiles" id="tl">${opts(c).map(d=>`<button type="button" class="tile" data-d="${d}" style="--k:${DR[d][1]}">${DR[d][0]}</button>`).join('')}</div>
+ <p class="hint">Możesz zaznaczyć kilka. „Żaden lek” wybierz, jeśli leki z karetki nie są tu potrzebne.</p>
+ <button class="btn big" id="chk" type="button" disabled>✔️ Sprawdź</button></div><div id="ex"></div>`;
+ document.querySelectorAll('#tl .tile').forEach(b=>b.onclick=()=>{const d=b.dataset.d;
+  if(d==='zaden'){sel.clear();document.querySelectorAll('#tl .tile').forEach(x=>x.classList.remove('sel'))}else{sel.delete('zaden');document.querySelector('#tl [data-d="zaden"]').classList.remove('sel')}
+  sel.has(d)?sel.delete(d):sel.add(d);b.classList.toggle('sel',sel.has(d));$('chk').disabled=!sel.size});
+ $('chk').onclick=check}
+function check(){const c=Q[I],R=[],st={};let pts=10,crit=false,miss=0,bad=0;
+ c.ok.forEach(x=>{if(Array.isArray(x[0])){const hit=x.filter(y=>sel.has(y[0]));
+   if(!hit.length){miss++;pts-=3;x.forEach(y=>st[y[0]]='miss');R.push(['miss','➕',`Brakowało jednego z: <b>${x.map(y=>DR[y[0]][0]).join(' / ')}</b>`,x.map(y=>`${DR[y[0]][0]}: ${y[1]}`).join(' · ')])}
+   else{hit.forEach((y,i)=>{st[y[0]]=i?'bad':'ok';R.push(i?['bad','❌',`<b>${DR[y[0]][0]}</b>`,'drugi lek z tej samej grupy – wystarczy jeden']:['ok','✅',`<b>${DR[y[0]][0]}</b>`,y[1]]);if(i){bad++;pts-=3}});x.filter(y=>!sel.has(y[0])).forEach(y=>{st[y[0]]=st[y[0]]||'opt';R.push(['opt','➖',`<b>${DR[y[0]][0]}</b>`,'zamiennik: '+y[1]])})}}
+  else if(sel.has(x[0])){st[x[0]]='ok';R.push(['ok','✅',`<b>${DR[x[0]][0]}</b>`,x[1]])}else{st[x[0]]='miss';miss++;pts-=3;R.push(['miss','➕',`Brakowało: <b>${DR[x[0]][0]}</b>`,x[1]])}});
+ (c.crit||[]).forEach(x=>{if(sel.has(x[0])){st[x[0]]='crit';crit=true;R.unshift(['crit','⛔',`Błąd krytyczny: <b>${DR[x[0]][0]}</b>`,x[1]])}else{st[x[0]]='crit';R.push(['crit','⛔',`Dobrze, że nie: <b>${DR[x[0]][0]}</b>`,x[1]])}});
+ (c.bad||[]).forEach(x=>{st[x[0]]='bad';if(sel.has(x[0])){bad++;pts-=3;R.push(['bad','❌',`Niepotrzebnie: <b>${DR[x[0]][0]}</b>`,x[1]])}});
+ (c.opt||[]).forEach(x=>{st[x[0]]=st[x[0]]||'opt';R.push(['opt','➖',`Można rozważyć: <b>${DR[x[0]][0]}</b>`,x[1]])});
+ const known=new Set(Object.keys(st));sel.forEach(d=>{if(!known.has(d)){bad++;pts-=3;st[d]='bad';R.push(['bad','❌',`Niepotrzebnie: <b>${DR[d][0]}</b>`,d==='zaden'?'tu potrzebny jest lek':'brak wskazań w tym przypadku'])}});
+ if(crit)pts=0;pts=Math.max(0,pts);const perfect=!crit&&!miss&&!bad;
+ if(perfect){streak++;pts+=Math.min(streak-1,3)}else streak=0;score+=pts;res.push({c,pts,perfect,crit});
+ document.querySelectorAll('#tl .tile').forEach(b=>{const d=b.dataset.d,s=st[d],on=sel.has(d);b.disabled=true;b.classList.remove('sel');
+  if(s==='ok'&&on)b.classList.add('r-ok');else if(s==='miss')b.classList.add('r-miss');else if(s==='crit'&&on)b.classList.add('r-crit');else if((s==='bad'||s==='crit')&&on)b.classList.add('r-bad');else if(s==='opt')b.classList.add('r-opt');else b.style.opacity=.55});
+ $('chk').remove();$('pts').textContent=score+' pkt';$('str').textContent='🔥 '+streak;
+ const h=crit?'⛔ Błąd krytyczny – 0 pkt':perfect?`✅ Bezbłędnie! +${pts} pkt`:`🟡 Częściowo – +${pts} pkt`;
+ $('ex').innerHTML=`<div class="ex ${crit?'crit':perfect?'':'no'}"><h3>${h}</h3>${R.map(r=>`<div class="rw ${r[0]}"><span class="ic">${r[1]}</span><span>${r[2]} – ${r[3]}</span></div>`).join('')}
+ ${c.tip?`<div class="rw tip"><span class="ic">💡</span><span>${c.tip}</span></div>`:''}</div>
+ <button class="btn big n" type="button" onclick="next()">${I+1<Q.length?'➡️ Następny przypadek':'🏁 Wynik'}</button>`;
+ $('ex').scrollIntoView({behavior:'smooth',block:'start'})}
+function next(){I++;if(I<Q.length)ask();else fin()}
+function fin(){document.body.classList.remove('playing');$('prog').style.width='100%';const kb='rm_lekiprzyp';let best=0;try{best=+(localStorage.getItem(kb)||0);if(score>best)localStorage.setItem(kb,score)}catch(e){}
+ const ok=res.filter(r=>r.perfect).length,cr=res.filter(r=>r.crit).length,pc=Math.round(ok/Q.length*100);
+ $('fin').innerHTML=`<div class="end"><div style="font-size:54px">${pc>=80?'🏆':pc>=50?'💪':'📚'}</div><h2>${pc>=80?'Świetnie!':pc>=50?'Dobrze, jeszcze trochę!':'Warto powtórzyć'}</h2><div class="big">${score} pkt</div><p>Bezbłędnie: ${ok}/${Q.length} · błędy krytyczne: ${cr} · rekord: ${Math.max(score,best)} pkt</p></div>
+ <div class="box rl">${res.map(r=>`<div><span>${r.crit?'⛔':r.perfect?'✅':'🟡'}</span><span><b>${r.c.t}</b> (${r.c.who==='P'?'dziecko '+r.c.kg+' kg':'dorosły'})</span><b style="margin-left:auto">+${r.pts}</b></div>`).join('')}</div>
+ <div style="display:grid;gap:8px"><button class="btn big" onclick="start()" type="button">🔁 Kolejne przypadki</button><button class="btn big n" onclick="show('s0')" type="button">⚙️ Zmień ustawienia</button><a class="btn big g" href="leki-gra.html">💊 Gra Leki – dawki i ml</a><a class="btn big n" href="kurs.html" style="background:#9d4edd">🎓 Kursy leków</a></div>
+ <p class="disc">Dawki według kursów leków na stronie. Gra służy do nauki – w pracy obowiązują aktualne wytyczne, procedury i ChPL.</p>`;show('s2')}
+</script>
+<div class="rmfirma" style="background:#0b1f3a;color:#c9d3e6;font:14px/1.7 system-ui,sans-serif;text-align:center;padding:14px 16px 18px"><b style="color:#fff">MedKrak Sp. z o.o.</b> · ul. Ujastek 1, 31-752 Kraków · NIP 9452286086 · KRS 0001083404<br>tel. <a href="tel:+48536465050" style="color:#fff">536 465 050</a> · e-mail <a href="mailto:biuro@medkrak.pl" style="color:#fff">biuro@medkrak.pl</a><br><a href="/kontakt.html" style="color:#fff">Dane kontaktowe</a> · <a href="/regulamin.html" style="color:#fff">Regulamin</a> · <a href="/prywatnosc.html" style="color:#fff">Polityka prywatności</a> · <a href="/cennik.html" style="color:#fff">Cennik</a></div>
+<script src="/menu.js?v=20261211" defer></script>
+</body></html>
