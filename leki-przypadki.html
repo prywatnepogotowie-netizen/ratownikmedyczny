@@ -244,7 +244,23 @@ const C=[
 {who:'P',t:'Anafilaksja u małego dziecka',a:'3 lata',kg:14,sc:'Po zjedzeniu krewetki: obrzęk twarzy, świsty, wymioty, pokrzywka.',v:[['SpO₂','91%','wa'],['HR','165/min','al'],['RR','80/45','wa'],['Oddech','40/min','al']],
  ok:[['adrenalina','150 µg im w udo (0,15 ml roztworu 1 mg/ml) – dziecko < 6 lat'],['tlen','wysoki przepływ']],
  opt:[['plyny','10 ml/kg = 140 ml przy objawach wstrząsu'],['salbutamol','przy utrzymujących się świstach']],
- bad:[['diazepam','brak drgawek']],tip:'Powtórz adrenalinę po 5 min, jeśli brak poprawy.'}
+ bad:[['diazepam','brak drgawek']],tip:'Powtórz adrenalinę po 5 min, jeśli brak poprawy.'},
+{who:'A',t:'Hiperglikemia – kwasica ketonowa',a:'22 lata',kg:60,sc:'Cukrzyca typu 1, od 2 dni wymioty i ból brzucha, duże pragnienie. Oddech głęboki, zapach acetonu.',v:[['Glikemia','HI (> 500)','al'],['HR','124/min','wa'],['RR','95/60','wa'],['Oddech','30/min','wa']],
+ ok:[['plyny','NaCl 0,9% / PWE – bolus 500–1000 ml w 1. godzinie, potem wg stanu']],
+ bad:[['glukoza','glikemia bardzo wysoka'],['furosemid','pogłębi odwodnienie'],['metoklopramid','wymioty są objawem kwasicy – leczysz przyczynę']],crit:[['wodoroweglan-sodu-84','przed szpitalem nie wyrównuje się kwasicy ketonowej wodorowęglanem']],tip:'Insulinę podaje szpital. Głęboki oddech Kussmaula to kompensacja kwasicy – nie hiperwentylacja lękowa.'},
+{who:'A',t:'Hiperwentylacja lękowa',a:'19 lat',kg:55,sc:'Po kłótni szybki oddech, mrowienie wokół ust i palców, „kurcz” dłoni. Bez bólu w klatce, bez chorób przewlekłych. EKG: tachykardia zatokowa.',v:[['Oddech','34/min','wa'],['SpO₂','99%',''],['HR','112/min','wa'],['Glikemia','95 mg/dl','']],
+ ok:[['zaden','spokojna rozmowa, instruowanie oddechu, wykluczenie groźnych przyczyn (zatorowość, kwasica, OZW)']],
+ opt:[['hydroksyzyna','przy silnym lęku po wykluczeniu przyczyn somatycznych – 50–100 mg im']],
+ bad:[['tlen','SpO₂ 99% – tlen nie jest potrzebny'],['salbutamol','to nie skurcz oskrzeli']],crit:[['diazepam','benzodiazepina iv „na uspokojenie” bez wskazań – depresja oddechowa']],tip:'Nie każ oddychać do torebki – może to zamaskować i pogłębić niedotlenienie.'},
+{who:'A',t:'Wysokie ciśnienie bez objawów',a:'63 lata',kg:90,sc:'Rodzina wezwała, bo domowy ciśnieniomierz pokazał 200/110. Pacjent bez bólu głowy, bez duszności, bez bólu w klatce, bez objawów neurologicznych. Nie wziął rano leków.',v:[['RR','200/110','wa'],['HR','78/min',''],['SpO₂','97%',''],['Glikemia','120 mg/dl','']],
+ ok:[['zaden','stan pilny bez uszkodzenia narządów – przyjęcie własnych leków, kontrola u lekarza POZ']],
+ bad:[['urapidyl','lek iv tylko w stanie nagłym (z uszkodzeniem narządów)'],['furosemid','brak wskazań']],crit:[['nitrogliceryna','gwałtowne obniżanie RR bez wskazań – ryzyko niedokrwienia mózgu']],tip:'Ciśnienie obniżamy powoli, w ciągu godzin–dni. Pytaj o objawy z mózgu, serca, nerek i wzroku.'},
+{who:'A',t:'Omdlenie wazowagalne',a:'24 lata',kg:58,sc:'Zemdlała, stojąc w kolejce w upale. Przed utratą przytomności było jej słabo i ciemno przed oczami, po chwili się ocknęła. EKG prawidłowe, bez urazu głowy.',v:[['RR','105/65',''],['HR','64/min',''],['SpO₂','99%',''],['Glikemia','92 mg/dl','']],
+ ok:[['zaden','pozycja leżąca z uniesionymi nogami, EKG 12-odprowadzeniowe, wywiad (ciąża, leki, choroby serca)']],
+ bad:[['atropina','tętno i ciśnienie prawidłowe'],['glukoza','glikemia prawidłowa'],['adrenalina','brak wskazań']],tip:'Czerwone flagi: omdlenie w wysiłku lub na leżąco, ból w klatce, kołatanie, choroba serca, nagła śmierć w rodzinie – wtedy transport i diagnostyka.'},
+{who:'A',t:'Zawroty głowy z wymiotami',a:'55 lat',kg:70,sc:'Rano przy obracaniu się w łóżku silne wirowanie, wymioty. Badanie neurologiczne prawidłowe, chodzi samodzielnie, bez podwójnego widzenia i zaburzeń mowy.',v:[['RR','140/85',''],['HR','86/min',''],['SpO₂','98%',''],['Glikemia','105 mg/dl','']],
+ ok:[[['tietylperazyna','6,5 mg im – pacjent leży'],['metoklopramid','10 mg iv powoli']]],
+ bad:[['kwas-acetylosalicylowy','nie leczy zawrotów'],['diazepam','brak wskazań przed szpitalem']],tip:'Udar móżdżku może wyglądać podobnie – sprawdź HINTS, chód, mowę, podwójne widzenie. Nagłe zawroty z objawami neurologicznymi = ośrodek udarowy.'}
 ];
 const FREE=C.filter(c=>c.f).length;
 const $=id=>document.getElementById(id),sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
