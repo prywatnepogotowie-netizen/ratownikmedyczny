@@ -70,6 +70,15 @@ a.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,31,58,.12
 .step:before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:20px;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
 .note{background:#fff7e6;border:1px solid #f3d08a;border-left:6px solid #e9a400;border-radius:14px;padding:18px 20px;font-size:15px}
 .photos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 22px}.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}@media(max-width:640px){.photos{grid-template-columns:repeat(2,1fr)}}
+.nowe{background:linear-gradient(135deg,#fff3d6,#fdecee);border-bottom:1px solid var(--line);padding:34px 0}
+.nowe h2{font-size:26px;margin:0 0 14px}
+.nw{display:grid;gap:10px}
+.nw a{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:14px;padding:12px 16px;text-decoration:none}
+.nw a:hover{box-shadow:0 8px 20px rgba(11,31,58,.1)}
+.nw .nb{flex:none;background:var(--red);color:#fff;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;letter-spacing:.5px}
+.nw .nd{flex:none;color:var(--mute);font-size:13px;min-width:48px}
+@media(max-width:600px){.nw a{flex-wrap:wrap;gap:6px 10px}.nw a>span:last-child{flex-basis:100%}}
+.nw b{display:block}.nw span.t{color:var(--mute);font-size:14px}
 footer{background:var(--navy);color:#cdd6e4;padding:36px 0;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </style>
@@ -100,6 +109,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
   <svg class="ecg" viewBox="0 0 1200 80" preserveAspectRatio="none" height="70" width="100%"><polyline fill="none" stroke="#ff8a93" stroke-width="3" points="0,50 180,50 200,50 215,40 230,50 260,50 275,8 290,72 305,50 340,50 360,38 385,50 560,50 575,40 590,50 620,50 635,8 650,72 665,50 700,50 720,38 745,50 920,50 935,40 950,50 980,50 995,8 1010,72 1025,50 1060,50 1080,38 1105,50 1200,50"/></svg>
 </header>
+
+<section class="nowe" id="nowosci"><div class="wrap">
+  <h2>🆕 Co nowego</h2>
+  <div class="nw">
+    <a href="leki-gra.html"><span class="nb">NOWOŚĆ</span><span class="nd">12.12</span><span><b>💊 Gra Leki</b><span class="t">Który lek, dawka, ile ml, droga i postać – dorosły i dziecko w różnych kombinacjach.</span></span></a>
+    <a href="kurs.html"><span class="nb">NOWOŚĆ</span><span class="nd">12.12</span><span><b>🔤 Skróty z wyjaśnieniem na całej stronie</b><span class="t">Najedź na skrót (iv, im, io, NZK, OZW…) albo stuknij go na telefonie – pokaże się pełna nazwa.</span></span></a>
+    <a href="kurs.html"><span class="nb">NOWOŚĆ</span><span class="nd">12.12</span><span><b>⛔ Kursy leków: „Tego leku nie podajesz dziecku”</b><span class="t">Wyraźna karta przy lekach niepodawanych dzieciom, czytelniejsze listy i podsumowania.</span></span></a>
+  </div>
+</div></section>
 
 <section id="narzedzia"><div class="wrap">
   <h2>Gry, symulatory i nauka</h2>
