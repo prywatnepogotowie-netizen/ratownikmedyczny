@@ -59,7 +59,7 @@ const CSS=`.ehub{background:#0b1f3a;position:sticky;top:0;z-index:50;box-shadow:
 function bar(){if(document.querySelector('.ehub'))return;const st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
  const here=location.pathname.split('/').pop()||'ekg.html',b=document.createElement('div');b.className='ehub';
  b.innerHTML='<div class="w">'+TABS.map(t=>t[0]?`<a href="${t[0]}" class="${here===t[0]?'on':''}">${t[1]} ${t[2]}</a>`:`<span title="w przygotowaniu">${t[1]} ${t[2]} <small>wkrótce</small></span>`).join('')+'<a class="mp" href="ekg.html#mapa">🗺️ Moja mapa</a></div>';
- const nav=document.querySelector('nav');nav?nav.after(b):document.body.prepend(b)}
+ const nav=document.getElementById('rmnav')||document.querySelector('nav');nav?nav.after(b):document.body.prepend(b);if(nav&&getComputedStyle(nav).position==='sticky')b.style.top=nav.offsetHeight+'px';if(nav&&nav.id==='rmnav')document.querySelectorAll('nav:not(#rmnav),body>.top').forEach(n=>n.style.display='none')}
 function lessonSeen(){const ids={};G.forEach(g=>g.t.forEach(t=>{if(t[3]&&t[3].startsWith('ekg.html#'))(ids[t[3].slice(9)]=ids[t[3].slice(9)]||[]).push(t[0])}));
  if(!('IntersectionObserver'in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.5){(ids[e.target.id]||[]).forEach(seen);io.unobserve(e.target)}}),{threshold:[.5]});
  Object.keys(ids).forEach(id=>{const el=document.getElementById(id);if(el&&el.tagName==='ARTICLE')io.observe(el)})}

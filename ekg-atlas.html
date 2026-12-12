@@ -49,7 +49,7 @@ svg.ecg .g1{stroke:#f6c7c7;stroke-width:.5;fill:none}svg.ecg .g5{stroke:#ea9a9a;
 <div class="box">👉 Dotknij nazwy, żeby rozwinąć. <b>Niebieskie klamry</b> to zmierzone odstępy R–R, <b>czerwona</b> – najdłuższy, gdy rytm jest niemiarowy. Ćwiczenie bez podpowiedzi: <a href="ekg-gra.html">🎮 Gra EKG → 🧩 Trudniejsze EKG</a>.</div>
 <div class="chips" id="ch"></div><div id="at"></div>
 <p class="disc">Źródła: PTB-XL 1.0.3 (Wagner i in., 2020, CC BY 4.0), MIT-BIH Arrhythmia Database (Moody, Mark, 2001, ODC-By 1.0), CU Ventricular Tachyarrhythmia Database (Nolle i in., 1986), PhysioNet (Goldberger i in., 2000). Postępowanie wg wytycznych ERC 2025 – zawsze stosuj procedury swojej jednostki. Treść kliniczna do weryfikacji przez osobę z uprawnieniami. Stan na 28.11.2026.</p></div>
-<script src="ekgdata.js?v=5"></script><script src="ekg.js?v=6"></script><script src="pro.js"></script><script src="ekg-hub.js?v=1"></script>
+<script src="ekgdata.js?v=6"></script><script src="ekg.js?v=6"></script><script src="pro.js?v=20261210b"></script><script src="ekg-hub.js?v=2"></script>
 <script>
 const $=id=>document.getElementById(id);
 const BRADY='Oceń objawy niepokojące (wstrząs, omdlenie, niedokrwienie mięśnia sercowego, niewydolność serca). Przy objawach: atropina 500 µg iv, można powtarzać do 3 mg; gdy nieskuteczna – elektrostymulacja przezskórna. Elektrody defibrylacyjne naklej od razu.';
@@ -99,4 +99,6 @@ document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>$('g'+b.dataset.g
 document.querySelectorAll('details.card').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)setTimeout(()=>{const w=d.querySelector('.e12w'),r=w&&w.querySelector('rect[fill="#e63946"]');if(r){const sv=w.querySelector('svg'),k=sv.clientWidth/sv.viewBox.baseVal.width;w.scrollLeft=Math.max(0,(+r.getAttribute('x'))*k-60)}},30)}));
 function rrFocus(){document.querySelectorAll('.rrw .e12w').forEach(w=>{const r=w.querySelector('rect[fill="#e63946"]');if(r){const sv=w.querySelector('svg'),k=sv.clientWidth/sv.viewBox.baseVal.width;w.scrollLeft=Math.max(0,(+r.getAttribute('x'))*k-60)}})}
 document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>zoom(b.dataset.z));
-</script></body></html>
+</script><div class="rmfirma" style="background:#0b1f3a;color:#c9d3e6;font:14px/1.7 system-ui,sans-serif;text-align:center;padding:14px 16px 18px"><b style="color:#fff">MedKrak Sp. z o.o.</b> · ul. Ujastek 1, 31-752 Kraków · NIP 9452286086 · KRS 0001083404<br>tel. <a href="tel:+48536465050" style="color:#fff">536 465 050</a> · e-mail <a href="mailto:biuro@medkrak.pl" style="color:#fff">biuro@medkrak.pl</a><br><a href="/kontakt.html" style="color:#fff">Dane kontaktowe</a> · <a href="/regulamin.html" style="color:#fff">Regulamin</a> · <a href="/prywatnosc.html" style="color:#fff">Polityka prywatności</a> · <a href="/cennik.html" style="color:#fff">Cennik</a></div>
+<script src="/menu.js?v=20261211" defer></script>
+</body></html>
