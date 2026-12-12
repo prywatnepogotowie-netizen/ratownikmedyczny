@@ -46,7 +46,33 @@
     'EMA': 'Europejska Agencja Leków', 'MZ': 'Ministerstwo Zdrowia', 'ChPL': 'Charakterystyka Produktu Leczniczego (oficjalna ulotka dla fachowców)',
     'ALS': 'zaawansowane zabiegi resuscytacyjne u dorosłych', 'PLS': 'zaawansowane zabiegi resuscytacyjne u dzieci', 'BLS': 'podstawowe zabiegi resuscytacyjne',
     'SSC': 'wytyczne leczenia sepsy (Surviving Sepsis Campaign)', 'PTD': 'Polskie Towarzystwo Diabetologiczne', 'NFZ': 'Narodowy Fundusz Zdrowia',
-    'PRM': 'Państwowe Ratownictwo Medyczne', 'WSM': 'Wyższa Szkoła Medyczna'
+    'PRM': 'Państwowe Ratownictwo Medyczne', 'WSM': 'Wyższa Szkoła Medyczna',
+    // dopisane 12.12.2026
+    'ACS': 'ostry zespół wieńcowy (ang. acute coronary syndrome) = OZW', 'NSTE-ACS': 'ostry zespół wieńcowy bez uniesienia odcinka ST', 'STE-ACS': 'ostry zespół wieńcowy z uniesieniem odcinka ST',
+    'DAPT': 'podwójne leczenie przeciwpłytkowe: ASA + inhibitor P2Y12', 'UFH': 'heparyna niefrakcjonowana', 'HIT': 'małopłytkowość wywołana heparyną', 'NOAC': 'doustne leki przeciwkrzepliwe niebędące antagonistami witaminy K (np. rywaroksaban, apiksaban)',
+    'PCC': 'koncentrat czynników zespołu protrombiny', 'TXA': 'kwas traneksamowy', 'PLT': 'płytki krwi', 'DIC': 'rozsiane wykrzepianie wewnątrznaczyniowe', 'TTP': 'zakrzepowa plamica małopłytkowa', 'WBC': 'krwinki białe (leukocyty)',
+    'LAD': 'gałąź przednia zstępująca lewej tętnicy wieńcowej', 'RCA': 'prawa tętnica wieńcowa', 'LVEF': 'frakcja wyrzutowa lewej komory', 'EF': 'frakcja wyrzutowa serca', 'RV': 'prawa komora serca', 'CVP': 'ośrodkowe ciśnienie żylne',
+    'ST-T': 'odcinek ST i załamek T w EKG', 'PQ': 'odstęp PQ w EKG – od początku P do początku QRS', 'V1': 'odprowadzenie przedsercowe V1', 'V2': 'odprowadzenie przedsercowe V2', 'V3': 'odprowadzenie przedsercowe V3',
+    'V4': 'odprowadzenie przedsercowe V4', 'V5': 'odprowadzenie przedsercowe V5', 'V6': 'odprowadzenie przedsercowe V6', 'V7': 'odprowadzenie tylne V7 – szuka zawału ściany tylnej', 'V8': 'odprowadzenie tylne V8', 'V9': 'odprowadzenie tylne V9',
+    'V3R': 'prawostronne odprowadzenie V3', 'PTB-XL': 'publiczna baza prawdziwych zapisów EKG 12-odprowadzeniowych (PhysioNet)', 'MIT-BIH': 'publiczna baza prawdziwych zapisów EKG z Holtera (PhysioNet)', 'NIBP': 'nieinwazyjny pomiar ciśnienia tętniczego (mankietem)',
+    'ECLS': 'pozaustrojowe wspomaganie życia', 'ECMO': 'pozaustrojowe utlenowanie krwi', 'BP': 'ciśnienie tętnicze krwi (ang. blood pressure)', 'H4T': 'odwracalne przyczyny NZK: 4H i 4T',
+    'SAH': 'krwotok podpajęczynówkowy', 'ICP': 'ciśnienie wewnątrzczaszkowe', 'NIHSS': 'skala ciężkości udaru (0–42 pkt)', 'ACVPU': 'ocena przytomności: przytomny, splątany, reaguje na głos, na ból, nie reaguje',
+    'BPPV': 'łagodne napadowe położeniowe zawroty głowy', 'HINTS': 'badanie przy ostrych zawrotach głowy: impuls głowy, oczopląs, test skośnego ustawienia oczu',
+    'SBAR': 'schemat przekazania pacjenta: sytuacja, tło (wywiad), ocena, zalecenia', 'ATMIST': 'przekazanie pacjenta urazowego: wiek, czas, mechanizm, obrażenia, objawy, leczenie', 'MARCH': 'kolejność w urazie: masywny krwotok, drogi oddechowe, oddychanie, krążenie, hipotermia i głowa',
+    'DOPE': 'przyczyny pogorszenia u zaintubowanego: przemieszczenie rurki, niedrożność, odma, sprzęt', 'AEIOU-TIPS': 'przyczyny zaburzeń przytomności – zapamiętywanka', 'NEXUS': 'kryteria decyzji o unieruchomieniu kręgosłupa szyjnego',
+    'ESI': 'Emergency Severity Index – 5-stopniowa skala segregacji pacjentów na SOR', 'NRS': 'numeryczna skala bólu 0–10', 'VAS': 'wzrokowo-analogowa skala bólu', 'FLACC': 'skala bólu u małych dzieci (twarz, nogi, aktywność, płacz, uspokajanie)',
+    'TBSA': 'całkowita powierzchnia ciała – oparzenie podaje się w % TBSA', 'USG': 'badanie ultrasonograficzne', 'POCUS': 'USG przyłóżkowe wykonywane przez lekarza lub ratownika medycznego', 'RTG': 'zdjęcie rentgenowskie', 'KTG': 'kardiotokografia – zapis tętna płodu i skurczów macicy',
+    'NPA': 'rurka nosowo-gardłowa', 'OPA': 'rurka ustno-gardłowa', 'LMA': 'maska krtaniowa', 'CICO': 'nie można zaintubować i nie można natlenić – wskazanie do konikotomii', 'EZ-IO': 'wiertarka do dostępu doszpikowego', 'NIV': 'wentylacja nieinwazyjna (przez maskę)',
+    'MDI': 'inhalator ciśnieniowy z dozownikiem', 'SABA': 'krótko działający β2-mimetyk wziewny (np. salbutamol)', 'ICS': 'glikokortykosteroid wziewny', 'FEV1': 'natężona objętość wydechowa pierwszosekundowa', 'FVC': 'natężona pojemność życiowa płuc',
+    'SpCO': 'wysycenie hemoglobiny tlenkiem węgla (karboksyhemoglobina)', 'PaCO₂': 'ciśnienie parcjalne CO₂ we krwi tętniczej', 'HCO3': 'wodorowęglan', 'MgSO₄': 'siarczan magnezu', 'MgSO4': 'siarczan magnezu', 'NTG': 'nitrogliceryna',
+    'ACE': 'enzym konwertujący angiotensynę', 'ACE-I': 'inhibitory konwertazy angiotensyny (np. ramipryl)', 'GKS': 'glikokortykosteroidy', 'SSRI': 'selektywne inhibitory wychwytu zwrotnego serotoniny (np. sertralina)', 'MAO': 'monoaminooksydaza – enzym rozkładający aminy (serotoninę, noradrenalinę)',
+    'IMAO': 'inhibitory monoaminooksydazy', 'COMT': 'enzym rozkładający katecholaminy', 'COX-1': 'cyklooksygenaza 1 – chroni śluzówkę żołądka, płytki', 'COX-2': 'cyklooksygenaza 2 – działa w zapaleniu', 'GABA-A': 'receptor GABA typu A – działają na niego benzodiazepiny',
+    'NMDA': 'receptor glutaminianowy NMDA – blokuje go ketamina', 'H1': 'receptor histaminowy H1', 'CYP3A4': 'enzym wątrobowy rozkładający wiele leków', 'CYP2D6': 'enzym wątrobowy rozkładający leki', 'CYP2C19': 'enzym wątrobowy (aktywuje m.in. klopidogrel)',
+    'NAPQI': 'toksyczny metabolit paracetamolu', 'G6PD': 'dehydrogenaza glukozo-6-fosforanowa – jej niedobór grozi hemolizą po niektórych lekach', 'SGLT2': 'kotransporter sodowo-glukozowy 2 – blokują go flozyny', 'GLP-1': 'glukagonopodobny peptyd 1 (np. semaglutyd)',
+    'PGE1': 'prostaglandyna E1 – utrzymuje drożny przewód tętniczy', 'ADH': 'hormon antydiuretyczny (wazopresyna)', 'SIADH': 'zespół nieadekwatnego wydzielania wazopresyny', 'TSH': 'hormon tyreotropowy', 'HELLP': 'powikłanie ciąży: hemoliza, wzrost enzymów wątrobowych, mało płytek',
+    'PDA': 'przetrwały przewód tętniczy', 'HLHS': 'zespół niedorozwoju lewego serca', 'ASD': 'ubytek przegrody międzyprzedsionkowej', 'VSD': 'ubytek przegrody międzykomorowej', 'TGA': 'przełożenie wielkich pni tętniczych',
+    'CPR': 'resuscytacja krążeniowo-oddechowa (ang.)', 'APLS': 'kurs zaawansowanych zabiegów ratujących życie u dzieci', 'ATLS': 'kurs zaawansowanych zabiegów w urazach (lekarze)', 'ITLS': 'kurs ratownictwa urazowego (International Trauma Life Support)',
+    'LZRM': 'lotniczy zespół ratownictwa medycznego', 'POZ': 'podstawowa opieka zdrowotna', 'WHO': 'Światowa Organizacja Zdrowia', 'EAACI': 'Europejska Akademia Alergologii i Immunologii Klinicznej'
   };
   delete A.LZK;
   var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };

@@ -75,4 +75,4 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();
 /* skróty medyczne z objaśnieniem po najechaniu / dotknięciu */
-(function(){if(window.__rmAbbrL)return;window.__rmAbbrL=1;var s=document.createElement('script');s.src='/abbr.js?v=1';s.defer=true;document.head.appendChild(s);})();
+(function(){if(window.__rmAbbrL)return;window.__rmAbbrL=1;var s=document.createElement('script');s.src='/abbr.js?v=2';s.defer=true;document.head.appendChild(s);})();
