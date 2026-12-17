@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cennik – dostęp Pro dla ratownika medycznego | ratownikmedyczny.online</title>
 <meta name="description" content="Darmowa wersja i dostęp Pro do nauki dla ratownika medycznego: pełne egzaminy próbne, egzaminy tematyczne, wszystkie scenariusze z rozwiązaniami i 51 kart leków. 14,99 zł miesięcznie albo 149 zł za rok (cena startowa 99 zł), bez automatycznego odnawiania.">
-<script src="pro.js?v=20261210b"></script>
+<script src="pro.js?v=20261217x"></script>
 <style>
 :root{--navy:#0b1f3a;--red:#e63946;--ink:#14213d;--mute:#5b6b82;--bg:#f4f7fb;--line:#dfe6ef;--ok:#2b9348;--teal:#2a9d8f}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
@@ -44,6 +44,8 @@ footer{background:var(--navy);color:#cbd5e1;padding:22px 0;margin-top:30px;font-
 </div></section>
 
 <div class="w">
+<div id="swieta" hidden style="background:linear-gradient(135deg,#b3261e,#1b7a3d);color:#fff;border-radius:16px;padding:16px 18px;margin:0 0 18px;text-align:center;font-weight:700;font-size:17px;line-height:1.5">🎄 Promocja świąteczna: <b style="font-size:22px">−15%</b> na dostęp Pro do 24.12 z kodem <b style="background:#fff;color:#b3261e;padding:2px 10px;border-radius:8px">SWIETA15</b><br><span style="font-weight:600;font-size:15px">Roczny 84,15 zł zamiast 99 zł · kod wpisze się sam przy płatności</span></div>
+<script>(function(){var n=Date.now();if(n>=Date.parse('2026-12-18T00:00:00+01:00')&&n<Date.parse('2026-12-25T00:00:00+01:00'))document.getElementById('swieta').hidden=false})();</script>
 <div class="plans">
  <div class="plan" style="--k:#457b9d"><header><h2>Free</h2><div class="price">0 zł</div></header>
   <ul>
@@ -169,6 +171,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.getElemen
 window.RM_RABAT=function(){return R?document.getElementById('rabat').value.trim().toUpperCase():''};
 document.addEventListener('DOMContentLoaded',function(){var i=document.getElementById('rabat');if(!i)return;
  var q=new URLSearchParams(location.search).get('kod');if(q)i.value=q.toUpperCase();
+ else{var nw=Date.now();if(nw>=Date.parse('2026-12-18T00:00:00+01:00')&&nw<Date.parse('2026-12-25T00:00:00+01:00'))i.value='SWIETA15'}
  document.getElementById('rabatbtn').onclick=check;i.addEventListener('change',check);
  i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check()}});
  document.querySelectorAll('input[name=plan]').forEach(function(r){r.addEventListener('change',function(){i.value.trim()?check():upd()})});

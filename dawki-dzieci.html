@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dawki u dzieci – gra na liczenie dla ratownika medycznego | ratownikmedyczny.online</title>
+<meta name="description" content="Gra: dziecko w karetce, liczysz na czas masę ciała, energię defibrylacji, adrenalinę, płyny, glukozę i rozmiar rurki. Każde dziecko losowe, z omówieniem obliczeń.">
+<style>
+:root{--navy:#0b1f3a;--red:#e63946;--ink:#14213d;--mute:#5b6b82;--bg:#f4f7fb;--line:#dfe6ef;--ok:#2b9348;--bad:#d62828}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+body>nav{background:var(--navy);color:#fff}body>nav .w{display:flex;align-items:center;height:56px}body>nav a{color:#fff;text-decoration:none;font-weight:700}
+.w{max-width:760px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(26px,4vw,36px);margin:26px 0 6px}.lead{color:var(--mute);margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px}
+.kid{display:flex;gap:14px;align-items:center;background:#e8f6f3;border-radius:14px;padding:12px 14px}.kid .e{font-size:44px}.kid b{font-size:20px;display:block}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-weight:800}.tm.low{background:#fde8e8;color:var(--bad)}
+.q{font-size:19px;font-weight:800;margin:14px 0 8px}
+.ans{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ans input{font:inherit;font-size:22px;width:140px;padding:8px;border:2px solid var(--line);border-radius:10px}.ans b{font-size:18px}
+.ex{border-radius:12px;padding:12px 14px;margin:12px 0}.ex.ok{background:#e9f7ee}.ex.bad{background:#fdecec}
+.f{font-family:ui-monospace,Menlo,monospace;background:#fff;border-radius:8px;padding:6px 10px;margin-top:6px;display:inline-block}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer}
+.score{font-size:46px;font-weight:900;margin:0}
+.note{font-size:13px;color:var(--mute)}.hide{display:none}
+.prev{background:#fff4d6;border:1px solid #f0d58a;border-radius:10px;padding:8px 12px;font-size:14px;margin:12px 0}
+</style>
+</head>
+<body>
+<nav><div class="w"><a href="/">🚑 ratownikmedyczny.online</a></div></nav>
+<main class="w">
+<div id="prev" class="prev hide">👀 Podgląd – strona jeszcze nie jest opublikowana.</div>
+<h1>🧸 Dawki u dzieci – licz na czas</h1>
+<p class="lead">Za każdym razem inne dziecko. Masz 45 sekund na obliczenie. Kalkulator w telefonie wolno – na dyżurze też go masz 😉</p>
+<div class="card" id="g"></div>
+<p class="note">Materiał edukacyjny wg ERC 2025 (wytyczne pediatryczne). Masa szacowana (wiek + 4) × 2 – w praktyce licz z prawdziwej masy, jeśli ją znasz, lub z taśmy Broselowa.</p>
+</main>
+<script>
+var N=10,FREE=4,T=45;
+var KIDS=['🧒','👦','👧','🧒🏽','👶'];
+var TASKS=[
+function(a,k){return{q:'Oszacuj masę ciała dziecka.',a:k,u:'kg',f:'(wiek + 4) × 2 = ('+a+' + 4) × 2 = '+k+' kg'}},
+function(a,k){return{q:'VF. Jaka energia pierwszej defibrylacji?',a:4*k,u:'J',t:5,f:'4 J/kg × '+k+' kg = '+4*k+' J'}},
+function(a,k){return{q:'NZK. Ile mg adrenaliny podasz i.v.?',a:+(k*0.01).toFixed(2),u:'mg',f:'10 µg/kg × '+k+' kg = '+k*10+' µg = '+pl(k*0.01)+' mg'}},
+function(a,k){return{q:'NZK. Adrenalina 1 mg w 10 ml (0,1 mg/ml). Ile ml podasz?',a:+(k*0.1).toFixed(1),u:'ml',f:'dawka '+pl(k*0.01)+' mg ÷ 0,1 mg/ml = '+pl(k*0.1)+' ml'}},
+function(a,k){return{q:'Wstrząs. Ile ml krystaloidu w pierwszym bolusie?',a:10*k,u:'ml',t:5,f:'10 ml/kg × '+k+' kg = '+10*k+' ml'}},
+function(a,k){return{q:'Hipoglikemia. Ile ml glukozy 10%?',a:2*k,u:'ml',f:'2 ml/kg × '+k+' kg = '+2*k+' ml (0,2 g/kg)'}},
+function(a,k){return{q:'Jaki rozmiar rurki intubacyjnej bez mankietu?',a:+(a/4+4).toFixed(1),u:'mm',t:0.25,f:'wiek ÷ 4 + 4 = '+a+' ÷ 4 + 4 = '+pl(a/4+4)}},
+function(a,k){return{q:'Na jakiej głębokości (przy zębach) umieścisz rurkę?',a:+(a/2+12).toFixed(1),u:'cm',t:0.5,f:'wiek ÷ 2 + 12 = '+pl(a/2+12)+' cm'}},
+function(a,k){return{q:'Jakie minimalne ciśnienie skurczowe jest jeszcze w normie?',a:70+2*a,u:'mmHg',t:1,f:'70 + 2 × wiek = 70 + '+2*a+' = '+(70+2*a)+' mmHg'}},
+function(a,k){return{q:'VF oporne. Ile mg amiodaronu po 3. wyładowaniu?',a:5*k,u:'mg',t:2,f:'5 mg/kg × '+k+' kg = '+5*k+' mg'}}
+];
+var ord,i,sc,tmr,left,cur,age,kg;
+function pl(x){return String(Math.round(x*100)/100).replace('.',',')}
+function $(x){return document.getElementById(x)}
+function isPro(){return !window.RM||RM.isPro()}
+function start(){ord=[];for(var j=0;j<N;j++)ord.push(TASKS[j===0?0:1+Math.floor(Math.random()*(TASKS.length-1))]);i=0;sc=0;show()}
+function show(){clearInterval(tmr);
+ if(i>=N||(i>=FREE&&!isPro())){$('g').innerHTML='<p class="note">Wynik</p><p class="score">'+sc+' / '+i+'</p>'+(i<N?'<p>Kolejne zadania w wersji Pro.</p><button class="btn" onclick="RM.go()">Zobacz Pro</button> ':'')+'<button class="btn" onclick="start()">Jeszcze raz</button>';return}
+ age=1+Math.floor(Math.random()*10);kg=(age+4)*2;cur=ord[i](age,kg);
+ $('g').innerHTML='<div class="bar"><span class="pill">Zadanie '+(i+1)+' / '+N+'</span><span class="pill">Wynik: '+sc+'</span><span class="pill tm" id="tm"></span></div><div class="kid"><span class="e">'+KIDS[Math.floor(Math.random()*KIDS.length)]+'</span><div><b>'+(age===1?'Roczne dziecko':'Dziecko '+age+' '+(age<5?'lata':'lat'))+'</b>'+(i>0?'szacowana masa ok. '+kg+' kg':'masa nieznana')+'</div></div><div class="q">'+cur.q+'</div><div class="ans"><input id="in" inputmode="decimal" autocomplete="off"> <b>'+cur.u+'</b> <button class="btn" onclick="chk()">Sprawdź</button></div><div id="ex"></div>';
+ $('in').addEventListener('keydown',function(e){if(e.key==='Enter')chk()});
+ left=T;tick();tmr=setInterval(tick,1000)}
+function tick(){var e=$('tm');if(!e)return;e.textContent='⏱ '+left;e.classList.toggle('low',left<=10);if(left<=0){chk(true);return}left--}
+function chk(to){if(!$('in')||$('in').disabled)return;clearInterval(tmr);var v=parseFloat(($('in').value||'').replace(',','.')),tol=cur.t!=null?cur.t:Math.max(0.01,cur.a*0.03),ok=!to&&!isNaN(v)&&Math.abs(v-cur.a)<=tol;if(ok)sc++;$('in').disabled=true;
+ $('ex').innerHTML='<div class="ex '+(ok?'ok':'bad')+'"><b>'+(ok?'✅ Dobrze!':(to?'⏰ Czas minął.':'❌ Nie.')+' Prawidłowo: '+pl(cur.a)+' '+cur.u)+'</b><br><span class="f">'+cur.f+'</span></div><button class="btn" onclick="i++;show()">Dalej →</button>'}
+if(!/ratownikmedyczny\.online$/.test(location.hostname))$('prev').classList.remove('hide');
+start();
+</script>
+<script src="pro.js?v=20261217x"></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jak ustawić respirator transportowy – nauka dla ratownika medycznego | ratownikmedyczny.online</title>
+<meta name="description" content="Naucz się ustawiać respirator transportowy krok po kroku: należna masa ciała, objętość oddechowa, częstość, PEEP, FiO₂, I:E. Symulator z monitorem i alarmami (DOPES).">
+<style>
+:root{--navy:#0b1f3a;--red:#e63946;--ink:#14213d;--mute:#5b6b82;--bg:#f4f7fb;--line:#dfe6ef;--ok:#2b9348;--bad:#d62828;--warn:#e9a400}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+body>nav{background:var(--navy);color:#fff}body>nav .w{display:flex;align-items:center;height:56px}body>nav a{color:#fff;text-decoration:none;font-weight:700}
+.w{max-width:860px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(26px,4vw,36px);margin:26px 0 6px}h2{font-size:22px;margin:4px 0 10px}.lead{color:var(--mute);margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 14px}
+.tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}.tabs button{font:inherit;font-weight:800;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;color:inherit}.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.pt{font:inherit;text-align:left;border:2px solid var(--line);border-radius:12px;background:#fff;padding:12px;cursor:pointer;color:inherit;position:relative}.pt.on{border-color:var(--red);background:#fff5f5}.pt b{display:block}.pt span{font-size:14px;color:var(--mute)}
+.pt.lock:after{content:"🔒 PRO";position:absolute;right:10px;top:10px;font-size:13px;font-weight:800;color:var(--red)}
+.vent{background:#1b2a3a;border-radius:18px;padding:16px;color:#e8f0ff}
+.vent .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:800;color:#9fd3ff}
+.knobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.knob{background:#243649;border-radius:12px;padding:10px}
+.knob label{display:block;font-size:13px;color:#9fb3c8;font-weight:700}
+.knob .val{font-size:26px;font-weight:900;color:#fff;font-family:ui-monospace,Menlo,monospace}
+.knob input[type=range]{width:100%;accent-color:#ffd166}
+.knob select{width:100%;font:inherit;font-weight:800;background:#0f1d2b;color:#fff;border:1px solid #3a516a;border-radius:8px;padding:6px}
+.mon{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:12px}
+.mon div{background:#000;border-radius:10px;padding:8px 10px;font-family:ui-monospace,Menlo,monospace}
+.mon small{display:block;color:#8aa;font-size:12px}.mon b{font-size:24px}
+.g{color:#5df28a}.y{color:#ffd166}.r{color:#ff5c6c}
+canvas{width:100%;height:90px;background:#000;border-radius:10px;margin-top:10px;display:block}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;margin-top:12px}
+.btn.sec{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.fb{list-style:none;padding:0;margin:10px 0 0}.fb li{border-radius:10px;padding:9px 12px;margin:6px 0;font-size:15px}
+.fb .ok{background:#e9f7ee}.fb .warn{background:#fff6dc}.fb .bad{background:#fdecec}
+.hint{background:#eef4fb;border-left:5px solid #457b9d;border-radius:10px;padding:10px 14px;font-size:15px}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 50px;margin:8px 0;background:#fff;border:1px solid var(--line);border-radius:12px}
+.steps li:before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;display:grid;place-items:center}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}th{background:#f0f4f9}
+.q{font-size:17px;font-weight:700;margin:6px 0 10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:16px;padding:12px 15px;margin:8px 0;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;color:inherit}
+.opt.ok{border-color:var(--ok);background:#e9f7ee}.opt.bad{border-color:var(--bad);background:#fdecec}
+.alarm{background:#000;color:#ff5c6c;font-family:ui-monospace,Menlo,monospace;border-radius:12px;padding:12px 14px;font-weight:800;animation:al 1s infinite}@keyframes al{50%{color:#ffd166}}
+.note{font-size:13px;color:var(--mute)}.hide{display:none}
+.prev{background:#fff4d6;border:1px solid #f0d58a;border-radius:10px;padding:8px 12px;font-size:14px;margin:12px 0}
+</style>
+</head>
+<body>
+<nav><div class="w"><a href="/">🚑 ratownikmedyczny.online</a></div></nav>
+<main class="w">
+<div id="prev" class="prev hide">👀 Podgląd – strona jeszcze nie jest opublikowana.</div>
+<h1>🫁 Jak ustawić respirator</h1>
+<p class="lead">Respirator transportowy krok po kroku: najpierw na prosto, potem zasady, potem sam ustawiasz parametry u pacjenta i patrzysz na monitor. Na końcu alarmy – co robić, gdy coś piszczy.</p>
+<div class="tabs"><button class="on" onclick="tab(0)">1. Na prosto</button><button onclick="tab(1)">2. Zasady</button><button onclick="tab(2)">3. Ustaw sam</button><button onclick="tab(3)">4. Alarmy</button><button onclick="tab(4)">5. Respiratory w karetce</button></div>
+
+<section id="t0">
+ <style>.big{font-size:19px}.kn{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.kn div{border-radius:16px;padding:14px 16px;color:#14213d;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}.kn b{display:block;font-size:18px}.kn i{display:block;font-style:normal;font-weight:800;color:var(--c);margin-top:6px}
+ .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.two div{border-radius:16px;padding:16px;color:#fff}.two b{font-size:20px;display:block}</style>
+ <div class="card"><p class="big">🎈 <b>Respirator to automatyczny worek Ambu.</b> Robi dokładnie to, co Ty, kiedy ściskasz worek: wdmuchuje powietrze do płuc, czeka, aż wyjdzie, i powtarza. Ty tylko mówisz mu <b>jak mocno, jak często i ile tlenu</b>.</p></div>
+ <div class="card"><h2>6 pokręteł = 6 prostych pytań</h2><div class="kn">
+  <div style="--c:#6d597a"><b>Tryb</b>Kto oddycha? <b>VC-CMV</b> – maszyna robi wszystko (pacjent nie oddycha sam). <b>CPAP</b> – pacjent oddycha sam, maszyna tylko lekko „podpiera”.<i>Po intubacji: VC-CMV</i></div>
+  <div style="--c:#e63946"><b>VT – ile powietrza</b>Jak mocno ściskasz worek. Liczysz ze <b>wzrostu</b>, nie z wagi – gruby człowiek nie ma większych płuc.<i>Dorosły zwykle ok. 400–600 ml</i></div>
+  <div style="--c:#457b9d"><b>f – jak często</b>Ile oddechów na minutę. 12/min to jeden oddech co 5 sekund.<i>Start 10–14</i></div>
+  <div style="--c:#2a9d8f"><b>PEEP – trochę powietrza zostaje</b>Jak balonik lekko nadmuchany – łatwiej go potem nadmuchać i nie skleja się. Płuca tak samo.<i>Start 5</i></div>
+  <div style="--c:#e9a400"><b>FiO₂ – ile tlenu</b>21% = zwykłe powietrze, 100% = czysty tlen. Zaczynasz od 100%, potem zmniejszasz.<i>Cel SpO₂ 94–98%</i></div>
+  <div style="--c:#e76f51"><b>I:E – wdech do wydechu</b>1:2 = wydech 2 razy dłuższy niż wdech. W astmie i POChP powietrze wychodzi wolno, więc dajesz mu więcej czasu.<i>Start 1:2, POChP 1:3–1:4</i></div>
+ </div></div>
+ <div class="card"><h2>Najważniejsza zasada – 2 problemy, 2 pary pokręteł</h2><div class="two">
+  <div style="background:#457b9d"><b>🩸 Za mało TLENU</b>(niska SpO₂)<br><br>➜ podkręć <b>FiO₂</b><br>➜ potem <b>PEEP</b></div>
+  <div style="background:#e63946"><b>💨 Zły CO₂</b>(EtCO₂ za wysoki / za niski)<br><br>➜ zmień <b>częstość f</b><br>➜ ewentualnie <b>VT</b></div>
+ </div>
+ <p class="big" style="margin-top:14px"><b>EtCO₂ za wysoki</b> (&gt;45) → pacjent oddycha za słabo → <b>przyspiesz</b>.<br><b>EtCO₂ za niski</b> (&lt;35) → za mocno „przewietrzasz” → <b>zwolnij</b>.</p>
+ <p class="hint">🚨 Gdy coś piszczy i nie wiesz co: <b>odłącz respirator i oddychaj workiem z tlenem.</b> Worek zawsze przy pacjencie.</p></div>
+ <button class="btn" onclick="tab(1)">Dalej: zasady →</button>
+</section>
+
+<section id="t1" class="hide">
+ <div class="card"><h2>5 kroków po intubacji</h2>
+ <ol class="steps">
+  <li><b>Należna masa ciała (PBW)</b> – liczysz z <b>wzrostu</b>, nie z wagi.<br>Mężczyzna: 50 + 0,91 × (wzrost − 152,4) · Kobieta: 45,5 + 0,91 × (wzrost − 152,4)</li>
+  <li><b>Objętość oddechowa (VT)</b> 6–8 ml/kg PBW. W ARDS / ciężkim zapaleniu płuc bliżej 6.</li>
+  <li><b>Częstość (f)</b> 10–14/min u dorosłego, potem koryguj wg EtCO₂ (cel zwykle 35–45 mmHg). W POChP / astmie wolniej i dłuższy wydech.</li>
+  <li><b>PEEP</b> 5 cmH₂O na start. Wyżej przy ciężkiej hipoksemii, ostrożnie przy hipotensji.</li>
+  <li><b>FiO₂</b> start 1,0 (100%), potem zmniejszaj do celu SpO₂ 94–98% (88–92% w POChP z ryzykiem hiperkapnii).</li>
+ </ol></div>
+ <div class="card"><h2>Ściąga</h2>
+ <table><tr><th>Parametr</th><th>Start</th><th>Pilnuj</th></tr>
+ <tr><td>Tryb</td><td>VC-CMV / IPPV</td><td>pacjent bez własnego oddechu</td></tr>
+ <tr><td>VT</td><td>6–8 ml/kg PBW</td><td>P plateau &lt; 30 cmH₂O</td></tr>
+ <tr><td>f</td><td>10–14/min</td><td>EtCO₂ 35–45 mmHg</td></tr>
+ <tr><td>I:E</td><td>1:2</td><td>POChP/astma 1:3–1:4</td></tr>
+ <tr><td>PEEP</td><td>5 cmH₂O</td><td>ciśnienie tętnicze</td></tr>
+ <tr><td>FiO₂</td><td>1,0</td><td>SpO₂ 94–98%</td></tr>
+ <tr><td>P max (alarm)</td><td>~35–40 cmH₂O</td><td>nagły wzrost = DOPES</td></tr>
+ </table>
+ <p class="hint">Zawsze: kapnografia z krzywą, worek samorozprężalny przy pacjencie, zapas tlenu na całą drogę.</p></div>
+ <button class="btn" onclick="tab(2)">Ustaw sam →</button>
+</section>
+
+<section id="t2" class="hide">
+ <div class="card"><h2>Wybierz pacjenta</h2><div class="pts" id="pts"></div><p class="hint" id="pdesc"></p></div>
+ <div class="vent">
+  <div class="top"><span>RESPIRATOR TRANSPORTOWY</span><span id="pbw"></span></div>
+  <div class="knobs">
+   <div class="knob"><label>Tryb</label><select id="mode"><option value="cmv">VC-CMV (IPPV)</option><option value="simv">SIMV</option><option value="cpap">CPAP</option></select></div>
+   <div class="knob"><label>VT ml</label><div class="val" id="vVT"></div><input type="range" id="VT" min="250" max="900" step="10" value="700"></div>
+   <div class="knob"><label>f /min</label><div class="val" id="vf"></div><input type="range" id="f" min="6" max="30" step="1" value="20"></div>
+   <div class="knob"><label>PEEP cmH₂O</label><div class="val" id="vPEEP"></div><input type="range" id="PEEP" min="0" max="15" step="1" value="0"></div>
+   <div class="knob"><label>FiO₂</label><div class="val" id="vFiO2"></div><input type="range" id="FiO2" min="21" max="100" step="1" value="100"></div>
+   <div class="knob"><label>I:E</label><select id="IE"><option value="2">1:2</option><option value="1">1:1</option><option value="3">1:3</option><option value="4">1:4</option></select></div>
+  </div>
+  <canvas id="cv" width="800" height="90"></canvas>
+  <div class="mon">
+   <div><small>P szczyt.</small><b id="mPp"></b></div><div><small>P plateau</small><b id="mPl"></b></div>
+   <div><small>EtCO₂</small><b id="mEt"></b></div><div><small>SpO₂</small><b id="mSp"></b></div><div><small>MV l/min</small><b id="mMV"></b></div>
+  </div>
+ </div>
+ <button class="btn" onclick="check()">Sprawdź ustawienia</button>
+ <ul class="fb" id="fb"></ul>
+</section>
+
+<section id="t3" class="hide">
+ <div class="card"><h2>Coś piszczy – DOPES</h2>
+ <p>Nagłe pogorszenie u wentylowanego pacjenta: <b>odłącz respirator i wentyluj workiem z 100% O₂</b>, potem szukaj przyczyny:</p>
+ <table><tr><td><b>D</b></td><td>Displacement – przemieszczenie rurki (przełyk, oskrzele prawe, wypadnięcie)</td></tr>
+ <tr><td><b>O</b></td><td>Obstruction – niedrożność (wydzielina, zagięcie, zagryzienie)</td></tr>
+ <tr><td><b>P</b></td><td>Pneumothorax – odma prężna</td></tr>
+ <tr><td><b>E</b></td><td>Equipment – sprzęt (tlen, rozłączenie, bateria, przeciek mankietu)</td></tr>
+ <tr><td><b>S</b></td><td>Stomach – rozdęty żołądek (sonda)</td></tr></table></div>
+ <div class="card" id="aq"></div>
+</section>
+<section id="t4" class="hide">
+ <style>.dev{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;margin:0 0 14px}.dev h3{margin:0;padding:12px 16px;color:#fff;background:var(--c);font-size:19px}.dev .b{padding:12px 16px}.dev dl{display:grid;grid-template-columns:8.5em 1fr;gap:6px 10px;margin:0}.dev dt{font-weight:800;color:var(--mute)}.dev dd{margin:0}
+ .names td:first-child{font-weight:800}.see{display:inline-block;margin-top:10px;background:#0b1f3a;color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:10px 14px}</style>
+ <div class="card"><h2>Te same rzeczy, różne nazwy</h2><p>Każdy producent nazywa pokrętła trochę inaczej. Zasada działania jest ta sama:</p>
+ <table class="names"><tr><th>Co to jest</th><th>Jak może być napisane</th></tr>
+ <tr><td>Maszyna oddycha za pacjenta</td><td>IPPV · CMV · VC-CMV · „wentylacja kontrolowana”</td></tr>
+ <tr><td>Pacjent oddycha sam, maszyna pomaga</td><td>CPAP · CPAP/ASB · PS · NIV</td></tr>
+ <tr><td>Tryb do RKO</td><td>CPR · „RKO” – oddechy 30:2 lub ciągłe ok. 10/min</td></tr>
+ <tr><td>Ile powietrza</td><td>VT · Vt · Vol · „objętość”</td></tr>
+ <tr><td>Jak często</td><td>f · Freq · RR · „częstość”</td></tr>
+ <tr><td>Granica ciśnienia (alarm)</td><td>Pmax · Plimit · „ciśnienie szczytowe”</td></tr>
+ <tr><td>Ile tlenu</td><td>FiO₂ · O₂ % · w prostych respiratorach przełącznik <b>Air Mix</b> (mieszanka z powietrzem) / <b>No Air Mix</b> (100% O₂)</td></tr></table></div>
+
+ <div class="dev" style="--c:#e63946"><h3>Weinmann MEDUMAT Standard²</h3><div class="b"><dl>
+ <dt>Gdzie spotkasz</dt><dd>Bardzo często w karetkach ZRM. W przetargach na ZRM bywał wprost opisywany jako wymagany model.</dd>
+ <dt>Jak działa</dt><dd>Ekran z pokrętłem: obracasz, żeby wybrać parametr, wciskasz, żeby zatwierdzić. Na starcie wybierasz pacjenta (dorosły / dziecko / niemowlę lub wzrost) – urządzenie samo proponuje VT i f.</dd>
+ <dt>Tryby</dt><dd>IPPV (kontrolowana), CPR (RKO), RSI (pomoc przy indukcji znieczulenia), CPAP + ASB (wentylacja nieinwazyjna). Wersja z pomiarem CO₂.</dd>
+ <dt>Zapamiętaj</dt><dd>Propozycja ze startu to tylko punkt wyjścia – zawsze sprawdź VT, f, PEEP i Pmax, a potem koryguj wg EtCO₂ i SpO₂.</dd></dl><a class="see" href="https://www.medicalexpo.com/prod/weinmann-emergency-medical-technology/product-96051-600661.html" target="_blank" rel="noopener">📷 Zobacz zdjęcia u producenta →</a></div></div>
+
+ <div class="dev" style="--c:#c1121f"><h3>Weinmann MEDUMAT Easy CPR</h3><div class="b"><dl>
+ <dt>Gdzie spotkasz</dt><dd>Prostszy respirator, często w karetkach jako „pierwszy” respirator do RKO.</dd>
+ <dt>Jak działa</dt><dd>Najmniejszy respirator Weinmanna. <b>Jedno pokrętło</b> ustawia naraz objętość i częstość, a kolory na skali odpowiadają wiekowi pacjenta. Mówi komunikaty głosowe (także po polsku w zależności od wersji) i podpowiada rytm uciśnięć.</dd>
+ <dt>Tryby</dt><dd>Wentylacja kontrolowana i tryb RKO – oddech można wyzwolić przyciskiem przy masce.</dd>
+ <dt>Zapamiętaj</dt><dd>Zużywa tlen do napędu – pilnuj butli. Mniej monitorowania niż w większych respiratorach, więc kapnograf osobno z monitora.</dd></dl><a class="see" href="https://hospimedica.com/expo-amp/product/6276/emergency-ventilator" target="_blank" rel="noopener">📷 Zobacz zdjęcia u producenta →</a></div></div>
+
+ <div class="dev" style="--c:#457b9d"><h3>Dräger Oxylog 3000 plus</h3><div class="b"><dl>
+ <dt>Gdzie spotkasz</dt><dd>Transport międzyszpitalny, SOR, część ZRM. Producent zakończył już jego sprzedaż, ale nadal jest w użyciu.</dd>
+ <dt>Jak działa</dt><dd>Ekran z krzywymi i pokrętła na panelu. Opcjonalnie wbudowana kapnografia, wentylacja nieinwazyjna i AutoFlow.</dd>
+ <dt>Tryby</dt><dd>VC-CMV / VC-AC, SIMV, PC-BIPAP, CPAP/PS, NIV.</dd>
+ <dt>Zapamiętaj</dt><dd>Dużo trybów – w karetce zwykle wystarcza VC-CMV. Nie zmieniaj trybu „na próbę” w trakcie transportu.</dd></dl><a class="see" href="https://www.draeger.com/pl_pl/Products/Oxylog-3000-plus" target="_blank" rel="noopener">📷 Zobacz zdjęcia u producenta →</a></div></div>
+
+ <div class="dev" style="--c:#2a9d8f"><h3>Dräger Oxylog 600 / 600 IC</h3><div class="b"><dl>
+ <dt>Gdzie spotkasz</dt><dd>Nowszy następca, głównie transport w szpitalu i między szpitalami.</dd>
+ <dt>Jak działa</dt><dd>Napęd turbinowy (nie potrzebuje tlenu do pracy), ekran dotykowy z pomiarem ciśnienia, objętości i przepływu.</dd>
+ <dt>Zapamiętaj</dt><dd>Bateria – sprawdź naładowanie przed wyjazdem.</dd></dl><a class="see" href="https://www.draeger.com/pl_pl/Products/Oxylog-600" target="_blank" rel="noopener">📷 Zobacz zdjęcia u producenta →</a></div></div>
+
+ <div class="dev" style="--c:#6d597a"><h3>Proste respiratory pneumatyczne (np. starsze ParaPAC, Pneupac)</h3><div class="b"><dl>
+ <dt>Gdzie spotkasz</dt><dd>Starsze karetki, zapasowy sprzęt.</dd>
+ <dt>Jak działa</dt><dd>Tylko 2–3 pokrętła: częstość, objętość (czasem jedno pokrętło łączone) i przełącznik Air Mix / No Air Mix. Brak ekranu.</dd>
+ <dt>Zapamiętaj</dt><dd>Nie pokazuje EtCO₂ ani objętości wydechowej – patrz na monitor, ruch klatki piersiowej i manometr.</dd></dl></div></div>
+
+ <div class="card"><h2>Zanim podłączysz pacjenta – każdy respirator</h2><ol class="steps">
+ <li>Tlen: pełna butla, zapas na całą drogę (+ rezerwa).</li>
+ <li>Test urządzenia / układu oddechowego wg instrukcji (wiele respiratorów robi go same po włączeniu).</li>
+ <li>Ustaw pacjenta (wzrost lub kategoria) → sprawdź VT, f, PEEP, FiO₂, Pmax.</li>
+ <li>Podłącz kapnografię – krzywa EtCO₂ to dowód, że rurka jest w tchawicy.</li>
+ <li>Worek samorozprężalny z maską zawsze obok.</li></ol>
+ <p class="note">Opisy są ogólne. Szczegóły obsługi zależą od wersji urządzenia – zawsze według instrukcji producenta i szkolenia w Twoim podmiocie. Nazwy urządzeń należą do ich producentów; strona nie jest z nimi powiązana.</p></div>
+</section>
+
+<p class="note">Materiał edukacyjny. Ustawienia zawsze wg zaleceń lekarza, procedur podmiotu i instrukcji Twojego respiratora.</p>
+</main>
+
+<script>
+var FREE=2;
+var P=[
+{id:'rosc',name:'Po NZK (ROSC)',d:'Mężczyzna, 180 cm, 95 kg. Po skutecznej resuscytacji, zaintubowany, bez własnego oddechu.',sex:'m',h:180,C:45,R:1,tSp:[94,98],tEt:[35,45],copd:0,ards:0,head:0},
+{id:'glowa',name:'Uraz głowy',d:'Kobieta, 165 cm, 60 kg. Ciężki uraz głowy, GCS 6, zaintubowana. Unikaj hipoksji i hiperwentylacji.',sex:'k',h:165,C:50,R:1,tSp:[94,98],tEt:[35,40],copd:0,ards:0,head:1},
+{id:'pochp',name:'Zaostrzenie POChP',d:'Mężczyzna, 170 cm, 80 kg. Zaostrzenie POChP, zaintubowany z powodu wyczerpania. Ryzyko zatrzymania powietrza (auto-PEEP).',sex:'m',h:170,C:55,R:3,tSp:[88,92],tEt:[35,55],copd:1,ards:0,head:0},
+{id:'ards',name:'Ciężkie zapalenie płuc',d:'Kobieta, 160 cm, 90 kg. Ciężkie zapalenie płuc, sztywne płuca, SpO₂ trudno utrzymać.',sex:'k',h:160,C:22,R:1.2,tSp:[92,96],tEt:[35,50],copd:0,ards:1,head:0}
+];
+var cp=P[0];
+function isPro(){return !window.RM||RM.isPro()}
+function pbw(p){return Math.round(((p.sex==='m'?50:45.5)+0.91*(p.h-152.4))*10)/10}
+function $(i){return document.getElementById(i)}
+function tab(n){[0,1,2,3,4].forEach(function(i){$('t'+i).classList.toggle('hide',i!==n)});document.querySelectorAll('.tabs button').forEach(function(b,i){b.classList.toggle('on',i===n)});if(n===3)alarm(0);scrollTo(0,0)}
+function pts(){$('pts').innerHTML=P.map(function(p,i){var lk=i>=FREE&&!isPro();return'<button class="pt'+(p===cp?' on':'')+(lk?' lock':'')+'" onclick="sel('+i+')"><b>'+p.name+'</b><span>'+p.sex.toUpperCase().replace('K','Kobieta').replace('M','Mężczyzna')+', '+p.h+' cm</span></button>'}).join('');$('pdesc').textContent=cp.d;$('pbw').textContent='Policz PBW sam 😉'}
+function sel(i){if(i>=FREE&&!isPro()){RM.go();return}cp=P[i];$('VT').value=700;$('f').value=20;$('PEEP').value=0;$('FiO2').value=100;$('IE').value=2;$('mode').value='cmv';$('fb').innerHTML='';pts();upd()}
+function v(){return{mode:$('mode').value,VT:+$('VT').value,f:+$('f').value,PEEP:+$('PEEP').value,Fi:+$('FiO2').value,IE:+$('IE').value}}
+function sim(s){
+ var w=pbw(cp),mv=s.VT*s.f/1000,need=w*0.08*(cp.copd?1.1:1)*(cp.ards?1.3:1);
+ var Ti=60/s.f/(1+s.IE),Te=60/s.f-Ti,auto=cp.copd?Math.max(0,Math.round((1.6-Te)*6)):0;
+ var Pl=s.PEEP+auto+s.VT/cp.C,Pp=Pl+cp.R*s.VT/(Ti*1000)*6;
+ if(s.mode==='cpap'){mv=0.6;Pl=s.PEEP;Pp=s.PEEP}
+ var Et=Math.round(40*need/Math.max(mv,0.3));if(Et>95)Et=95;
+ var ox=(s.Fi-21)/79*0.6+Math.min(s.PEEP,12)/12*(cp.ards?0.45:0.2)-(cp.ards?0.35:0)-(cp.copd?0.1:0)+(mv<need*0.6?-0.2:0);
+ var Sp=Math.round(Math.max(70,Math.min(100,86+ox*20)));
+ return{Pp:Math.round(Pp),Pl:Math.round(Pl),Et:Et,Sp:Sp,mv:Math.round(mv*10)/10,auto:auto,Te:Te}
+}
+function col(x,a,b){return x>=a&&x<=b?'g':(x<a-5||x>b+5?'r':'y')}
+function upd(){
+ var s=v();$('vVT').textContent=s.VT;$('vf').textContent=s.f;$('vPEEP').textContent=s.PEEP;$('vFiO2').textContent=(s.Fi/100).toFixed(2);
+ var m=sim(s);
+ $('mPp').textContent=m.Pp;$('mPp').className=m.Pp>35?'r':m.Pp>30?'y':'g';
+ $('mPl').textContent=m.Pl;$('mPl').className=m.Pl>30?'r':m.Pl>27?'y':'g';
+ $('mEt').textContent=m.Et;$('mEt').className=col(m.Et,cp.tEt[0],cp.tEt[1]);
+ $('mSp').textContent=m.Sp;$('mSp').className=col(m.Sp,cp.tSp[0],cp.tSp[1]);
+ $('mMV').textContent=m.mv;draw(s,m);
+}
+var ph=0,raf;
+function draw(s,m){cancelAnimationFrame(raf);var c=$('cv'),x=c.getContext('2d'),W=c.width,H=c.height;
+ function fr(){ph=(ph+2)%W;x.fillStyle='#000';x.fillRect(0,0,W,H);x.strokeStyle='#ffd166';x.lineWidth=2;x.beginPath();
+  var per=W/(Math.max(s.f,1)/6),ti=per/(1+s.IE);
+  for(var i=0;i<W;i++){var t=((i+ph)%per),y;
+   if(s.mode==='cpap')y=H-10-s.PEEP*2-Math.sin(i/30)*2;
+   else if(t<ti)y=H-10-(s.PEEP+(m.Pp-s.PEEP)*Math.min(1,t/ti*1.2))*1.6;
+   else y=H-10-(s.PEEP+m.auto+(m.Pl-s.PEEP)*Math.exp(-(t-ti)/(ti*0.4)))*1.6;
+   i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke();x.fillStyle='#8aa';x.font='14px monospace';x.fillText('Paw cmH₂O',8,16);raf=requestAnimationFrame(fr)}
+ fr()}
+function check(){
+ var s=v(),m=sim(s),w=pbw(cp),k=s.VT/w,L=[];
+ function add(c,t){L.push('<li class="'+c+'">'+(c==='ok'?'✅ ':c==='warn'?'⚠️ ':'❌ ')+t+'</li>')}
+ add('ok','Należna masa ciała: <b>'+w+' kg</b> → VT 6–8 ml/kg = <b>'+Math.round(w*6)+'–'+Math.round(w*8)+' ml</b>.');
+ if(s.mode!=='cmv')add('bad','Pacjent bez własnego oddechu → tryb <b>VC-CMV (IPPV)</b>. '+(s.mode==='cpap'?'CPAP nie da żadnego oddechu wymuszonego!':'SIMV na start w transporcie u pacjenta bez napędu oddechowego nie ma sensu.'));
+ else add('ok','Tryb VC-CMV – dobrze.');
+ var top=cp.ards?6.5:8;
+ if(k<5.5)add('bad','VT za małe ('+k.toFixed(1)+' ml/kg PBW) – grozi niedodmą i hiperkapnią.');
+ else if(k>top+0.5)add('bad','VT za duże ('+k.toFixed(1)+' ml/kg PBW). '+(cp.ards?'W sztywnych płucach celuj w ~6 ml/kg.':'Licz z należnej masy ciała, nie z wagi – płuca nie rosną z kilogramami.'));
+ else add('ok','VT '+k.toFixed(1)+' ml/kg PBW – w normie.');
+ if(m.Pl>30)add('bad','P plateau '+m.Pl+' cmH₂O > 30 – ryzyko uszkodzenia płuc. Zmniejsz VT.');
+ if(cp.copd){if(s.IE<3)add('bad','POChP: wydłuż wydech (I:E 1:3–1:4), inaczej powietrze zostaje w płucach (auto-PEEP '+m.auto+' cmH₂O).');else add('ok','Wydłużony wydech – dobrze.');if(s.f>12)add('warn','POChP: częstość raczej 8–12/min, żeby był czas na wydech.')}
+ if(m.Et<cp.tEt[0])add(cp.head?'bad':'warn','EtCO₂ '+m.Et+' – hiperwentylacja. Zmniejsz częstość.'+(cp.head?' W urazie głowy hiperwentylacja zwęża naczynia mózgu i pogarsza niedokrwienie.':''));
+ else if(m.Et>cp.tEt[1])add(cp.head?'bad':'warn','EtCO₂ '+m.Et+' – hipowentylacja. Zwiększ częstość (lub VT w granicach).'+(cp.head?' W urazie głowy hiperkapnia podnosi ciśnienie śródczaszkowe.':''));
+ else add('ok','EtCO₂ '+m.Et+' mmHg – w celu ('+cp.tEt[0]+'–'+cp.tEt[1]+').');
+ if(s.PEEP<5)add('bad','PEEP '+s.PEEP+' – na start ustaw 5 cmH₂O.');
+ else if(cp.ards&&s.PEEP<8&&m.Sp<cp.tSp[0])add('warn','Sztywne płuca i niska saturacja – rozważ wyższy PEEP (8–10) wg zaleceń, pilnując ciśnienia tętniczego.');
+ else if(s.PEEP>10&&!cp.ards)add('warn','PEEP '+s.PEEP+' to sporo – może obniżyć ciśnienie tętnicze.');
+ else add('ok','PEEP '+s.PEEP+' cmH₂O – dobrze.');
+ if(m.Sp<cp.tSp[0])add('bad','SpO₂ '+m.Sp+'% – za nisko. Zwiększ FiO₂'+(cp.ards?' / PEEP':'')+'.');
+ else if(m.Sp>cp.tSp[1]&&s.Fi>40)add('warn','SpO₂ '+m.Sp+'% przy FiO₂ '+(s.Fi/100).toFixed(2)+' – start od 1,0 jest dobry, ale potem zmniejszaj FiO₂ do celu '+cp.tSp[0]+'–'+cp.tSp[1]+'%. Za dużo tlenu też szkodzi'+(cp.id==='rosc'?' (po NZK unikamy hiperoksji)':cp.copd?' (w POChP grozi hiperkapnią)':'')+'.');
+ else add('ok','SpO₂ '+m.Sp+'% – w celu.');
+ var bad=L.filter(function(x){return/class="bad"/.test(x)}).length;
+ L.push('<li class="'+(bad?'warn':'ok')+'"><b>'+(bad?'Popraw czerwone punkty i sprawdź jeszcze raz.':'Świetnie – pacjent dobrze wentylowany. Spróbuj kolejnego pacjenta.')+'</b></li>');
+ $('fb').innerHTML=L.join('');$('fb').scrollIntoView({behavior:'smooth'});
+}
+var A=[
+{al:'⚠ P MAX WYSOKIE · SpO₂ 86% ↓',s:'Wiozłeś pacjenta po intubacji, rurka na 22 cm przy zębach. Po przełożeniu na nosze: rurka na 26 cm, szmer oddechowy tylko po prawej.',q:'Co najbardziej prawdopodobne i co robisz?',o:['Intubacja prawego oskrzela – opróżnij mankiet, wycofaj rurkę do poprzedniej głębokości, osłuchaj, sprawdź EtCO₂','Odma prężna – odbarczasz od razu','Zwiększasz FiO₂ i jedziesz dalej'],a:0,e:'D – Displacement. Rurka weszła głębiej (26 cm) i wentyluje tylko prawe płuco. Zawsze zapisuj głębokość rurki i sprawdzaj ją po każdym przełożeniu.'},
+{al:'⚠ BRAK EtCO₂ · NISKA OBJĘTOŚĆ',s:'Nagle krzywa kapnografii płaska, EtCO₂ 0. Pacjent ma tętno.',q:'Pierwszy ruch?',o:['Odłączasz respirator, wentylujesz workiem z 100% O₂, sprawdzasz połączenia i położenie rurki (czy nie wypadła)','Rozpoczynasz RKO','Wyłączasz alarm'],a:0,e:'Płaskie EtCO₂ przy zachowanym krążeniu = rozłączenie układu albo wypadnięcie rurki (D/E), dopóki nie udowodnisz inaczej. Brak krzywej → „No trace = wrong place”.'},
+{al:'⚠ P MAX WYSOKIE · P plateau prawidłowe',s:'Ciśnienie szczytowe skoczyło z 22 na 40 cmH₂O, plateau bez zmian. Słychać rzężenia w rurce, pacjent zaczyna gryźć rurkę.',q:'Przyczyna i działanie?',o:['Niedrożność (O) – odessać wydzielinę, założyć gryzak / pogłębić sedację wg zleceń','Odma prężna – odbarczenie','Zmniejszyć PEEP do 0'],a:0,e:'Wysokie P szczytowe przy prawidłowym plateau = problem z oporem (rurka, wydzielina, skurcz oskrzeli), a nie z samymi płucami.'},
+{al:'⚠ P MAX WYSOKIE · SpO₂ 78% · RR 70/40',s:'Pacjent po urazie klatki piersiowej. Ciśnienia rosną, brak szmeru po lewej, nadmiernie jawny odgłos opukowy, poszerzone żyły szyjne. Rurka na właściwej głębokości.',q:'Co robisz?',o:['Odma prężna (P) – natychmiastowe odbarczenie igłowe po stronie lewej wg procedury','Wycofać rurkę','Zwiększyć VT'],a:0,e:'Brak szmeru + wstrząs + rosnące ciśnienia u pacjenta urazowego przy dobrze położonej rurce = odma prężna. U wentylowanego dodatnim ciśnieniem narasta bardzo szybko.'},
+{al:'⚠ NISKA OBJĘTOŚĆ WYDECHOWA',s:'Respirator podaje 450 ml, wraca 300 ml. Przy ustach słychać syczenie przy każdym wdechu.',q:'Co sprawdzasz?',o:['Mankiet rurki – ciśnienie / szczelność, dopompować; jeśli dalej przeciek – rozważyć wymianę rurki','Zwiększasz VT do 700 ml','Ignorujesz – i tak wentyluje'],a:0,e:'E – Equipment. Przeciek przy mankiecie = utrata objętości i ryzyko aspiracji. Ciśnienie w mankiecie ok. 20–30 cmH₂O.'}
+];
+var ai=0,asc=0;
+function alarm(i){ai=i;if(i===0)asc=0;var a=A[i];if(!a){$('aq').innerHTML='<h2>Wynik: '+asc+' / '+A.length+'</h2><p>'+(asc===A.length?'Opanowałeś DOPES. 👏':'Przeczytaj omówienia i spróbuj jeszcze raz.')+'</p><button class="btn" onclick="alarm(0)">Jeszcze raz</button>';return}
+ if(i>=FREE&&!isPro()){$('aq').innerHTML='<h2>🔒 Kolejne alarmy w wersji Pro</h2><button class="btn" onclick="RM.go()">Zobacz Pro</button>';return}
+ var ord=a.o.map(function(x,j){return j}).sort(function(){return Math.random()-.5});
+ $('aq').innerHTML='<p class="note">Alarm '+(i+1)+' / '+A.length+'</p><div class="alarm">'+a.al+'</div><p>'+a.s+'</p><div class="q">'+a.q+'</div>'+ord.map(function(j){return'<button class="opt" data-j="'+j+'" onclick="aans('+j+')">'+a.o[j]+'</button>'}).join('')+'<div id="aex"></div>'}
+function aans(j){var a=A[ai],ok=j===a.a;if(ok)asc++;document.querySelectorAll('#aq .opt').forEach(function(b){b.disabled=true;var k=+b.dataset.j;if(k===a.a)b.classList.add('ok');else if(k===j)b.classList.add('bad')});
+ $('aex').innerHTML='<p class="hint"><b>'+(ok?'✅ Dobrze. ':'❌ ')+'</b>'+a.e+'</p><button class="btn" onclick="alarm('+(ai+1)+')">Dalej →</button>'}
+['VT','f','PEEP','FiO2'].forEach(function(i){$(i).addEventListener('input',upd)});['mode','IE'].forEach(function(i){$(i).addEventListener('change',upd)});
+if(!/ratownikmedyczny\.online$/.test(location.hostname))$('prev').classList.remove('hide');
+pts();upd();
+</script>
+<script src="pro.js?v=20261217x" onload="pts()"></script>
+</body>
+</html>

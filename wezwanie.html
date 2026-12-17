@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wezwanie z dyspozytorni – symulator ratownika medycznego | ratownikmedyczny.online</title>
+<meta name="description" content="Symulator wyjazdu ZRM: dostajesz zgłoszenie z dyspozytorni i podejmujesz decyzje jak ratownik medyczny – kod, badanie, leki, cel transportu. Omówienie każdej decyzji.">
+<style>
+:root{--navy:#0b1f3a;--red:#e63946;--ink:#14213d;--mute:#5b6b82;--bg:#f4f7fb;--line:#dfe6ef;--ok:#2b9348;--bad:#d62828;--warn:#e9a400}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+body>nav{background:var(--navy);color:#fff}body>nav .w{display:flex;align-items:center;height:56px}body>nav a{color:#fff;text-decoration:none;font-weight:700}
+.w{max-width:820px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(26px,4vw,36px);margin:26px 0 6px}.lead{color:var(--mute);margin:0 0 20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.case{cursor:pointer;text-align:left;font:inherit;color:inherit;border-top:6px solid var(--k);position:relative}
+.case:hover{box-shadow:0 10px 24px rgba(11,31,58,.12)}.case b{display:block;font-size:18px}.case span{color:var(--mute);font-size:14px}
+.case .done{position:absolute;right:14px;top:12px;font-weight:800;color:var(--ok)}
+.case.lock{opacity:.75}.case.lock:after{content:"🔒 PRO";position:absolute;right:14px;top:12px;font-weight:800;color:var(--red)}
+.radio{background:#0b1f3a;color:#e8f0ff;border-radius:14px;padding:16px 18px;font-family:ui-monospace,Menlo,monospace;font-size:15px;margin-bottom:14px}
+.radio .h{color:#ffd166;font-weight:800;letter-spacing:.5px;margin-bottom:6px}
+.radio .blink{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:8px;animation:b 1s infinite}@keyframes b{50%{opacity:.2}}
+.bar{display:flex;gap:10px;align-items:center;margin:0 0 12px;flex-wrap:wrap}
+.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-weight:700;font-size:14px}
+.tm.low{background:#fde8e8;color:var(--bad)}
+.prog{flex:1;min-width:100px;height:9px;background:#e3e9f2;border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--red);transition:width .3s}
+.find{background:#eef4fb;border-left:5px solid #457b9d;border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:15px}
+.find b{color:#1d3557}
+.vit{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.vit span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-weight:700;font-size:14px}
+.q{font-size:18px;font-weight:700;margin:4px 0 10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:16px;padding:12px 15px;margin:8px 0;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;color:inherit}
+.opt:hover{border-color:#9db4d0}.opt.ok{border-color:var(--ok);background:#e9f7ee}.opt.bad{border-color:var(--bad);background:#fdecec}.opt[disabled]{cursor:default}
+.ex{border-radius:12px;padding:12px 14px;margin:10px 0;font-size:15px}.ex.ok{background:#e9f7ee;border:1px solid #b7e2c4}.ex.bad{background:#fdecec;border:1px solid #f3b4b4}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
+.btn.sec{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.score{font-size:46px;font-weight:900;margin:0}
+.sum li{margin:6px 0}
+.note{font-size:13px;color:var(--mute)}
+.prev{background:#fff4d6;border:1px solid #f0d58a;border-radius:10px;padding:8px 12px;font-size:14px;margin:12px 0}
+.hide{display:none}
+</style>
+</head>
+<body>
+<nav><div class="w"><a href="/">🚑 ratownikmedyczny.online</a></div></nav>
+<main class="w">
+<div id="prev" class="prev hide">👀 Podgląd – strona jeszcze nie jest opublikowana.</div>
+<h1>📻 Wezwanie z dyspozytorni</h1>
+<p class="lead">Dostajesz zgłoszenie jak w ZRM. Na każdą decyzję masz 30 sekund: kod, badanie, leczenie, cel transportu. Po każdej decyzji – omówienie.</p>
+
+<section id="list">
+ <div class="grid" id="cases"></div>
+ <p class="note">Pierwsze 2 wezwania są bezpłatne, pozostałe w wersji Pro. Materiał edukacyjny zgodny z ERC 2025 i wykazem leków ratownika medycznego (Rozp. MZ 2023) – nie zastępuje wytycznych i procedur w Twoim podmiocie.</p>
+</section>
+
+<section id="play" class="hide">
+ <div class="bar"><span class="pill" id="cname"></span><span class="pill tm" id="tm">⏱ 30</span><div class="prog"><i id="pg"></i></div></div>
+ <div class="radio"><div class="h"><span class="blink"></span>DYSPOZYTOR · <span id="cad"></span></div><div id="call"></div></div>
+ <div id="finds"></div>
+ <div class="card"><div class="q" id="q"></div><div id="opts"></div><div id="ex"></div><div id="nx"></div></div>
+</section>
+
+<section id="end" class="hide">
+ <div class="card">
+  <p class="note">Wynik wezwania</p><p class="score" id="sc"></p><p id="verdict"></p>
+  <ul class="sum" id="sum"></ul>
+  <button class="btn" onclick="home()">Następne wezwanie</button>
+ </div>
+</section>
+</main>
+
+<script>
+var FREE=2, T=30;
+var CASES=[
+{id:'stemi',k:'#e63946',name:'Ból w klatce',tag:'Kardiologia',
+ call:'Mężczyzna 58 lat, od 40 minut silny ból za mostkiem, spocony, „jakby słoń usiadł”. Przytomny, oddycha. Adres: blok, 4 piętro, winda działa.',
+ steps:[
+ {f:'Zgłoszenie przyjęte.',q:'Jaki kod pilności powinno mieć to wezwanie?',o:['Kod 1 – natychmiast, na sygnałach','Kod 2 – pilnie, bez sygnałów','Przekazać do POZ / nocnej pomocy'],a:0,
+  e:'Ból zamostkowy trwający >20 min z potami to podejrzenie OZW – czas ma znaczenie (czas do reperfuzji). Kod 1.'},
+ {f:'Na miejscu: pacjent blady, spocony, siedzi.',v:['RR 132/84','HR 88','SpO₂ 96%','oddech 18/min','glikemia 112 mg/dl'],q:'Co robisz najpierw, zaraz po ocenie ABCDE?',o:['EKG 12-odprowadzeniowe w ciągu 10 minut od kontaktu','Tlen 15 l/min przez maskę z rezerwuarem','Od razu transport, EKG w karetce po drodze'],a:0,
+  e:'EKG 12-odpr. w ciągu 10 min od pierwszego kontaktu to klucz w OZW. Tlen tylko przy SpO₂ < 90% – tu 96%, więc go nie podajemy.'},
+ {f:'EKG: uniesienia ST w II, III i aVF, obniżenia w I i aVL.',q:'Które leczenie jest właściwe u tego pacjenta?',o:['Kwas acetylosalicylowy 150–300 mg doustnie (rozgryźć) + heparyna wg wytycznych / konsultacji','Nitrogliceryna podjęzykowo co 5 min aż do ustąpienia bólu, bez dalszej oceny','Morfina 10 mg i.v. od razu, bez innych leków'],a:0,
+  e:'STEMI ściany dolnej. ASA rozgryziona + heparyna (dawka i ewentualny drugi lek przeciwpłytkowy wg konsultacji z pracownią). Przy zawale dolnym uważaj z nitrogliceryną – możliwy zawał prawej komory i spadek ciśnienia; najpierw sprawdź V4R. Opioid tylko przy silnym bólu, w małych dawkach.'},
+ {f:'Ból 7/10, parametry stabilne. EKG przesłane.',q:'Dokąd wieziesz pacjenta?',o:['Bezpośrednio do pracowni hemodynamiki, z pominięciem SOR (po teletransmisji / konsultacji)','Na najbliższy SOR','Do szpitala powiatowego bez kardiologii, bo bliżej'],a:0,
+  e:'STEMI = bezpośrednio do pracowni hemodynamiki (PCI), z pominięciem SOR. Cel: jak najkrótszy czas od kontaktu do udrożnienia tętnicy.'}
+ ]},
+{id:'udar',k:'#457b9d',name:'Nagle nie mówi',tag:'Neurologia',
+ call:'Kobieta 71 lat, mąż zgłasza, że 50 minut temu przy śniadaniu nagle przestała mówić i „opadła jej prawa ręka”. Przytomna.',
+ steps:[
+ {f:'Zgłoszenie przyjęte.',q:'Kod pilności?',o:['Kod 1','Kod 2','Zalecić wizytę u lekarza rodzinnego'],a:0,e:'Objawy ogniskowe z dokładnym czasem zachorowania < 4,5 h – pacjentka może kwalifikować się do trombolizy lub trombektomii. Kod 1.'},
+ {f:'Na miejscu: afazja, niedowład prawej ręki, opadnięty kącik ust.',v:['RR 178/96','HR 82 niemiarowe','SpO₂ 97%','GCS 14'],q:'Jakie badanie musisz wykonać koniecznie przed postawieniem rozpoznania udaru?',o:['Glikemię – wykluczyć hipoglikemię','Pomiar temperatury','Gazometrię'],a:0,e:'Hipoglikemia potrafi dać objawy jak udar. Glikemia to obowiązkowy element oceny. Tu: 128 mg/dl.'},
+ {f:'Glikemia 128 mg/dl. BE-FAST dodatni.',q:'Co z ciśnieniem 178/96?',o:['Nie obniżamy rutynowo – leczenie RR decyduje oddział udarowy','Podać lek obniżający, żeby zejść do 120/80','Podać furosemid'],a:0,e:'W udarze przed szpitalem nie obniża się rutynowo ciśnienia (chyba że bardzo wysokie wg procedury lub zalecenie konsultanta). Gwałtowny spadek pogarsza ukrwienie mózgu.'},
+ {f:'Ustalony czas zachorowania: 7:40. Teraz 8:35.',q:'Dokąd i jak?',o:['Do szpitala z oddziałem udarowym, z wcześniejszym powiadomieniem (ścieżka udarowa)','Na najbliższy SOR bez powiadamiania','Do domu – objawy mogą minąć'],a:0,e:'Ścieżka udarowa: powiadom ośrodek, podaj godzinę zachorowania i leki przeciwkrzepliwe. Każda minuta to utracone neurony.'}
+ ]},
+{id:'hipo',k:'#2a9d8f',name:'Dziwnie się zachowuje',tag:'Metabolizm',
+ call:'Mężczyzna 34 lata, żona mówi, że jest „nieobecny”, spocony, nie odpowiada logicznie. Choruje na cukrzycę typu 1, bierze insulinę.',
+ steps:[
+ {f:'Zgłoszenie przyjęte.',q:'Kod pilności?',o:['Kod 1','Kod 2','Porada telefoniczna – podać słodki sok'],a:0,e:'Zaburzenia świadomości u chorego na cukrzycę – może szybko dojść do śpiączki i drgawek. Kod 1. Dyspozytor może zalecić podanie cukru tylko gdy pacjent bezpiecznie połyka.'},
+ {f:'Pacjent splątany, spocony, nie wykonuje poleceń, nie połyka bezpiecznie.',v:['glikemia 38 mg/dl','HR 104','RR 128/80','SpO₂ 98%','GCS 12'],q:'Co podajesz?',o:['Glukozę 20% i.v. (ok. 10 g, np. 50 ml) i kontrolę glikemii po kilku minutach','Słodki sok doustnie','Insulinę, bo to cukrzyk'],a:0,e:'Nie połyka bezpiecznie = nic doustnie. Glukoza i.v., potem kontrola. Bez dostępu żylnego – glukagon 1 mg i.m.'},
+ {f:'Po 10 min: przytomny, logiczny, glikemia 142 mg/dl, zjadł kanapkę.',q:'Jaka decyzja jest prawidłowa?',o:['Może zostać w domu, jeśli: wrócił do normy, zna przyczynę, zjadł, jest z dorosłą osobą, nie ma innych problemów – z zaleceniami i dokumentacją','Zawsze obowiązkowy transport na SOR','Zostawić bez dokumentacji, bo już dobrze'],a:0,e:'Pacjent z cukrzycą typu 1 po wyrównanej hipoglikemii, spełniający warunki, może pozostać w domu. Transport, gdy: przyczyna niejasna, pochodne sulfonylomocznika, nawroty, brak opieki, uraz. Zawsze dokumentacja w karcie MCR.'}
+ ]},
+{id:'anaf',k:'#f4a261',name:'Użądlenie osy',tag:'Anafilaksja',
+ call:'Kobieta 22 lata, na działce użądliła ją osa. Puchnie twarz, świszczy, „nie może złapać powietrza”.',
+ steps:[
+ {f:'Zgłoszenie przyjęte.',q:'Kod pilności?',o:['Kod 1','Kod 2'],a:0,e:'Duszność i obrzęk po użądleniu – podejrzenie anafilaksji, stan zagrożenia życia. Kod 1.'},
+ {f:'Na miejscu: świst, chrypka, pokrzywka, blada.',v:['RR 80/50','HR 128','SpO₂ 89%','oddech 28/min'],q:'Pierwszy lek?',o:['Adrenalina 0,5 mg i.m. (1 mg/ml) w przednio-boczną część uda','Hydrokortyzon i.v.','Lek przeciwhistaminowy doustnie'],a:0,e:'Adrenalina i.m. jako pierwsza – i to od razu. Steroid i lek przeciwhistaminowy nie ratują życia w ostrej fazie. Powtórz adrenalinę po 5 min, jeśli brak poprawy.'},
+ {f:'Po adrenalinie lekka poprawa, RR 88/56.',q:'Co dalej?',o:['Tlen, pozycja leżąca z uniesionymi nogami (jeśli oddech pozwala), krystaloidy i.v. 500–1000 ml, powtórka adrenaliny po 5 min przy braku poprawy','Posadzić i kazać chodzić do karetki','Czekać 30 min na efekt'],a:0,e:'Hipotensja w anafilaksji: płyny i pozycja. Nie pionizuj pacjentki – nagła pionizacja może skończyć się zatrzymaniem krążenia.'},
+ {f:'Stan się poprawia.',q:'Decyzja?',o:['Transport do szpitala na obserwację','Pozostawienie w domu, bo się poprawiło'],a:0,e:'Po anafilaksji wymagającej adrenaliny – obserwacja w szpitalu (ryzyko reakcji dwufazowej).'}
+ ]},
+{id:'uraz',k:'#6d597a',name:'Motocyklista',tag:'Uraz',
+ call:'Wypadek: motocyklista uderzył w barierkę. Świadek mówi, że „z nogi leje się krew”. Przytomny, krzyczy.',
+ steps:[
+ {f:'Zgłoszenie przyjęte, Policja i PSP powiadomione.',q:'Kod pilności?',o:['Kod 1','Kod 2'],a:0,e:'Masywny krwotok – kod 1.'},
+ {f:'Na miejscu: pulsujący krwotok z uda, kałuża krwi.',v:['HR 132','RR 90/60','oddech 26/min','blady, spocony'],q:'Co robisz jako pierwsze?',o:['Opaska uciskowa wysoko i mocno na udzie – zanim zajmiesz się A i B (<C>ABCDE)','Udrożnienie dróg oddechowych','Wkłucie i płyny'],a:0,e:'Masywny krwotok zewnętrzny zatamuj najpierw (<C>ABCDE). Opaska aż krwawienie ustanie i zanotuj godzinę założenia.'},
+ {f:'Krwotok opanowany, opaska założona o 14:12.',q:'Jaki lek warto podać?',o:['Kwas traneksamowy 1 g i.v. w ciągu 10 min (najlepiej do 1 h od urazu, max do 3 h)','Duże ilości płynów aż do RR 120/80','Furosemid'],a:0,e:'Kwas traneksamowy zmniejsza śmiertelność w krwotoku urazowym, gdy podany wcześnie. Płyny ostrożnie – dopuszczalna hipotensja (bez urazu głowy).'},
+ {f:'Pacjent stabilny po leczeniu, podejrzenie złamania kości udowej.',q:'Dokąd?',o:['Do centrum urazowego','Najbliższy szpital powiatowy','Do ortopedy w przychodni'],a:0,e:'Mechanizm wysokoenergetyczny + krwotok = centrum urazowe (jeśli czas dojazdu jest akceptowalny wg procedury regionu).'}
+ ]},
+{id:'drgawki',k:'#e76f51',name:'Dziecko drga',tag:'Pediatria',
+ call:'Matka: syn 2 lata, gorączka od rana, teraz „trzęsie się całe ciało i nie reaguje”. Drgawki trwają już kilka minut.',
+ steps:[
+ {f:'Zgłoszenie przyjęte.',q:'Kod pilności?',o:['Kod 1','Kod 2'],a:0,e:'Trwające drgawki u dziecka – kod 1. Dyspozytor instruuje: ułożyć bezpiecznie, nic do ust.'},
+ {f:'Na miejscu: drgawki uogólnione trwają 7 minut.',v:['temp. 39,6°C','SpO₂ 92%','glikemia 96 mg/dl','ok. 12 kg'],q:'Jaki lek przeciwdrgawkowy?',o:['Diazepam doodbytniczo 5 mg (dziecko < 3 lat) lub midazolam wg procedury','Paracetamol, bo to od gorączki','Czekać aż samo minie'],a:0,e:'Drgawki > 5 min wymagają leczenia. U dziecka < 3 lat diazepam p.r. 5 mg (lub midazolam podpoliczkowo / donosowo / i.m. wg dawki na kg). Tlen, glikemia.'},
+ {f:'Drgawki ustąpiły, dziecko senne.',q:'Decyzja?',o:['Transport na SOR dziecięcy','Zostawić z matką, podać paracetamol'],a:0,e:'Drgawki > 5 min wymagające leków u 2-latka = diagnostyka w szpitalu dziecięcym.'}
+ ]}
+];
+
+var cur,si,score,tmr,left,log;
+function isPro(){return !window.RM||RM.isPro()}
+function done(){try{return JSON.parse(localStorage.getItem('rm_wez')||'{}')}catch(e){return{}}}
+function home(){
+ document.getElementById('play').classList.add('hide');document.getElementById('end').classList.add('hide');document.getElementById('list').classList.remove('hide');
+ var d=done(),h='';
+ CASES.forEach(function(c,i){var lk=i>=FREE&&!isPro();
+  h+='<button class="card case'+(lk?' lock':'')+'" style="--k:'+c.k+'" onclick="start('+i+')"><span>'+c.tag+'</span><b>'+c.name+'</b><span>'+c.steps.length+' decyzje</span>'+(d[c.id]!=null&&!lk?'<span class="done">'+d[c.id]+'%</span>':'')+'</button>'});
+ document.getElementById('cases').innerHTML=h;scrollTo(0,0);
+}
+function start(i){
+ if(i>=FREE&&!isPro()){RM.go();return}
+ cur=CASES[i];si=0;score=0;log=[];
+ document.getElementById('list').classList.add('hide');document.getElementById('play').classList.remove('hide');
+ document.getElementById('cname').textContent=cur.name;
+ var d=new Date();document.getElementById('cad').textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+ document.getElementById('call').textContent=cur.call;document.getElementById('finds').innerHTML='';
+ step();
+}
+function step(){
+ var s=cur.steps[si];
+ document.getElementById('pg').style.width=(si/cur.steps.length*100)+'%';
+ var f='<div class="find"><b>Sytuacja:</b> '+s.f+(s.v?'<div class="vit">'+s.v.map(function(x){return'<span>'+x+'</span>'}).join('')+'</div>':'')+'</div>';
+ document.getElementById('finds').insertAdjacentHTML('beforeend',f);
+ document.getElementById('q').textContent=(si+1)+'. '+s.q;
+ var ord=s.o.map(function(x,j){return j}).sort(function(){return Math.random()-.5});
+ document.getElementById('opts').innerHTML=ord.map(function(j){return'<button class="opt" data-j="'+j+'" onclick="pick('+j+')">'+s.o[j]+'</button>'}).join('');
+ document.getElementById('ex').innerHTML='';document.getElementById('nx').innerHTML='';
+ left=T;tick();clearInterval(tmr);tmr=setInterval(tick,1000);
+ document.getElementById('opts').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function tick(){var e=document.getElementById('tm');e.textContent='⏱ '+left;e.classList.toggle('low',left<=10);if(left<=0){clearInterval(tmr);pick(-1);return}left--}
+function pick(j){
+ clearInterval(tmr);var s=cur.steps[si],ok=j===s.a;if(ok)score++;
+ log.push({q:s.q,ok:ok,a:s.o[s.a],t:j<0});
+ document.querySelectorAll('.opt').forEach(function(b){b.disabled=true;var k=+b.dataset.j;if(k===s.a)b.classList.add('ok');else if(k===j)b.classList.add('bad')});
+ document.getElementById('ex').innerHTML='<div class="ex '+(ok?'ok':'bad')+'"><b>'+(ok?'✅ Dobrze.':(j<0?'⏰ Czas minął.':'❌ Nie.'))+'</b> '+s.e+'</div>';
+ var last=si===cur.steps.length-1;
+ document.getElementById('nx').innerHTML='<button class="btn" onclick="'+(last?'fin()':'nxt()')+'">'+(last?'Zakończ wezwanie':'Dalej')+' →</button>';
+}
+function nxt(){si++;step()}
+function fin(){
+ var p=Math.round(score/cur.steps.length*100),d=done();d[cur.id]=Math.max(p,d[cur.id]||0);try{localStorage.setItem('rm_wez',JSON.stringify(d))}catch(e){}
+ document.getElementById('play').classList.add('hide');document.getElementById('end').classList.remove('hide');
+ document.getElementById('sc').textContent=p+'%';
+ document.getElementById('verdict').textContent=p===100?'Pacjent w dobrych rękach. 🚑':p>=75?'Dobrze, popraw jedną decyzję.':'Przeczytaj omówienie i spróbuj jeszcze raz.';
+ document.getElementById('sum').innerHTML=log.map(function(l){return'<li>'+(l.ok?'✅':'❌')+' '+l.q+(l.ok?'':'<br><span class="note">Prawidłowo: '+l.a+'</span>')+'</li>'}).join('');
+ scrollTo(0,0);
+}
+if(!/ratownikmedyczny\.online$/.test(location.hostname))document.getElementById('prev').classList.remove('hide');
+home();
+</script>
+<script src="pro.js?v=20261217x" onload="home()"></script>
+</body>
+</html>

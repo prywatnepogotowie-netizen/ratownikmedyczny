@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Egzamin praktyczny OSCE – ratownik medyczny, kroki na stacjach | ratownikmedyczny.online</title>
+<meta name="description" content="Przygotuj się do egzaminu praktycznego (OSCE): BLS z AED, ocena ABCDE, wkłucie dożylne, opaska uciskowa, wentylacja workiem. Ułóż kroki w kolejności lub ćwicz z partnerem z listą i stoperem.">
+<style>
+:root{--navy:#0b1f3a;--red:#e63946;--ink:#14213d;--mute:#5b6b82;--bg:#f4f7fb;--line:#dfe6ef;--ok:#2b9348;--bad:#d62828}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+body>nav{background:var(--navy);color:#fff}body>nav .w{display:flex;align-items:center;height:56px}body>nav a{color:#fff;text-decoration:none;font-weight:700}
+.w{max-width:820px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(26px,4vw,36px);margin:26px 0 6px}h2{font-size:22px;margin:4px 0 10px}.lead{color:var(--mute);margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.stn{cursor:pointer;text-align:left;font:inherit;color:inherit;border-top:6px solid var(--k);position:relative}.stn b{display:block;font-size:18px}.stn span{color:var(--mute);font-size:14px}
+.stn.lock:after{content:"🔒 PRO";position:absolute;right:14px;top:12px;font-weight:800;color:var(--red)}
+.mode{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.mode button{font:inherit;font-weight:800;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;cursor:pointer;color:inherit}.mode button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pool button{display:block;width:100%;text-align:left;font:inherit;font-size:16px;padding:11px 14px;margin:7px 0;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;color:inherit}
+.pool button.shake{animation:sh .35s;border-color:var(--bad);background:#fdecec}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.done li{background:#e9f7ee;border:1px solid #b7e2c4;border-radius:10px;padding:8px 12px;margin:6px 0;list-style:none}
+.done{padding:0;counter-reset:d}.done li:before{counter-increment:d;content:counter(d)". ";font-weight:900;color:var(--ok)}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:6px 0;background:#fff;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ok)}
+.timer{font-family:ui-monospace,Menlo,monospace;font-size:34px;font-weight:900}
+.tip{background:#fff8e6;border:1px solid #f0d58a;border-radius:12px;padding:10px 14px;margin:10px 0}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;margin-top:10px}.btn.sec{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.note{font-size:13px;color:var(--mute)}.hide{display:none}
+.prev{background:#fff4d6;border:1px solid #f0d58a;border-radius:10px;padding:8px 12px;font-size:14px;margin:12px 0}
+</style>
+</head>
+<body>
+<nav><div class="w"><a href="/">🚑 ratownikmedyczny.online</a></div></nav>
+<main class="w">
+<div id="prev" class="prev hide">👀 Podgląd – strona jeszcze nie jest opublikowana.</div>
+<h1>🩺 Egzamin praktyczny – stacje OSCE</h1>
+<p class="lead">Na egzaminie praktycznym liczy się kolejność i to, żeby niczego nie pominąć. Wybierz stację: ułóż kroki w kolejności albo ćwicz z kolegą – on odhacza, Ty robisz, stoper leci.</p>
+<section id="list"><div class="grid" id="stations"></div>
+<p class="note">2 stacje bezpłatne, pozostałe w wersji Pro. Kroki wg ERC 2025 i typowych kart egzaminacyjnych – Twoja uczelnia może mieć własną kartę oceny, sprawdź ją.</p></section>
+<section id="play" class="hide">
+ <button class="btn sec" onclick="home()">← Stacje</button>
+ <div class="card"><h2 id="sname"></h2><div class="mode"><button class="on" onclick="mode(0)">🧩 Ułóż kolejność</button><button onclick="mode(1)">✅ Ćwicz z partnerem</button></div><div id="body"></div></div>
+</section>
+</main>
+<script>
+var FREE=2;
+var S=[
+{id:'bls',k:'#e63946',name:'BLS z AED – dorosły',t:'ok. 5 min',s:[
+ 'Oceń bezpieczeństwo miejsca, załóż rękawiczki',
+ 'Sprawdź reakcję: potrząśnij za barki, głośno zapytaj',
+ 'Udrożnij drogi oddechowe: odchylenie głowy, uniesienie żuchwy',
+ 'Oceń oddech: patrz, słuchaj, czuj – do 10 sekund',
+ 'Brak prawidłowego oddechu → wezwij pomoc (112) i poproś o AED',
+ '30 uciśnięć: środek klatki, 5–6 cm, 100–120/min, pełne odprężenie',
+ '2 oddechy ratownicze (ok. 1 s każdy, widoczne uniesienie klatki)',
+ 'Włącz AED i naklej elektrody wg rysunku, nie przerywając uciśnięć',
+ 'Analiza: nikt nie dotyka pacjenta',
+ 'Wyładowanie zalecane: „Odsuń się!”, sprawdź, że nikt nie dotyka, naciśnij przycisk',
+ 'Natychmiast wznów RKO 30:2 i postępuj wg poleceń AED'],
+ tip:'Najczęstsze błędy: za długa ocena oddechu, przerwy w uciśnięciach > 10 s, brak komendy „odsuń się” przed wyładowaniem.'},
+{id:'abcde',k:'#457b9d',name:'Ocena ABCDE',t:'ok. 8 min',s:[
+ 'Bezpieczeństwo, środki ochrony osobistej, przedstaw się',
+ 'Wrażenie ogólne i kontakt z pacjentem (czy mówi, jak wygląda)',
+ 'A – drożność dróg oddechowych (mowa, chrapanie, świsty, ciała obce)',
+ 'B – oddech: częstość, tor, SpO₂, osłuchanie, symetria, opukiwanie',
+ 'C – krążenie: tętno, RR, nawrót kapilarny, skóra, EKG, krwawienia',
+ 'D – świadomość: AVPU / GCS, źrenice, glikemia, objawy ogniskowe',
+ 'E – ekspozycja: oglądasz całe ciało, temperatura, chronisz przed wychłodzeniem',
+ 'Wywiad SAMPLE',
+ 'Leczysz problemy na bieżąco, w kolejności ABCDE',
+ 'Ponowna ocena i decyzja o transporcie'],
+ tip:'Zasada: znajdziesz problem w A – leczysz go od razu, zanim przejdziesz do B. Mów głośno, co robisz i co widzisz.'},
+{id:'iv',k:'#2a9d8f',name:'Wkłucie dożylne obwodowe',t:'ok. 6 min',s:[
+ 'Higiena rąk, przygotuj sprzęt (kaniula, staza, gaziki, opatrunek, NaCl)',
+ 'Przedstaw się, wyjaśnij zabieg, uzyskaj zgodę',
+ 'Załóż rękawiczki',
+ 'Załóż stazę ok. 10 cm powyżej miejsca wkłucia',
+ 'Wybierz żyłę (najlepiej przedramię, od obwodu)',
+ 'Zdezynfekuj skórę i odczekaj do wyschnięcia, nie dotykaj miejsca',
+ 'Napnij skórę, wkłuj pod kątem ok. 15–30°, ostrze ku górze',
+ 'Po pojawieniu się krwi w komorze wsuń kaniulę, wycofując igłę',
+ 'Zwolnij stazę, uciśnij żyłę nad końcem kaniuli, usuń mandryn',
+ 'Zamknij korkiem / podłącz przedłużacz i przepłucz NaCl 0,9%',
+ 'Zabezpiecz opatrunkiem do kaniul, opisz datę i godzinę',
+ 'Igłę od razu do pojemnika na ostre, udokumentuj'],
+ tip:'Nie zakładaj nasadki z powrotem na igłę. Zawsze zwolnij stazę przed podaniem leku.'},
+{id:'cat',k:'#6d597a',name:'Opaska uciskowa (staza taktyczna)',t:'ok. 2 min',s:[
+ 'Bezpieczeństwo, rękawiczki, zlokalizuj masywny krwotok',
+ 'Ucisk bezpośredni od razu, zanim przygotujesz opaskę',
+ 'Załóż opaskę 5–7 cm powyżej rany (nie na stawie) – jeśli nie widać rany: „wysoko i mocno”',
+ 'Dociągnij taśmę maksymalnie i zapnij',
+ 'Kręć prętem aż krwawienie ustanie',
+ 'Zablokuj pręt w klipsie i zabezpiecz paskiem',
+ 'Sprawdź: krwawienie ustało, brak tętna poniżej opaski',
+ 'Zapisz godzinę założenia (na opasce / czole)',
+ 'Nie luzuj opaski – kontroluj ją podczas transportu'],
+ tip:'Jeśli jedna opaska nie zatamuje krwawienia – druga powyżej pierwszej.'},
+{id:'bvm',k:'#e9a400',name:'Wentylacja workiem samorozprężalnym',t:'ok. 3 min',s:[
+ 'Dobierz maskę (od grzbietu nosa do bródki)',
+ 'Podłącz tlen 15 l/min z rezerwuarem',
+ 'Ułóż głowę: odchylenie, uniesienie żuchwy (uraz – tylko wysunięcie żuchwy)',
+ 'Rozważ rurkę ustno-gardłową (dobór: kącik ust – płatek ucha)',
+ 'Szczelny chwyt C-E (najlepiej dwie osoby: jedna trzyma maskę oburącz)',
+ 'Wdech ok. 1 s, objętość do widocznego uniesienia klatki',
+ 'Częstość: 30:2 przy RKO lub ok. 10/min przy zaawansowanym udrożnieniu',
+ 'Obserwuj klatkę, SpO₂ i EtCO₂, unikaj hiperwentylacji'],
+ tip:'Zbyt duże i szybkie oddechy wtłaczają powietrze do żołądka – ryzyko wymiotów i aspiracji.'}
+];
+var cur,md=0,nxt,ord,tm,sec=0;
+function $(i){return document.getElementById(i)}
+function isPro(){return !window.RM||RM.isPro()}
+function home(){clearInterval(tm);$('play').classList.add('hide');$('list').classList.remove('hide');
+ $('stations').innerHTML=S.map(function(s,i){return'<button class="card stn'+(i>=FREE&&!isPro()?' lock':'')+'" style="--k:'+s.k+'" onclick="open_('+i+')"><b>'+s.name+'</b><span>'+s.s.length+' kroków · '+s.t+'</span></button>'}).join('');scrollTo(0,0)}
+function open_(i){if(i>=FREE&&!isPro()){RM.go();return}cur=S[i];$('list').classList.add('hide');$('play').classList.remove('hide');$('sname').textContent=cur.name;mode(0)}
+function mode(m){md=m;clearInterval(tm);document.querySelectorAll('.mode button').forEach(function(b,i){b.classList.toggle('on',i===m)});m?part():puzzle()}
+function puzzle(){nxt=0;ord=cur.s.map(function(x,i){return i}).sort(function(){return Math.random()-.5});var err=0;
+ $('body').innerHTML='<p>Klikaj kroki w poprawnej kolejności.</p><ol class="done" id="dn"></ol><div class="pool" id="pl"></div><div id="px"></div>';
+ window._err=0;rp()}
+function rp(){$('pl').innerHTML=ord.filter(function(i){return i>=nxt}).map(function(i){return'<button onclick="tap(this,'+i+')">'+cur.s[i]+'</button>'}).join('')}
+function tap(b,i){if(i===nxt){$('dn').insertAdjacentHTML('beforeend','<li>'+cur.s[i]+'</li>');nxt++;rp();
+  if(nxt===cur.s.length)$('px').innerHTML='<div class="tip"><b>'+(window._err?'Gotowe – pomyłki: '+window._err+'.':'Bezbłędnie! 👏')+'</b><br>'+cur.tip+'</div><button class="btn" onclick="puzzle()">Jeszcze raz</button> <button class="btn sec" onclick="mode(1)">Ćwicz z partnerem</button>'}
+ else{window._err++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}}
+function part(){sec=0;$('body').innerHTML='<p>Ty wykonujesz stację, kolega odhacza kroki na telefonie.</p><div class="timer" id="tt">0:00</div><button class="btn" id="go" onclick="go()">▶ Start</button><div class="chk">'+cur.s.map(function(s,i){return'<label><input type="checkbox" onchange="cnt()">'+s+'</label>'}).join('')+'</div><button class="btn sec" onclick="fin()">Zakończ i oceń</button><div id="pr"></div>'}
+function go(){clearInterval(tm);sec=0;tm=setInterval(function(){sec++;$('tt').textContent=Math.floor(sec/60)+':'+('0'+sec%60).slice(-2)},1000);$('go').textContent='↻ Od nowa'}
+function cnt(){}
+function fin(){clearInterval(tm);var n=document.querySelectorAll('.chk input:checked').length,t=cur.s.length,p=Math.round(n/t*100);
+ var miss=[].slice.call(document.querySelectorAll('.chk label')).filter(function(l){return!l.querySelector('input').checked}).map(function(l){return'<li>'+l.textContent+'</li>'}).join('');
+ $('pr').innerHTML='<div class="tip"><b>'+n+' / '+t+' kroków ('+p+'%) · czas '+$('tt').textContent+'</b>'+(miss?'<br>Pominięte:<ul>'+miss+'</ul>':'<br>Wszystkie kroki wykonane 👏')+'<br>'+cur.tip+'</div>'}
+if(!/ratownikmedyczny\.online$/.test(location.hostname))$('prev').classList.remove('hide');
+home();
+</script>
+<script src="pro.js?v=20261217x" onload="home()"></script>
+</body>
+</html>

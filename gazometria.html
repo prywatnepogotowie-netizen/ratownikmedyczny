@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gazometria krok po kroku – kwasica i zasadowica dla ratownika medycznego | ratownikmedyczny.online</title>
+<meta name="description" content="Gazometria w 3 krokach: pH, pCO₂, HCO₃⁻. Kwasica czy zasadowica, oddechowa czy metaboliczna, wyrównana czy nie. Kolorowa ściąga i ćwiczenia na przypadkach.">
+<style>
+:root{--navy:#0b1f3a;--red:#e63946;--ink:#14213d;--mute:#5b6b82;--bg:#f4f7fb;--line:#dfe6ef;--ok:#2b9348;--bad:#d62828;--ac:#e63946;--al:#457b9d}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+body>nav{background:var(--navy);color:#fff}body>nav .w{display:flex;align-items:center;height:56px}body>nav a{color:#fff;text-decoration:none;font-weight:700}
+.w{max-width:860px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(26px,4vw,36px);margin:26px 0 6px}h2{font-size:22px;margin:4px 0 10px}.lead{color:var(--mute);margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px}
+.tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}.tabs button{font:inherit;font-weight:800;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;color:inherit}.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.norm{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.norm div{border-radius:12px;padding:10px 12px;background:#eef4fb;text-align:center}.norm b{display:block;font-size:22px}
+.scale{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:10px 0 4px;font-weight:800;color:#fff;font-size:14px}.scale div{display:grid;place-items:center}
+.st{counter-reset:s;list-style:none;padding:0}.st li{counter-increment:s;position:relative;padding:12px 12px 12px 54px;margin:10px 0;background:#fff;border:1px solid var(--line);border-radius:12px}
+.st li:before{content:counter(s);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;display:grid;place-items:center}
+.tw{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.tw div{border-radius:12px;padding:12px;color:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}th{background:#f0f4f9}
+.res{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.res span{background:#0b1f3a;color:#fff;border-radius:10px;padding:8px 12px;font-family:ui-monospace,Menlo,monospace;font-weight:800}
+.story{background:#eef4fb;border-left:5px solid #457b9d;border-radius:10px;padding:10px 14px}
+.q{font-weight:800;margin:14px 0 6px}
+.ch{display:flex;gap:8px;flex-wrap:wrap}.ch button{font:inherit;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;cursor:pointer;color:inherit}
+.ch button.sel{border-color:var(--navy);background:#e8eef7}.ch button.ok{border-color:var(--ok);background:#e9f7ee}.ch button.bad{border-color:var(--bad);background:#fdecec}
+.ex{border-radius:12px;padding:12px 14px;margin:12px 0;background:#fff8e6;border:1px solid #f0d58a}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;margin-top:10px}
+.note{font-size:13px;color:var(--mute)}.hide{display:none}
+.prev{background:#fff4d6;border:1px solid #f0d58a;border-radius:10px;padding:8px 12px;font-size:14px;margin:12px 0}
+</style>
+</head>
+<body>
+<nav><div class="w"><a href="/">🚑 ratownikmedyczny.online</a></div></nav>
+<main class="w">
+<div id="prev" class="prev hide">👀 Podgląd – strona jeszcze nie jest opublikowana.</div>
+<h1>🧪 Gazometria krok po kroku</h1>
+<p class="lead">Wystarczą 3 liczby: pH, pCO₂ i HCO₃⁻. Najpierw prosta ściąga, potem ćwiczysz na przypadkach z karetki i SOR.</p>
+<div class="tabs"><button class="on" onclick="tab(0)">1. Ściąga</button><button onclick="tab(1)">2. Ćwiczenia</button></div>
+
+<section id="t0">
+ <div class="card"><h2>Normy – zapamiętaj 3 liczby</h2>
+ <div class="norm"><div>pH<b>7,35–7,45</b></div><div>pCO₂<b>35–45</b>mmHg</div><div>HCO₃⁻<b>22–26</b>mmol/l</div><div>BE<b>−2 do +2</b>mmol/l</div></div>
+ <div class="scale"><div style="flex:3;background:var(--ac)">← KWASICA</div><div style="flex:2;background:#2b9348">7,35–7,45</div><div style="flex:3;background:var(--al)">ZASADOWICA →</div></div>
+ </div>
+ <div class="card"><h2>Kto jest kim?</h2><div class="tw">
+  <div style="background:#6d597a"><b>💨 pCO₂ = PŁUCA</b><br>CO₂ to kwas. Pacjent oddycha za słabo → CO₂ rośnie → <b>kwasica oddechowa</b>. Oddycha za szybko → CO₂ spada → <b>zasadowica oddechowa</b>.</div>
+  <div style="background:#2a9d8f"><b>🫘 HCO₃⁻ = NERKI / METABOLIZM</b><br>HCO₃⁻ to zasada. Spada → <b>kwasica metaboliczna</b> (np. kwasica ketonowa, mleczanowa). Rośnie → <b>zasadowica metaboliczna</b> (np. wymioty).</div>
+ </div></div>
+ <div class="card"><h2>3 kroki</h2><ol class="st">
+  <li><b>pH</b> – poniżej 7,35 = <b style="color:var(--ac)">kwasica</b>, powyżej 7,45 = <b style="color:var(--al)">zasadowica</b>.</li>
+  <li><b>Kto winny?</b> Szukasz parametru, który „pasuje” do pH.<br>Kwasica + pCO₂ ↑ → <b>oddechowa</b>. Kwasica + HCO₃⁻ ↓ → <b>metaboliczna</b>.<br>Zasadowica + pCO₂ ↓ → <b>oddechowa</b>. Zasadowica + HCO₃⁻ ↑ → <b>metaboliczna</b>.<br>Oba pasują → <b>mieszana</b>.</li>
+  <li><b>Wyrównanie</b> – co robi drugi parametr?<br>Drugi w normie → <b>niewyrównana</b>.<br>Drugi idzie w przeciwną stronę, pH dalej złe → <b>częściowo wyrównana</b>.<br>pH wróciło do normy (oba parametry złe) → <b>wyrównana</b>.</li>
+ </ol></div>
+ <div class="card"><h2>Typowe przyczyny</h2><table>
+  <tr><th>Zaburzenie</th><th>Przykłady</th></tr>
+  <tr><td style="color:var(--ac)"><b>Kwasica oddechowa</b></td><td>przedawkowanie opioidów, ciężki napad astmy, zaostrzenie POChP, uraz klatki</td></tr>
+  <tr><td style="color:var(--ac)"><b>Kwasica metaboliczna</b></td><td>kwasica ketonowa, wstrząs i sepsa (mleczany), NZK, biegunka, zatrucia</td></tr>
+  <tr><td style="color:var(--al)"><b>Zasadowica oddechowa</b></td><td>hiperwentylacja w panice, ból, wczesna faza zatorowości, za szybka wentylacja</td></tr>
+  <tr><td style="color:var(--al)"><b>Zasadowica metaboliczna</b></td><td>uporczywe wymioty, leki moczopędne</td></tr></table></div>
+ <button class="btn" onclick="tab(1)">Ćwicz →</button>
+</section>
+
+<section id="t1" class="hide"><div class="card" id="g"></div></section>
+<p class="note">Materiał edukacyjny. Wartości przykładowe; normy mogą się nieznacznie różnić między laboratoriami.</p>
+</main>
+<script>
+var FREE=4;
+var C=[
+{s:'Kobieta 19 lat, cukrzyca typu 1, wymioty od 2 dni, głęboki szybki oddech, zapach acetonu, glikemia 480 mg/dl.',ph:7.12,co:22,hc:8,a:['kw','met','czesc'],e:'pH 7,12 = kwasica. HCO₃⁻ 8 (↓) pasuje → metaboliczna. pCO₂ 22 (↓) – płuca „wydmuchują” kwas (oddech Kussmaula), ale pH dalej złe → częściowo wyrównana. Kwasica ketonowa.'},
+{s:'Mężczyzna 27 lat, znaleziony nieprzytomny, szpilkowate źrenice, 6 oddechów/min.',ph:7.24,co:62,hc:26,a:['kw','odd','brak'],e:'pH 7,24 = kwasica. pCO₂ 62 (↑) pasuje → oddechowa. HCO₃⁻ 26 w normie → niewyrównana (nerki nie zdążyły). Przedawkowanie opioidów – wentylacja + nalokson.'},
+{s:'Kobieta 24 lata po kłótni, szybko oddycha, mrowienie wokół ust i palców.',ph:7.52,co:28,hc:23,a:['zas','odd','brak'],e:'pH 7,52 = zasadowica. pCO₂ 28 (↓) pasuje → oddechowa. HCO₃⁻ w normie → niewyrównana. Hiperwentylacja (ale zawsze wyklucz zatorowość!).'},
+{s:'Mężczyzna 45 lat, od 4 dni uporczywe wymioty.',ph:7.50,co:47,hc:34,a:['zas','met','czesc'],e:'pH 7,50 = zasadowica. HCO₃⁻ 34 (↑) pasuje → metaboliczna. pCO₂ 47 (↑) – płuca zatrzymują kwas, ale pH dalej złe → częściowo wyrównana.'},
+{s:'Mężczyzna 68 lat z długoletnią POChP, stan jak zwykle, kontrola.',ph:7.37,co:58,hc:32,a:['kw','odd','pelne'],e:'pH 7,37 – w normie, ale bliżej kwasicy. pCO₂ 58 (↑) → pierwotnie oddechowa. HCO₃⁻ 32 (↑) – nerki zatrzymały zasadę i pH wróciło do normy → kwasica oddechowa wyrównana (przewlekła).'},
+{s:'Pacjent po 15 minutach RKO, zaintubowany.',ph:7.02,co:65,hc:16,a:['kw','mix','brak'],e:'pH 7,02 – ciężka kwasica. pCO₂ 65 (↑) → oddechowa, HCO₃⁻ 16 (↓) → metaboliczna. Oba ciągną w stronę kwasicy → kwasica mieszana (brak wyrównania).'},
+{s:'Kobieta 72 lata, gorączka, RR 78/40, splątana, zimne kończyny.',ph:7.28,co:30,hc:14,a:['kw','met','czesc'],e:'pH 7,28 = kwasica. HCO₃⁻ 14 (↓) → metaboliczna (mleczany we wstrząsie septycznym). pCO₂ 30 (↓) – kompensacja oddechowa, pH dalej złe → częściowo wyrównana.'},
+{s:'Dziecko 3 lata, biegunka od 3 dni, apatyczne, suche śluzówki.',ph:7.30,co:33,hc:16,a:['kw','met','czesc'],e:'pH 7,30 = kwasica. HCO₃⁻ 16 (↓) → metaboliczna (utrata wodorowęglanów z biegunką). pCO₂ 33 (↓) – kompensacja → częściowo wyrównana.'},
+{s:'Kobieta 30 lat, ciężki napad astmy od kilku godzin, wyczerpana, „cicha klatka”.',ph:7.30,co:55,hc:25,a:['kw','odd','brak'],e:'pH 7,30 = kwasica. pCO₂ 55 (↑) → oddechowa. HCO₃⁻ w normie → niewyrównana. Rosnący CO₂ w astmie = wyczerpanie, stan zagrożenia życia!'},
+{s:'Mężczyzna 35 lat wentylowany respiratorem, f 24/min.',ph:7.55,co:26,hc:22,a:['zas','odd','brak'],e:'pH 7,55 = zasadowica. pCO₂ 26 (↓) → oddechowa. HCO₃⁻ w normie → niewyrównana. Za szybka wentylacja – zmniejsz częstość.'}
+];
+var L={kw:'Kwasica',zas:'Zasadowica',odd:'Oddechowa',met:'Metaboliczna',mix:'Mieszana',brak:'Niewyrównana',czesc:'Częściowo wyrównana',pelne:'Wyrównana'};
+var G=[['kw','zas'],['odd','met','mix'],['brak','czesc','pelne']],Q=['1. pH – co to jest?','2. Kto winny?','3. Wyrównanie?'];
+var order,ci,sc,pick;
+function $(i){return document.getElementById(i)}
+function isPro(){return !window.RM||RM.isPro()}
+function tab(n){[0,1].forEach(function(i){$('t'+i).classList.toggle('hide',i!==n)});document.querySelectorAll('.tabs button').forEach(function(b,i){b.classList.toggle('on',i===n)});if(n===1)start();scrollTo(0,0)}
+function start(){order=C.map(function(c,i){return i}).sort(function(){return Math.random()-.5});ci=0;sc=0;show()}
+function f(v){return String(v).replace('.',',')}
+function cls(v,a,b){return v<a?'↓':v>b?'↑':''}
+function show(){
+ if(ci>=order.length||(ci>=FREE&&!isPro())){$('g').innerHTML='<h2>Wynik: '+sc+' / '+ci+'</h2>'+(ci<order.length?'<p>Kolejne przypadki w wersji Pro.</p><button class="btn" onclick="RM.go()">Zobacz Pro</button> ':'')+'<button class="btn" onclick="start()">Jeszcze raz</button>';return}
+ var c=C[order[ci]];pick=[null,null,null];
+ $('g').innerHTML='<p class="note">Przypadek '+(ci+1)+' / '+C.length+'</p><div class="story">'+c.s+'</div><div class="res"><span>pH '+f(c.ph.toFixed(2))+' '+cls(c.ph,7.35,7.45)+'</span><span>pCO₂ '+c.co+' '+cls(c.co,35,45)+'</span><span>HCO₃⁻ '+c.hc+' '+cls(c.hc,22,26)+'</span></div>'+
+ G.map(function(g,k){return'<div class="q">'+Q[k]+'</div><div class="ch">'+g.map(function(o){return'<button data-k="'+k+'" data-o="'+o+'" onclick="sel(this)">'+L[o]+'</button>'}).join('')+'</div>'}).join('')+'<button class="btn" id="chk" onclick="chk()">Sprawdź</button><div id="gx"></div>'}
+function sel(b){var k=+b.dataset.k;pick[k]=b.dataset.o;document.querySelectorAll('.ch button[data-k="'+k+'"]').forEach(function(x){x.classList.toggle('sel',x===b)})}
+function chk(){if(pick.indexOf(null)>=0){$('gx').innerHTML='<p class="note">Zaznacz odpowiedź w każdym z 3 kroków.</p>';return}
+ var c=C[order[ci]],all=true;
+ document.querySelectorAll('.ch button').forEach(function(x){var k=+x.dataset.k;x.disabled=true;if(x.dataset.o===c.a[k])x.classList.add('ok');else if(x.dataset.o===pick[k]){x.classList.add('bad');all=false}});
+ if(all)sc++;$('chk').remove();
+ $('gx').innerHTML='<div class="ex"><b>'+(all?'✅ Wszystko dobrze. ':'❌ Prawidłowo: '+L[c.a[0]]+' '+L[c.a[1]].toLowerCase()+', '+L[c.a[2]].toLowerCase()+'. ')+'</b><br>'+c.e+'</div><button class="btn" onclick="ci++;show()">Dalej →</button>'}
+if(!/ratownikmedyczny\.online$/.test(location.hostname))$('prev').classList.remove('hide');
+</script>
+<script src="pro.js?v=20261217x"></script>
+</body>
+</html>

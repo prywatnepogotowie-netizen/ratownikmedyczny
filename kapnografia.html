@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kapnografia dla ratownika medycznego – krzywe EtCO₂ i gra | ratownikmedyczny.online</title>
+<meta name="description" content="Kapnografia po ludzku: jak wygląda prawidłowa krzywa EtCO₂, płetwa rekina, intubacja do przełyku, ROSC w czasie RKO. Kolorowe krzywe i gra – rozpoznaj krzywą.">
+<style>
+:root{--navy:#0b1f3a;--red:#e63946;--ink:#14213d;--mute:#5b6b82;--bg:#f4f7fb;--line:#dfe6ef;--ok:#2b9348;--bad:#d62828}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+body>nav{background:var(--navy);color:#fff}body>nav .w{display:flex;align-items:center;height:56px}body>nav a{color:#fff;text-decoration:none;font-weight:700}
+.w{max-width:860px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(26px,4vw,36px);margin:26px 0 6px}h2{font-size:22px;margin:4px 0 10px}.lead{color:var(--mute);margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px}
+.tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}.tabs button{font:inherit;font-weight:800;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;color:inherit}.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.scr{background:#000;border-radius:12px;padding:8px 10px 4px;position:relative}
+.scr canvas{width:100%;height:110px;display:block}
+.scr .num{position:absolute;right:12px;top:8px;font-family:ui-monospace,Menlo,monospace;font-weight:900;font-size:26px;color:#ffd166}
+.scr .lab{position:absolute;left:12px;top:6px;font-family:ui-monospace,Menlo,monospace;color:#8aa;font-size:12px}
+.wv h3{margin:12px 0 4px;font-size:19px}.wv p{margin:4px 0}.act{background:#fff5f5;border-left:5px solid var(--red);border-radius:8px;padding:8px 12px;margin-top:8px}
+.phase{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:10px}.phase div{border-radius:10px;padding:8px 10px;font-size:14px;color:#fff}
+.q{font-size:18px;font-weight:700;margin:12px 0 8px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:16px;padding:12px 15px;margin:8px 0;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;color:inherit}
+.opt.ok{border-color:var(--ok);background:#e9f7ee}.opt.bad{border-color:var(--bad);background:#fdecec}
+.ex{border-radius:12px;padding:12px 14px;margin:10px 0;background:#eef4fb}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer}
+.note{font-size:13px;color:var(--mute)}.hide{display:none}
+.prev{background:#fff4d6;border:1px solid #f0d58a;border-radius:10px;padding:8px 12px;font-size:14px;margin:12px 0}
+</style>
+</head>
+<body>
+<nav><div class="w"><a href="/">🚑 ratownikmedyczny.online</a></div></nav>
+<main class="w">
+<div id="prev" class="prev hide">👀 Podgląd – strona jeszcze nie jest opublikowana.</div>
+<h1>📈 Kapnografia</h1>
+<p class="lead">Kapnografia pokazuje, ile CO₂ wydycha pacjent przy każdym oddechu. Z kształtu krzywej poznasz, czy rurka jest w tchawicy, czy RKO jest skuteczna i czy pacjent ma skurcz oskrzeli.</p>
+<div class="tabs"><button class="on" onclick="tab(0)">1. Nauka krzywych</button><button onclick="tab(1)">2. Gra – rozpoznaj krzywą</button></div>
+
+<section id="t0">
+ <div class="card"><h2>Prawidłowa krzywa – „prostokąt”</h2>
+ <div class="scr"><span class="lab">EtCO₂ mmHg</span><span class="num">38</span><canvas data-w="normal" width="800" height="110"></canvas></div>
+ <div class="phase">
+  <div style="background:#457b9d"><b>Faza I</b> – płasko na 0: wdech, nie ma CO₂</div>
+  <div style="background:#2a9d8f"><b>Faza II</b> – szybki wzrost: zaczyna się wydech</div>
+  <div style="background:#e9a400"><b>Faza III</b> – płaskowyż: wydech z pęcherzyków, na końcu odczyt EtCO₂</div>
+  <div style="background:#e63946"><b>Faza 0</b> – szybki spadek: kolejny wdech</div>
+ </div>
+ <p><b>Norma EtCO₂: 35–45 mmHg.</b></p></div>
+ <div id="lib"></div>
+</section>
+
+<section id="t1" class="hide"><div class="card" id="game"></div></section>
+<p class="note">Materiał edukacyjny zgodny z ERC 2025. Interpretuj krzywą zawsze razem ze stanem pacjenta.</p>
+</main>
+<script>
+var FREE_Q=5;
+var W=[
+{id:'normal',name:'Prawidłowa krzywa',v:'38',d:'Prostokątne fale, EtCO₂ 35–45 mmHg.',a:'Wszystko w porządku – obserwuj dalej.'},
+{id:'eso',name:'Rurka w przełyku',v:'0',d:'Brak krzywej albo kilka małych fal, które szybko znikają do zera.',a:'„Brak krzywej = zła lokalizacja”. Usuń rurkę, natlenij workiem z maską, spróbuj ponownie lub załóż urządzenie nadgłośniowe.'},
+{id:'shark',name:'Płetwa rekina – skurcz oskrzeli',v:'48',d:'Wznoszenie jest wolne i ukośne zamiast prostego – krzywa wygląda jak płetwa rekina. Powietrze z trudem wychodzi z płuc.',a:'Astma, POChP, anafilaksja. Leki rozszerzające oskrzela, przy wentylacji – dłuższy wydech.'},
+{id:'hyper',name:'Hiperwentylacja',v:'24',d:'Fale niskie i częste, EtCO₂ < 35 mmHg.',a:'Za szybko lub za głęboko wentylujesz (albo pacjent hiperwentyluje). Zwolnij. W urazie głowy szczególnie groźne.'},
+{id:'hypo',name:'Hipowentylacja',v:'62',d:'Fale wysokie i rzadkie, EtCO₂ > 45 mmHg.',a:'Pacjent oddycha za słabo (opioidy, sedacja, wyczerpanie). Wspomóż oddech, przyspiesz wentylację.'},
+{id:'cprbad',name:'RKO – słabe uciśnięcia',v:'8',d:'W czasie RKO EtCO₂ stale < 10 mmHg.',a:'Popraw jakość uciśnięć: głębokość 5–6 cm, tempo 100–120/min, zmieniaj osobę co 2 min.'},
+{id:'rosc',name:'ROSC w czasie RKO',v:'45',d:'Nagły, wyraźny wzrost EtCO₂ w trakcie uciśnięć (np. z 15 do 40+).',a:'Możliwy powrót krążenia. Sprawdź tętno i rytm przy najbliższej analizie.'},
+{id:'disc',name:'Rozłączenie / wypadnięcie rurki',v:'0',d:'Prawidłowa krzywa nagle spada do zera i zostaje płaska.',a:'Sprawdź połączenia i rurkę. Odłącz respirator, wentyluj workiem (DOPE).'},
+{id:'rebr',name:'Oddychanie zwrotne',v:'50',d:'Linia podstawy nie wraca do zera – podniesiona.',a:'Pacjent wdycha z powrotem CO₂: zużyty pochłaniacz, za mały przepływ, zastawka. Sprawdź sprzęt.'},
+{id:'cleft',name:'Wcięcie na płaskowyżu – własny oddech',v:'40',d:'Ząbek (wcięcie) w fazie III.',a:'Pacjent próbuje oddychać sam przy wentylacji – kończy się sedacja / zwiotczenie. Oceń pacjenta.'}
+];
+function wave(id,t,per){var x=t%per/per,base=0,amp=38;
+ if(id==='hyper'){per*=0.55;x=t%per/per;amp=24}
+ if(id==='hypo'){amp=62}
+ if(id==='rebr')base=10,amp=50;
+ if(id==='eso')return Math.max(0,(12-t/40))*(x>0.35&&x<0.9?1:0)*0.6;
+ if(id==='cprbad')amp=8;
+ if(id==='disc'&&t>500)return 0;
+ if(id==='rosc'){amp=t<420?15:44}
+ if(x<0.35)return base;
+ if(id==='shark'){var y=x<0.9?(1-Math.exp(-(x-0.35)*6))/(1-Math.exp(-3.3)):Math.max(0,1-(x-0.9)/0.03);return base+(amp-base)*Math.min(1,y)}
+ var y=x<0.4?(x-0.35)/0.05:x<0.88?1+(x-0.4)*0.08:Math.max(0,1.04-(x-0.88)/0.03);
+ if(id==='cleft'&&x>0.6&&x<0.66)y-=0.35*Math.sin((x-0.6)/0.06*Math.PI);
+ return base+(amp-base)*Math.max(0,Math.min(1.1,y));
+}
+function draw(c,id,anim){var x=c.getContext('2d'),Wd=c.width,H=c.height,off=0;
+ function fr(){x.fillStyle='#000';x.fillRect(0,0,Wd,H);x.strokeStyle='#223';x.lineWidth=1;[0,40,80].forEach(function(v){var y=H-8-v*1.2;x.beginPath();x.moveTo(0,y);x.lineTo(Wd,y);x.stroke()});
+  x.strokeStyle='#ffd166';x.lineWidth=3;x.beginPath();
+  for(var i=0;i<Wd;i++){var t=i,v=wave(id,(t+(id==='disc'||id==='rosc'||id==='eso'?0:off)),(id==='cprbad'||id==='rosc'?60:200)*(id==='hypo'?1.5:1));
+   if(id==='cprbad'||id==='rosc'){v=v*0.5+v*0.5*Math.abs(Math.sin(t/9))}
+   var y=H-8-v*1.2;i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke();
+  if(anim){off+=2;c._r=requestAnimationFrame(fr)}}
+ fr()}
+function $(i){return document.getElementById(i)}
+function isPro(){return !window.RM||RM.isPro()}
+function tab(n){[0,1].forEach(function(i){$('t'+i).classList.toggle('hide',i!==n)});document.querySelectorAll('.tabs button').forEach(function(b,i){b.classList.toggle('on',i===n)});if(n===1)start();scrollTo(0,0)}
+$('lib').innerHTML=W.slice(1).map(function(w){return'<div class="card wv"><div class="scr"><span class="lab">EtCO₂ mmHg</span><span class="num">'+w.v+'</span><canvas data-w="'+w.id+'" width="800" height="110"></canvas></div><h3>'+w.name+'</h3><p>'+w.d+'</p><div class="act"><b>Co robisz:</b> '+w.a+'</div></div>'}).join('');
+document.querySelectorAll('canvas[data-w]').forEach(function(c){draw(c,c.dataset.w,false)});
+var qs,qi,sc;
+function start(){qs=W.map(function(w){return w}).sort(function(){return Math.random()-.5});qi=0;sc=0;show()}
+function show(){var g=$('game');
+ if(qi>=qs.length||(qi>=FREE_Q&&!isPro())){g.innerHTML='<h2>Wynik: '+sc+' / '+qi+'</h2>'+(qi<qs.length?'<p>Kolejne krzywe w wersji Pro.</p><button class="btn" onclick="RM.go()">Zobacz Pro</button> ':'')+'<button class="btn" onclick="start()">Jeszcze raz</button>';return}
+ var w=qs[qi],opts=[w].concat(W.filter(function(o){return o!==w}).sort(function(){return Math.random()-.5}).slice(0,3)).sort(function(){return Math.random()-.5});
+ g.innerHTML='<p class="note">Krzywa '+(qi+1)+' / '+qs.length+'</p><div class="scr"><span class="lab">EtCO₂ mmHg</span><span class="num">'+w.v+'</span><canvas id="gc" width="800" height="110"></canvas></div><div class="q">Co pokazuje kapnograf?</div>'+opts.map(function(o){return'<button class="opt" data-id="'+o.id+'" onclick="ans(this)">'+o.name+'</button>'}).join('')+'<div id="gx"></div>';
+ draw($('gc'),w.id,false)}
+function ans(b){var w=qs[qi],ok=b.dataset.id===w.id;if(ok)sc++;document.querySelectorAll('#game .opt').forEach(function(o){o.disabled=true;if(o.dataset.id===w.id)o.classList.add('ok');else if(o===b)o.classList.add('bad')});
+ $('gx').innerHTML='<div class="ex"><b>'+(ok?'✅ Dobrze. ':'❌ To: '+w.name+'. ')+'</b>'+w.d+'<br><b>Co robisz:</b> '+w.a+'</div><button class="btn" onclick="qi++;show()">Dalej →</button>'}
+if(!/ratownikmedyczny\.online$/.test(location.hostname))$('prev').classList.remove('hide');
+</script>
+<script src="pro.js?v=20261217x"></script>
+</body>
+</html>

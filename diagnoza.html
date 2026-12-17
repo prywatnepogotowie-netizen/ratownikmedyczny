@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnoza w 5 wskazówkach – gra dla ratownika medycznego | ratownikmedyczny.online</title>
+<meta name="description" content="Przypadki kliniczne jako gra: dostajesz wskazówki jedna po drugiej. Im szybciej postawisz rozpoznanie, tym więcej punktów. Zawał, zatorowość, odma, sepsa, zatrucie CO i inne.">
+<style>
+:root{--navy:#0b1f3a;--red:#e63946;--ink:#14213d;--mute:#5b6b82;--bg:#f4f7fb;--line:#dfe6ef;--ok:#2b9348;--bad:#d62828}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+body>nav{background:var(--navy);color:#fff}body>nav .w{display:flex;align-items:center;height:56px}body>nav a{color:#fff;text-decoration:none;font-weight:700}
+.w{max-width:820px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(26px,4vw,36px);margin:26px 0 6px}h2{font-size:22px;margin:4px 0 10px}.lead{color:var(--mute);margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-weight:800}
+.pts{font-size:15px;font-weight:900;color:#fff;background:var(--red);border-radius:999px;padding:5px 13px}
+.clue{display:flex;gap:12px;align-items:flex-start;background:#eef4fb;border-radius:12px;padding:10px 14px;margin:8px 0;animation:in .35s}
+.clue b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--c)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.opt{font:inherit;font-size:15px;font-weight:700;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;color:inherit;text-align:left}
+.opt.ok{border-color:var(--ok);background:#e9f7ee}.opt.bad{border-color:var(--bad);background:#fdecec}.opt:disabled{cursor:default}
+.ex{border-radius:12px;padding:12px 14px;margin:12px 0;background:#fff8e6;border:1px solid #f0d58a}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;margin-top:10px}.btn.sec{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.score{font-size:48px;font-weight:900;margin:0}
+.note{font-size:13px;color:var(--mute)}.hide{display:none}
+.prev{background:#fff4d6;border:1px solid #f0d58a;border-radius:10px;padding:8px 12px;font-size:14px;margin:12px 0}
+@media(max-width:480px){.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="w"><a href="/">🚑 ratownikmedyczny.online</a></div></nav>
+<main class="w">
+<div id="prev" class="prev hide">👀 Podgląd – strona jeszcze nie jest opublikowana.</div>
+<h1>🕵️ Diagnoza w 5 wskazówkach</h1>
+<p class="lead">Dostajesz wskazówki jedna po drugiej. Odpowiesz po 1. – 5 punktów, po 5. – 1 punkt. Zła odpowiedź = 0 i odkrywasz resztę. Zgadujesz czy czekasz?</p>
+<div class="card" id="g"></div>
+<p class="note">Materiał edukacyjny. Przypadki uproszczone – w praktyce rozpoznanie zawsze potwierdzasz badaniem.</p>
+</main>
+<script>
+var FREE=5;
+var K=[
+{d:'Zatorowość płucna',c:['Kobieta 34 lata, nagła duszność','Tydzień temu długi lot z Azji, bierze antykoncepcję hormonalną','Kłujący ból w klatce przy wdechu','HR 118, SpO₂ 89%, osłuchowo płuca czyste','Prawa łydka obrzęknięta i bolesna'],
+ o:['Zatorowość płucna','Napad astmy','Odma samoistna','Atak paniki'],e:'Duszność + tachykardia + spadek SpO₂ przy czystych płucach + czynniki ryzyka (lot, hormony) + objawy zakrzepicy = zatorowość płucna. Uwaga: w ataku paniki SpO₂ jest prawidłowa.'},
+{d:'Odma prężna',c:['Mężczyzna 25 lat po upadku z motocykla na lewy bok','Narastająca duszność','Po lewej brak szmeru oddechowego, nadmiernie jawny odgłos opukowy','Poszerzone żyły szyjne','RR 75/40, HR 140, SpO₂ 82%'],
+ o:['Odma prężna','Tamponada serca','Stłuczenie płuca','Krwiak opłucnej'],e:'Brak szmeru + nadmiernie jawny odgłos opukowy + poszerzone żyły szyjne + wstrząs = odma prężna. Odbarczenie igłowe. W krwiaku opłucnej odgłos opukowy jest stłumiony.'},
+{d:'Zatrucie tlenkiem węgla',c:['Zimowy wieczór, cała rodzina skarży się na ból głowy','Babcia wymiotuje, dziecko senne','W łazience piecyk gazowy','Pies też jest osowiały','Pulsoksymetr pokazuje SpO₂ 99%'],
+ o:['Zatrucie tlenkiem węgla','Grypa żołądkowa','Zatrucie pokarmowe','Migrena'],e:'Kilka osób z tymi samymi objawami w jednym pomieszczeniu (nawet zwierzęta) + źródło spalania = CO. Zwykły pulsoksymetr nie odróżnia karboksyhemoglobiny i pokazuje fałszywie dobrą SpO₂. Ewakuacja, tlen 100%.'},
+{d:'Ostry zespół wieńcowy u kobiety z cukrzycą',c:['Kobieta 72 lata, cukrzyca od 20 lat','Od rana „słabo jej”, nudności','Ból w nadbrzuszu, bez bólu w klatce','Spocona, HR 52','EKG: uniesienia ST w II, III, aVF'],
+ o:['Ostry zespół wieńcowy u kobiety z cukrzycą','Zapalenie trzustki','Zatrucie pokarmowe','Hipoglikemia'],e:'U kobiet, starszych i diabetyków zawał często daje nietypowe objawy (osłabienie, nudności, ból brzucha). Bradykardia + ST w II, III, aVF = zawał ściany dolnej. EKG 12-odprowadzeniowe u każdego z „dziwnym złym samopoczuciem”.'},
+{d:'Sepsa',c:['Mężczyzna 80 lat z domu opieki','Od dwóch dni splątany','Temperatura 38,9°C','Oddech 26/min, RR 85/50','Cewnik w pęcherzu, mocz mętny'],
+ o:['Sepsa','Udar','Odwodnienie','Hipoglikemia'],e:'Splątanie + oddech ≥ 22 + skurczowe ≤ 100 (qSOFA 3/3) + źródło zakażenia (cewnik) = sepsa. Płyny, tlen, szybki transport, powiadomienie szpitala.'},
+{d:'Kwasica ketonowa',c:['Chłopak 16 lat, od 2 dni wymiotuje','Bardzo dużo pije i oddaje dużo moczu','Głęboki, szybki oddech','Z ust zapach jak zmywacz do paznokci','Glikemia: HI (> 500 mg/dl)'],
+ o:['Kwasica ketonowa','Grypa żołądkowa','Zapalenie wyrostka','Zatrucie alkoholem'],e:'Wielomocz, pragnienie, oddech Kussmaula, zapach acetonu i bardzo wysoka glikemia = cukrzycowa kwasica ketonowa (często pierwsze ujawnienie cukrzycy typu 1).'},
+{d:'Tamponada serca',c:['Mężczyzna 30 lat, rana kłuta w okolicy mostka','Niepokój, duszność','RR 80/60 i spada','Poszerzone żyły szyjne','Tony serca ciche, szmer oddechowy prawidłowy po obu stronach'],
+ o:['Tamponada serca','Odma prężna','Wstrząs krwotoczny','Zawał serca'],e:'Triada Becka: niskie ciśnienie, poszerzone żyły szyjne, ciche tony serca. Szmer oddechowy obecny obustronnie – to odróżnia od odmy prężnej.'},
+{d:'Przedawkowanie opioidów',c:['Mężczyzna 24 lata znaleziony w toalecie na stacji benzynowej','Nieprzytomny, chrapie','Oddech 5/min, SpO₂ 78%','Źrenice szpilkowate','Na przedramieniu ślady wkłuć'],
+ o:['Przedawkowanie opioidów','Udar krwotoczny','Hipoglikemia','Zatrucie alkoholem'],e:'Triada: śpiączka + depresja oddechowa + szpilkowate źrenice. Najpierw wentylacja workiem, potem nalokson (miareczkuj, aż oddech będzie wystarczający).'},
+{d:'Hipotermia',c:['Mężczyzna 60 lat znaleziony rano na przystanku','Noc była mroźna','Splątany, mówi niewyraźnie, nie drży','HR 44, skóra zimna','Termometr głęboki: 29°C'],
+ o:['Hipotermia','Upojenie alkoholowe','Udar','Hipoglikemia'],e:'Brak dreszczy, splątanie i bradykardia przy temp. < 32°C = umiarkowana/ciężka hipotermia. Ostrożnie z ruchem (ryzyko VF), izoluj od zimna, szpital z możliwością ogrzewania pozaustrojowego wg stanu.'},
+{d:'Ciąża pozamaciczna pęknięta',c:['Kobieta 27 lat, nagły ból w podbrzuszu','Zasłabła w toalecie','Ostatnia miesiączka 7 tygodni temu','Ból promieniuje do barku','RR 85/50, HR 128, blada'],
+ o:['Ciąża pozamaciczna pęknięta','Zapalenie wyrostka','Kolka nerkowa','Skręt jajnika'],e:'Kobieta w wieku rozrodczym + brak miesiączki + ból brzucha + wstrząs = pęknięta ciąża pozamaciczna, dopóki nie udowodnisz inaczej. Ból barku – krew podrażnia przeponę.'},
+{d:'Udar',c:['Kobieta 66 lat, mąż mówi, że „dziwnie mówi”','Objawy zaczęły się 40 minut temu','Opadnięty kącik ust po prawej','Prawa ręka opada po uniesieniu','Glikemia 132 mg/dl'],
+ o:['Udar','Hipoglikemia','Porażenie Bella','Migrena z aurą'],e:'Nagłe objawy ogniskowe (twarz, ręka, mowa) z prawidłową glikemią = udar. Godzina zachorowania i szybki transport do ośrodka udarowego. Porażenie Bella nie daje niedowładu ręki.'},
+{d:'Anafilaksja',c:['Mężczyzna 40 lat na weselu','Zjadł deser z orzechami','Swędząca wysypka, obrzęk ust','Chrypka, świst','RR 82/50'],
+ o:['Anafilaksja','Napad astmy','Atak paniki','Zadławienie'],e:'Nagłe objawy skórne + problem z oddychaniem/krążeniem po kontakcie z alergenem = anafilaksja. Adrenalina 0,5 mg i.m. w udo.'}
+];
+var ord,i,score,shown,done;
+var COL=['#2b9348','#55a630','#e9a400','#f4842a','#e63946'];
+function $(x){return document.getElementById(x)}
+function isPro(){return !window.RM||RM.isPro()}
+function start(){ord=K.slice().sort(function(){return Math.random()-.5});i=0;score=0;show()}
+function show(){
+ if(i>=ord.length||(i>=FREE&&!isPro())){$('g').innerHTML='<p class="note">Wynik</p><p class="score">'+score+' pkt</p><p>z '+i*5+' możliwych</p>'+(i<ord.length?'<p>Kolejne przypadki w wersji Pro.</p><button class="btn" onclick="RM.go()">Zobacz Pro</button> ':'')+'<button class="btn" onclick="start()">Jeszcze raz</button>';return}
+ shown=1;done=false;var k=ord[i],o=k.o.slice().sort(function(){return Math.random()-.5});
+ $('g').innerHTML='<div class="bar"><span class="pill">Przypadek '+(i+1)+' / '+ord.length+'</span><span class="pill">Razem: '+score+' pkt</span><span class="pts" id="pv">za 5 pkt</span></div><div id="cl"></div><div class="opts">'+o.map(function(x){return'<button class="opt" onclick="ans(this)">'+x+'</button>'}).join('')+'</div><button class="btn sec" id="more" onclick="more()">Kolejna wskazówka 🔎</button><div id="ex"></div>';
+ clues()}
+function clues(){var k=ord[i];$('cl').innerHTML=k.c.slice(0,shown).map(function(c,j){return'<div class="clue" style="--c:'+COL[j]+'"><b>'+(j+1)+'</b><span>'+c+'</span></div>'}).join('');$('pv').textContent=done?'':'za '+(6-shown)+' pkt';if(shown>=5&&$('more'))$('more').remove()}
+function more(){if(shown<5){shown++;clues()}}
+function ans(b){if(done)return;done=true;var k=ord[i],ok=b.textContent===k.d,p=ok?6-shown:0;score+=p;
+ document.querySelectorAll('.opt').forEach(function(x){x.disabled=true;if(x.textContent===k.d)x.classList.add('ok');else if(x===b)x.classList.add('bad')});
+ shown=5;clues();if($('more'))$('more').remove();
+ $('ex').innerHTML='<div class="ex"><b>'+(ok?'✅ +'+p+' pkt! ':'❌ 0 pkt. To: '+k.d+'. ')+'</b>'+k.e+'</div><button class="btn" onclick="i++;show()">Następny →</button>'}
+if(!/ratownikmedyczny\.online$/.test(location.hostname))$('prev').classList.remove('hide');
+start();
+</script>
+<script src="pro.js?v=20261217x"></script>
+</body>
+</html>

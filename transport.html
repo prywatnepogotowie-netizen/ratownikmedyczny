@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transport międzyszpitalny – checklista i obliczenia dla ratownika medycznego | ratownikmedyczny.online</title>
+<meta name="description" content="Transport międzyszpitalny krok po kroku: przekazanie pacjenta, checklista przed wyjazdem, zapas tlenu, pompa strzykawkowa, przepływ kroplówki. Kalkulatory i zadania do ćwiczeń.">
+<style>
+:root{--navy:#0b1f3a;--red:#e63946;--ink:#14213d;--mute:#5b6b82;--bg:#f4f7fb;--line:#dfe6ef;--ok:#2b9348;--bad:#d62828}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+body>nav{background:var(--navy);color:#fff}body>nav .w{display:flex;align-items:center;height:56px}body>nav a{color:#fff;text-decoration:none;font-weight:700}
+.w{max-width:860px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(26px,4vw,36px);margin:26px 0 6px}h2{font-size:22px;margin:4px 0 10px}.lead{color:var(--mute);margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px}
+.tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}.tabs button{font:inherit;font-weight:800;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;cursor:pointer;color:inherit}.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:6px 0;background:#fff;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ok)}
+.grp{font-weight:900;margin:14px 0 4px;color:var(--c)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.calc label{font-size:13px;font-weight:700;color:var(--mute)}.calc input,.calc select{width:100%;font:inherit;font-size:16px;padding:8px;border:2px solid var(--line);border-radius:8px}
+.res{margin-top:12px;background:#0b1f3a;color:#fff;border-radius:12px;padding:12px 14px}.res b{color:#ffd166;font-size:24px}
+.f{background:#eef4fb;border-radius:10px;padding:8px 12px;font-family:ui-monospace,Menlo,monospace;font-size:14px;margin-top:8px}
+.q{font-size:17px;font-weight:700;margin:6px 0 10px}
+.ans{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ans input{font:inherit;font-size:18px;width:130px;padding:8px;border:2px solid var(--line);border-radius:8px}
+.ex{border-radius:12px;padding:12px 14px;margin:10px 0}.ex.ok{background:#e9f7ee}.ex.bad{background:#fdecec}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer}
+.note{font-size:13px;color:var(--mute)}.hide{display:none}
+.prev{background:#fff4d6;border:1px solid #f0d58a;border-radius:10px;padding:8px 12px;font-size:14px;margin:12px 0}
+</style>
+</head>
+<body>
+<nav><div class="w"><a href="/">🚑 ratownikmedyczny.online</a></div></nav>
+<main class="w">
+<div id="prev" class="prev hide">👀 Podgląd – strona jeszcze nie jest opublikowana.</div>
+<h1>🏥 Transport międzyszpitalny</h1>
+<p class="lead">Pacjent jest „stabilny” w szpitalu – a w karetce zostajesz z nim sam na godzinę. Checklista, obliczenia i zadania, żeby niczego nie zabrakło w trasie.</p>
+<div class="tabs"><button class="on" onclick="tab(0)">✅ Checklista</button><button onclick="tab(1)">🧮 Kalkulatory</button><button onclick="tab(2)">✏️ Zadania</button></div>
+
+<section id="t0"><div class="card chk" id="cl"></div><button class="btn" onclick="document.querySelectorAll('#cl input').forEach(function(i){i.checked=false})">Wyczyść</button></section>
+
+<section id="t1" class="hide">
+ <div class="card"><h2>🫧 Zapas tlenu</h2><div class="calc">
+  <div><label>Pojemność butli (l)</label><input id="ov" type="number" value="10"></div>
+  <div><label>Ciśnienie (bar)</label><input id="op" type="number" value="150"></div>
+  <div><label>Przepływ (l/min)</label><input id="of" type="number" value="15"></div>
+  <div><label>Czas transportu (min)</label><input id="ot" type="number" value="60"></div></div>
+  <div class="res" id="or"></div><div class="f">tlen (l) = pojemność × ciśnienie · czas = tlen ÷ przepływ · bierz zapas min. ×1,5 czasu transportu<br>Respirator pneumatyczny zużywa tlen także do napędu – licz z minutową wentylacją + zużycie własne wg instrukcji.</div></div>
+ <div class="card"><h2>💉 Pompa strzykawkowa</h2><div class="calc">
+  <div><label>Lek w strzykawce (mg)</label><input id="pm" type="number" value="4"></div>
+  <div><label>Objętość strzykawki (ml)</label><input id="pv" type="number" value="50"></div>
+  <div><label>Dawka</label><input id="pd" type="number" value="0.1" step="0.01"></div>
+  <div><label>Jednostka</label><select id="pu"><option value="ugkgmin">µg/kg/min</option><option value="mgh">mg/h</option><option value="ugmin">µg/min</option></select></div>
+  <div><label>Masa ciała (kg)</label><input id="pk" type="number" value="70"></div></div>
+  <div class="res" id="pr"></div><div class="f">stężenie = mg ÷ ml · ml/h = dawka na godzinę ÷ stężenie<br>µg/kg/min → mg/h: × kg × 60 ÷ 1000</div></div>
+ <div class="card"><h2>💧 Kroplówka bez pompy</h2><div class="calc">
+  <div><label>Objętość (ml)</label><input id="kv" type="number" value="500"></div>
+  <div><label>W ciągu (min)</label><input id="kt" type="number" value="60"></div>
+  <div><label>Zestaw (kropli/ml)</label><select id="kd"><option>20</option><option>60</option><option>15</option></select></div></div>
+  <div class="res" id="kr"></div><div class="f">kropli/min = ml × krople/ml ÷ minuty · zestaw standardowy 20 kropli = 1 ml</div></div>
+</section>
+
+<section id="t2" class="hide"><div class="card" id="zq"></div></section>
+<p class="note">Materiał edukacyjny. Leki i dawki w transporcie – wyłącznie wg zlecenia lekarza i w zakresie kompetencji ratownika medycznego. Sprawdź procedury swojego podmiotu.</p>
+</main>
+<script>
+var CL=[
+['#457b9d','Przed wyjazdem – dokumenty',['Zlecenie transportu, dane pacjenta i szpitala docelowego','Potwierdzenie przyjęcia w szpitalu docelowym (kto przyjmuje, oddział, telefon)','Karta informacyjna / epikryza, wyniki, płyta z badaniem obrazowym','Zgoda pacjenta (jeśli przytomny) i informacja dla rodziny']],
+['#2a9d8f','Przekazanie od personelu',['Rozpoznanie i powód transportu','ABCDE teraz + co się zmieniało w ostatnich godzinach','Leki w pompach: nazwa, stężenie, prędkość ml/h, kiedy kończy się strzykawka','Ostatnie leki, alergie, ograniczenia (DNR, izolacja)','Dostępy: wkłucia, cewnik, drenaże, sonda – data założenia, drożność']],
+['#e9a400','Sprzęt',['Tlen: zapas min. 1,5 × czas transportu (policz!)','Monitor naładowany, kable, mankiet, EtCO₂ jeśli pacjent zaintubowany','Pompy naładowane, zapasowe strzykawki z lekiem przygotowane','Ssak sprawny, worek samorozprężalny, maska, sprzęt do udrożnienia','Respirator: test, ustawienia zapisane, alarmy włączone']],
+['#e63946','Pacjent przed odjazdem',['Pełna ocena ABCDE w karetce, nie tylko na oddziale','Wszystkie linie zabezpieczone przed przeniesieniem – policz je przed i po','Pacjent zapięty pasami, sprzęt w uchwytach (nic luzem!)','Plan na pogorszenie: co robisz, dokąd zjeżdżasz, numer do lekarza zlecającego']],
+['#6d597a','W trasie i po przyjeździe',['Parametry co 15 min (częściej u niestabilnego), dokumentacja','Przekazanie w szpitalu docelowym: tak samo dokładnie jak na początku','Podpis przyjmującego, godzina przekazania, uzupełnienie karty']]];
+function $(x){return document.getElementById(x)}
+function isPro(){return !window.RM||RM.isPro()}
+$('cl').innerHTML=CL.map(function(g){return'<div class="grp" style="--c:'+g[0]+'">'+g[1]+'</div>'+g[2].map(function(x){return'<label><input type="checkbox">'+x+'</label>'}).join('')}).join('');
+function tab(n){[0,1,2].forEach(function(i){$('t'+i).classList.toggle('hide',i!==n)});document.querySelectorAll('.tabs button').forEach(function(b,i){b.classList.toggle('on',i===n)});if(n===2)zstart();scrollTo(0,0)}
+function r1(x){return Math.round(x*10)/10}
+function pl(x){return String(x).replace('.',',')}
+function oc(){var l=+$('ov').value*+$('op').value,m=l/Math.max(+$('of').value,0.1),t=+$('ot').value,ok=m>=t*1.5;
+ $('or').innerHTML='Tlen: <b>'+Math.round(l)+' l</b> → wystarczy na <b>'+Math.floor(m)+' min</b><br>'+(ok?'✅ Zapas wystarczy (potrzeba min. '+Math.round(t*1.5)+' min).':'❌ Za mało! Potrzeba min. '+Math.round(t*1.5)+' min – weź drugą butlę albo większą.')}
+function pc(){var c=+$('pm').value/Math.max(+$('pv').value,0.1),d=+$('pd').value,u=$('pu').value,k=+$('pk').value,mgh=u==='mgh'?d:u==='ugmin'?d*60/1000:d*k*60/1000,mlh=mgh/c;
+ $('pr').innerHTML='Stężenie: <b>'+pl(r1(c*1000)/1000>=0.1?r1(c*100)/100:c.toFixed(3))+' mg/ml</b> ('+Math.round(c*1000)+' µg/ml)<br>Dawka: '+pl(r1(mgh*100)/100)+' mg/h → <b>'+pl(r1(mlh))+' ml/h</b><br>Strzykawka wystarczy na ok. <b>'+(mlh>0?pl(r1(+$('pv').value/mlh)):'–')+' h</b>'}
+function kc(){var k=+$('kv').value*+$('kd').value/Math.max(+$('kt').value,1);$('kr').innerHTML='<b>'+Math.round(k)+' kropli/min</b> (ok. '+pl(r1(k/60))+' kropli na sekundę)'}
+document.querySelectorAll('#t1 input,#t1 select').forEach(function(e){e.addEventListener('input',function(){oc();pc();kc()})});oc();pc();kc();
+var FREE=3,Z=[
+{q:'Butla 10 l, ciśnienie 200 bar. Pacjent dostaje 10 l/min. Na ile minut starczy tlenu?',a:200,u:'min',e:'10 l × 200 bar = 2000 l. 2000 ÷ 10 l/min = 200 min.'},
+{q:'Butla 2 l, ciśnienie 150 bar, przepływ 15 l/min. Na ile minut?',a:20,u:'min',e:'2 × 150 = 300 l. 300 ÷ 15 = 20 min. Mała butla przy masce z rezerwuarem starcza bardzo krótko!'},
+{q:'Transport trwa 80 min. Jaki minimalny czas zapasu tlenu planujesz (×1,5)?',a:120,u:'min',e:'80 × 1,5 = 120 min – na korki, objazdy i oczekiwanie przy przekazaniu.'},
+{q:'500 ml płynu ma wlecieć w 2 godziny, zestaw 20 kropli/ml. Ile kropli na minutę?',a:83,t:2,u:'kropli/min',e:'500 × 20 = 10 000 kropli ÷ 120 min ≈ 83 krople/min.'},
+{q:'W strzykawce 50 ml jest 4 mg noradrenaliny. Ile µg jest w 1 ml?',a:80,u:'µg/ml',e:'4 mg = 4000 µg ÷ 50 ml = 80 µg/ml.'},
+{q:'Ta sama noradrenalina (80 µg/ml) leci 6 ml/h. Ile to µg/min?',a:8,u:'µg/min',e:'6 ml/h × 80 µg = 480 µg/h ÷ 60 = 8 µg/min.'},
+{q:'Pompa: 50 ml strzykawka, prędkość 4 ml/h, w strzykawce zostało 10 ml. Za ile godzin trzeba zmienić strzykawkę?',a:2.5,u:'h',e:'10 ml ÷ 4 ml/h = 2,5 h. Zapasowa strzykawka gotowa przed wyjazdem!'},
+{q:'Lek 1 mg/kg/h, pacjent 80 kg, stężenie 10 mg/ml. Ile ml/h?',a:8,u:'ml/h',e:'1 × 80 = 80 mg/h ÷ 10 mg/ml = 8 ml/h.'}
+];
+var zo,zi,zs;
+function zstart(){zo=Z.slice().sort(function(){return Math.random()-.5});zi=0;zs=0;zshow()}
+function zshow(){if(zi>=zo.length||(zi>=FREE&&!isPro())){$('zq').innerHTML='<h2>Wynik: '+zs+' / '+zi+'</h2>'+(zi<zo.length?'<p>Kolejne zadania w wersji Pro.</p><button class="btn" onclick="RM.go()">Zobacz Pro</button> ':'')+'<button class="btn" onclick="zstart()">Jeszcze raz</button>';return}
+ var z=zo[zi];$('zq').innerHTML='<p class="note">Zadanie '+(zi+1)+' / '+zo.length+'</p><div class="q">'+z.q+'</div><div class="ans"><input id="za" inputmode="decimal" placeholder="wynik"> <b>'+z.u+'</b> <button class="btn" onclick="zchk()">Sprawdź</button></div><div id="zx"></div>'}
+function zchk(){var z=zo[zi],v=parseFloat(($('za').value||'').replace(',','.')),ok=!isNaN(v)&&Math.abs(v-z.a)<=(z.t||Math.max(0.05,Math.abs(z.a)*0.02));if(ok)zs++;
+ $('zx').innerHTML='<div class="ex '+(ok?'ok':'bad')+'"><b>'+(ok?'✅ Dobrze! ':'❌ Prawidłowo: '+pl(z.a)+' '+z.u+'. ')+'</b>'+z.e+'</div><button class="btn" onclick="zi++;zshow()">Dalej →</button>'}
+if(!/ratownikmedyczny\.online$/.test(location.hostname))$('prev').classList.remove('hide');
+</script>
+<script src="pro.js?v=20261217x"></script>
+</body>
+</html>

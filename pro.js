@@ -152,7 +152,8 @@ body.playing .rm-acc{display:none}
     // pasek „Kup Pro” dla osób bez dostępu Pro (na każdej stronie oprócz cennika)
     if (!RM.trial() && !RM.isPro() && !/cennik\.html/.test(location.pathname) && !document.body.dataset.nobar) {
       const b = document.createElement('a'); b.href = '/cennik.html'; b.className = 'rm-buybar';
-      b.innerHTML = '⭐ <b>Odblokuj wszystko z Pro</b> – egzaminy próbne, scenariusze, 51 kart leków · od 14,99 zł <span>Kup Pro →</span>';
+      var xm=Date.now()>=Date.parse('2026-12-18T00:00:00+01:00')&&Date.now()<Date.parse('2026-12-25T00:00:00+01:00');
+      b.innerHTML = xm ? '🎄 <b>Święta: −15% na Pro do 24.12</b> – kod SWIETA15 · egzaminy próbne, scenariusze, 51 kart leków <span>Kup Pro →</span>' : '⭐ <b>Odblokuj wszystko z Pro</b> – egzaminy próbne, scenariusze, 51 kart leków · od 14,99 zł <span>Kup Pro →</span>';
       document.body.prepend(b);
       const fl = document.createElement('a'); fl.href = '/cennik.html'; fl.className = 'rm-buyfab'; fl.textContent = '⭐ Kup Pro';
       document.body.appendChild(fl);

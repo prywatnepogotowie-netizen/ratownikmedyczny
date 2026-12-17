@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karta medycznych czynności ratunkowych – ćwiczenie dla ratownika medycznego | ratownikmedyczny.online</title>
+<meta name="description" content="Ćwicz wypełnianie karty MCR na prawdziwych przypadkach: GCS, rozpoznanie ICD-10, leki z dawką i drogą podania, decyzja. Strona od razu pokazuje błędy.">
+<style>
+:root{--navy:#0b1f3a;--red:#e63946;--ink:#14213d;--mute:#5b6b82;--bg:#f4f7fb;--line:#dfe6ef;--ok:#2b9348;--bad:#d62828}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+body>nav{background:var(--navy);color:#fff}body>nav .w{display:flex;align-items:center;height:56px}body>nav a{color:#fff;text-decoration:none;font-weight:700}
+.w{max-width:820px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(26px,4vw,36px);margin:26px 0 6px}.lead{color:var(--mute);margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 14px}
+.cs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.cs button{font:inherit;font-weight:800;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;cursor:pointer;color:inherit}.cs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.story{background:#eef4fb;border-left:5px solid #457b9d;border-radius:10px;padding:12px 16px;font-size:16px}
+.form{background:#fffdf6;border:2px solid #e6dcc0;border-radius:14px;padding:0;overflow:hidden}
+.form h3{margin:0;background:#e6dcc0;padding:8px 14px;font-size:14px;letter-spacing:.5px;text-transform:uppercase}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:12px 14px;border-bottom:1px dashed #e6dcc0}
+.f label{display:block;font-size:13px;font-weight:700;color:var(--mute)}
+.f select,.f input{width:100%;font:inherit;padding:8px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.f.ok select,.f.ok input{border-color:var(--ok);background:#e9f7ee}.f.bad select,.f.bad input{border-color:var(--bad);background:#fdecec}
+.f .why{font-size:13px;margin-top:4px;display:none}.f.bad .why,.f.ok .why{display:block}.f.bad .why{color:var(--bad)}.f.ok .why{color:var(--ok)}
+.gcs{font-size:22px;font-weight:900;padding:6px 0 0}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;margin-top:14px}
+.res{font-size:18px;font-weight:800;margin-top:12px}
+.note{font-size:13px;color:var(--mute)}.hide{display:none}
+.prev{background:#fff4d6;border:1px solid #f0d58a;border-radius:10px;padding:8px 12px;font-size:14px;margin:12px 0}
+</style>
+</head>
+<body>
+<nav><div class="w"><a href="/">🚑 ratownikmedyczny.online</a></div></nav>
+<main class="w">
+<div id="prev" class="prev hide">👀 Podgląd – strona jeszcze nie jest opublikowana.</div>
+<h1>📝 Karta MCR – ćwiczenie</h1>
+<p class="lead">Przeczytaj przypadek i wypełnij najważniejsze pola karty medycznych czynności ratunkowych. Kliknij „Sprawdź” – zobaczysz, co jest źle i dlaczego.</p>
+<div class="cs" id="cs"></div>
+<div class="card"><div class="story" id="story"></div></div>
+<div class="form" id="form"></div>
+<button class="btn" onclick="check()">Sprawdź kartę</button>
+<div class="res" id="res"></div>
+<p class="note" style="margin-top:20px">Materiał edukacyjny. Wzór i zasady wypełniania karty wg rozporządzenia MZ i procedur Twojego podmiotu. Kody ICD-10 – przykładowe dla rozpoznania w ZRM.</p>
+</main>
+<script>
+var FREE=1;
+var E=['','1 – nie otwiera','2 – na ból','3 – na głos','4 – spontanicznie'],V=['','1 – brak','2 – niezrozumiałe dźwięki','3 – niewłaściwe słowa','4 – splątany','5 – zorientowany'],M=['','1 – brak','2 – wyprost','3 – zgięcie patologiczne','4 – ucieczka od bólu','5 – lokalizuje ból','6 – spełnia polecenia'];
+var C=[
+{name:'Ból w klatce',story:'Godz. 9:12. Mężczyzna 58 lat, ból zamostkowy od 40 min, NRS 7/10. Przytomny, zorientowany, otwiera oczy spontanicznie, spełnia polecenia. RR 132/84, HR 88, SpO₂ 96%. EKG: uniesienia ST w II, III, aVF. Podano: ASA 300 mg do rozgryzienia (9:20), heparyna 5000 j.m. i.v. (9:22) po konsultacji z pracownią hemodynamiki. Transport do pracowni hemodynamiki.',
+ g:[4,5,6],
+ f:[
+ {k:'nrs',l:'Ból (NRS)',o:['','0','3','5','7','10'],a:'7',w:'Pacjent ocenił ból na 7/10 – wpisujesz to, co mówi pacjent.'},
+ {k:'icd',l:'Rozpoznanie ICD-10',o:['','I20.0 Niestabilna dławica','I21.1 Ostry zawał ściany dolnej','I21.0 Ostry zawał ściany przedniej','R07.4 Ból w klatce, nieokreślony'],a:'I21.1 Ostry zawał ściany dolnej',w:'Uniesienia ST w II, III, aVF = ściana dolna → I21.1.'},
+ {k:'l1',l:'Lek 1 – dawka i droga',o:['','ASA 300 mg p.o.','ASA 300 mg i.v.','ASA 75 mg p.o.'],a:'ASA 300 mg p.o.',w:'Kwas acetylosalicylowy 300 mg doustnie, do rozgryzienia. Zawsze: nazwa, dawka, droga, godzina.'},
+ {k:'t1',l:'Godzina leku 1',o:['','9:12','9:20','9:22'],a:'9:20',w:'Godzina podania leku, nie przyjęcia wezwania.'},
+ {k:'l2',l:'Lek 2 – dawka i droga',o:['','Heparyna 5000 j.m. i.v.','Heparyna 5000 j.m. s.c.','Heparyna 500 j.m. i.v.'],a:'Heparyna 5000 j.m. i.v.',w:'Heparyna niefrakcjonowana dożylnie, jednostki międzynarodowe (j.m.).'},
+ {k:'dec',l:'Decyzja',o:['','Przekazanie do SOR','Przekazanie do pracowni hemodynamiki','Pozostawienie na miejscu'],a:'Przekazanie do pracowni hemodynamiki',w:'STEMI – bezpośrednio do pracowni hemodynamiki, z pominięciem SOR.'}
+ ]},
+{name:'Upadek ze schodów',story:'Godz. 18:40. Kobieta 76 lat spadła ze schodów, uderzyła głową. Oczy otwiera tylko na ból, mówi pojedyncze niewłaściwe słowa, na ból lokalizuje bodziec ręką. Krwiak potyliczny, źrenice równe. RR 168/90, HR 64, SpO₂ 95%, glikemia 118. Unieruchomienie, tlen. Przyjmuje leki przeciwkrzepliwe. Transport do centrum urazowego.',
+ g:[2,3,5],
+ f:[
+ {k:'icd',l:'Rozpoznanie ICD-10',o:['','S06.9 Uraz śródczaszkowy, nieokreślony','S00.0 Powierzchowny uraz owłosionej skóry głowy','I64 Udar','R55 Omdlenie'],a:'S06.9 Uraz śródczaszkowy, nieokreślony',w:'GCS 10 po urazie głowy = podejrzenie urazu śródczaszkowego; bez TK nie wiesz jakiego → S06.9.'},
+ {k:'wyw',l:'Ważne w wywiadzie',o:['','Leki przeciwkrzepliwe','Alergia na pyłki','Szczepienia'],a:'Leki przeciwkrzepliwe',w:'Leki przeciwkrzepliwe + uraz głowy = duże ryzyko krwawienia. Musi być w karcie i przy przekazaniu.'},
+ {k:'dec',l:'Decyzja',o:['','Przekazanie do centrum urazowego / SOR z neurochirurgią','Pozostawienie pod opieką rodziny','Przekazanie do POZ'],a:'Przekazanie do centrum urazowego / SOR z neurochirurgią',w:'Spadek GCS po urazie głowy u pacjentki na lekach przeciwkrzepliwych – pilna diagnostyka (TK).'}
+ ]},
+{name:'Hipoglikemia',story:'Godz. 22:05. Mężczyzna 34 lata, cukrzyca typu 1. Splątany, otwiera oczy na głos, odpowiada nielogicznie (splątany), spełnia polecenia. Glikemia 38 mg/dl. Podano glukozę 20% 50 ml i.v. o 22:12. Po 10 min glikemia 142, GCS 15, zjadł posiłek. Pozostawiony w domu pod opieką żony, z zaleceniami, pacjent podpisał.',
+ g:[3,4,6],
+ f:[
+ {k:'icd',l:'Rozpoznanie ICD-10',o:['','E10.6 Cukrzyca typu 1 z innymi powikłaniami (hipoglikemia)','E11.9 Cukrzyca typu 2 bez powikłań','R40.2 Śpiączka','E86 Odwodnienie'],a:'E10.6 Cukrzyca typu 1 z innymi powikłaniami (hipoglikemia)',w:'Cukrzyca typu 1 z hipoglikemią bez śpiączki – kod z grupy E10. (Sprawdź przyjęte w Twoim podmiocie kodowanie hipoglikemii.)'},
+ {k:'l1',l:'Lek – dawka i droga',o:['','Glukoza 20% 50 ml i.v.','Glukoza 40% 50 ml p.o.','Glukagon 1 mg i.v.'],a:'Glukoza 20% 50 ml i.v.',w:'Glukoza 20%, 50 ml (10 g), dożylnie, o 22:12.'},
+ {k:'gl2',l:'Glikemia kontrolna',o:['','nie mierzono','142 mg/dl','38 mg/dl'],a:'142 mg/dl',w:'Kontrolna glikemia po leczeniu musi być w karcie – to dowód skuteczności.'},
+ {k:'dec',l:'Decyzja',o:['','Pozostawienie na miejscu – z zaleceniami i podpisem pacjenta','Przekazanie do SOR','Odmowa bez podpisu'],a:'Pozostawienie na miejscu – z zaleceniami i podpisem pacjenta',w:'Spełnione warunki pozostawienia: pełna poprawa, znana przyczyna, posiłek, opieka dorosłej osoby. Udokumentuj zalecenia i podpis.'}
+ ]}
+];
+var ci=0;
+function isPro(){return !window.RM||RM.isPro()}
+function $(i){return document.getElementById(i)}
+function tabs(){$('cs').innerHTML=C.map(function(c,i){return'<button class="'+(i===ci?'on':'')+'" onclick="go('+i+')">'+(i>=FREE&&!isPro()?'🔒 ':'')+c.name+'</button>'}).join('')}
+function sel(k,o){return'<select id="'+k+'" onchange="gsum()">'+o.map(function(x){return'<option>'+x+'</option>'}).join('')+'</select>'}
+function go(i){if(i>=FREE&&!isPro()){RM.go();return}ci=i;var c=C[i];tabs();$('story').textContent=c.story;$('res').textContent='';
+ var h='<h3>Stan pacjenta – GCS</h3><div class="row">'+
+ '<div class="f" id="fE"><label>Oczy (E)</label>'+sel('E',E)+'<div class="why"></div></div>'+
+ '<div class="f" id="fV"><label>Mowa (V)</label>'+sel('V',V)+'<div class="why"></div></div>'+
+ '<div class="f" id="fM"><label>Ruch (M)</label>'+sel('M',M)+'<div class="why"></div></div>'+
+ '<div class="f"><label>Suma GCS</label><div class="gcs" id="gs">–</div></div></div><h3>Rozpoznanie, leczenie, decyzja</h3><div class="row">';
+ c.f.forEach(function(f){h+='<div class="f" id="f'+f.k+'"><label>'+f.l+'</label>'+sel(f.k,f.o)+'<div class="why"></div></div>'});
+ $('form').innerHTML=h+'</div>';scrollTo(0,0)}
+function gsum(){var s=['E','V','M'].map(function(k){return $(k).selectedIndex});$('gs').textContent=s.every(Boolean)?(s[0]+s[1]+s[2]):'–'}
+function mark(id,ok,w){var e=$(id);e.classList.remove('ok','bad');e.classList.add(ok?'ok':'bad');e.querySelector('.why').textContent=(ok?'✓ ':'✗ ')+w}
+function check(){var c=C[ci],n=0,t=0;
+ ['E','V','M'].forEach(function(k,j){t++;var ok=$(k).selectedIndex===c.g[j];if(ok)n++;mark('f'+k,ok,ok?'Dobrze.':'Prawidłowo: '+[E,V,M][j][c.g[j]])});
+ c.f.forEach(function(f){t++;var ok=$(f.k).value===f.a;if(ok)n++;mark('f'+f.k,ok,ok?f.w:'Prawidłowo: '+f.a+'. '+f.w)});
+ $('res').textContent='Wynik: '+n+' / '+t+(n===t?' – karta bez błędów 👏':' – popraw czerwone pola.')}
+if(!/ratownikmedyczny\.online$/.test(location.hostname))$('prev').classList.remove('hide');
+go(0);
+</script>
+<script src="pro.js?v=20261217x" onload="tabs()"></script>
+</body>
+</html>

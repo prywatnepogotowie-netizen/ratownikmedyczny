@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oparzenia – reguła dziewiątek i płyny, gra dla ratownika medycznego | ratownikmedyczny.online</title>
+<meta name="description" content="Zaznacz oparzone okolice na sylwetce, a strona policzy % powierzchni ciała (reguła dziewiątek, także u dziecka) i płyny wg wzoru Parkland. Przypadki do ćwiczeń.">
+<style>
+:root{--navy:#0b1f3a;--red:#e63946;--ink:#14213d;--mute:#5b6b82;--bg:#f4f7fb;--line:#dfe6ef;--ok:#2b9348;--bad:#d62828;--burn:#ff7b39}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+body>nav{background:var(--navy);color:#fff}body>nav .w{display:flex;align-items:center;height:56px}body>nav a{color:#fff;text-decoration:none;font-weight:700}
+.w{max-width:860px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(26px,4vw,36px);margin:26px 0 6px}h2{font-size:22px;margin:4px 0 10px}.lead{color:var(--mute);margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px}
+.tabs{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}.tabs button{font:inherit;font-weight:800;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;cursor:pointer;color:inherit}.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.bodies{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bodies figure{margin:0;text-align:center;font-weight:800;color:var(--mute)}
+svg .r{fill:#e7edf5;stroke:#9db4d0;stroke-width:2;cursor:pointer}svg .r:hover{fill:#ffe1cf}svg .r.on{fill:var(--burn);stroke:#c4501b}
+svg text{font:700 13px system-ui;fill:#14213d;pointer-events:none}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}.out div{border-radius:12px;padding:10px 12px;background:#0b1f3a;color:#fff}.out b{display:block;font-size:26px;color:#ffd166}
+.inp{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.inp input{font:inherit;font-size:16px;width:100px;padding:8px;border:2px solid var(--line);border-radius:8px}
+.story{background:#eef4fb;border-left:5px solid #457b9d;border-radius:10px;padding:10px 14px;margin-bottom:10px}
+.ex{border-radius:12px;padding:12px 14px;margin:10px 0}.ex.ok{background:#e9f7ee}.ex.bad{background:#fdecec}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;margin-top:10px}.btn.sec{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.tip{background:#fff8e6;border:1px solid #f0d58a;border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15px}
+.note{font-size:13px;color:var(--mute)}.hide{display:none}
+.prev{background:#fff4d6;border:1px solid #f0d58a;border-radius:10px;padding:8px 12px;font-size:14px;margin:12px 0}
+</style>
+</head>
+<body>
+<nav><div class="w"><a href="/">🚑 ratownikmedyczny.online</a></div></nav>
+<main class="w">
+<div id="prev" class="prev hide">👀 Podgląd – strona jeszcze nie jest opublikowana.</div>
+<h1>🔥 Oparzenia – ile procent?</h1>
+<p class="lead">Dotykaj okolic ciała na sylwetce – zaznaczone świecą na pomarańczowo, a strona liczy % powierzchni oparzenia i płyny. Licz tylko oparzenia II i III stopnia (I stopnia – samo zaczerwienienie – nie liczymy).</p>
+<div class="tabs"><button class="on" onclick="tab(0)">🎯 Przypadki</button><button onclick="tab(1)">🧮 Kalkulator</button></div>
+<div class="card" id="task"></div>
+<div class="card">
+ <div class="tabs" id="age"><button class="on" onclick="setAge(0)">Dorosły</button><button onclick="setAge(1)">Dziecko ok. 1 roku</button></div>
+ <div class="bodies"><figure><div id="f"></div>PRZÓD</figure><figure><div id="b"></div>TYŁ</figure></div>
+ <div class="out"><div>Oparzenie<b id="pct">0%</b></div><div>Płyny 24 h<b id="fl">–</b></div><div>Pierwsze 8 h<b id="f8">–</b></div></div>
+ <div class="inp" id="kgbox"><label>Masa ciała: <input type="number" id="kg" value="70" min="3" max="250"> kg</label></div>
+ <div id="act"></div>
+ <div class="tip"><b>Wzór Parkland:</b> 4 ml × kg × % oparzenia = płyny na 24 h (krystaloidy, np. mleczan Ringera). <b>Połowa w pierwszych 8 h od oparzenia</b>, reszta przez 16 h.<br><b>Reguła dłoni:</b> dłoń pacjenta z palcami ≈ 1% – do małych, rozproszonych oparzeń.<br>Dziecko ma dużą głowę, a krótsze nogi – dlatego inne procenty.</div>
+</div>
+<p class="note">Materiał edukacyjny. Postępowanie płynowe przed szpitalem – wg procedur Twojego podmiotu i wytycznych; wzór Parkland służy do szacowania. Chłodzenie: woda 20 minut, pilnuj wychłodzenia.</p>
+</main>
+<script>
+var FREE=2;
+var VA={a:{hf:4.5,hb:4.5,a:4.5,tf:18,tb:18,l:9,g:1},c:{hf:9,hb:9,a:4.5,tf:18,tb:18,l:7,g:0}};
+function fig(side){var s=side==='f';function r(id,x,y,w,h,rx,lab){return'<rect class="r" data-id="'+id+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'"/>'+(lab?'<text x="'+(x+w/2)+'" y="'+(y+h/2+5)+'" text-anchor="middle" data-t="'+id+'"></text>':'')}
+ return'<svg viewBox="0 0 200 360" width="100%">'+
+ '<ellipse class="r" data-id="h'+side+'" cx="100" cy="38" rx="28" ry="32"/><text x="100" y="43" text-anchor="middle" data-t="h'+side+'"></text>'+
+ r('t'+side,62,74,76,110,14,1)+
+ r((s?'aR':'aL')+side,26,78,32,118,14,1)+r((s?'aL':'aR')+side,142,78,32,118,14,1)+
+ r((s?'lR':'lL')+side,62,188,36,160,14,1)+r((s?'lL':'lR')+side,102,188,36,160,14,1)+
+ (s?'<rect class="r" data-id="g" x="88" y="182" width="24" height="22" rx="6"/><text x="100" y="198" text-anchor="middle" data-t="g"></text>':'')+'</svg>'}
+var age='a',on={},mode=0,ci=0;
+var CS=[
+{age:'a',kg:80,s:'Mężczyzna 80 kg wylał na siebie kocioł wrzątku: pęcherze na całej przedniej powierzchni tułowia i na całej prawej ręce (przód i tył).',t:['tf','aRf','aRb']},
+{age:'a',kg:70,s:'Kobieta 70 kg, pożar mieszkania: oparzenia II–III stopnia na całej lewej nodze (przód i tył) i w okolicy krocza.',t:['lLf','lLb','g']},
+{age:'c',kg:10,s:'Chłopiec ok. 1 roku, 10 kg, ściągnął kubek gorącej herbaty: pęcherze na przodzie głowy i całym przodzie tułowia.',t:['hf','tf']},
+{age:'a',kg:90,s:'Mężczyzna 90 kg, wybuch gazu w garażu: oparzone całe plecy i tył głowy.',t:['tb','hb']},
+{age:'a',kg:60,s:'Kobieta 60 kg, zapaliła się bluzka: oparzone przód tułowia, przód obu rąk.',t:['tf','aRf','aLf']},
+{age:'c',kg:9,s:'Dziewczynka ok. 1 roku, 9 kg, wpadła do wanny z gorącą wodą: oparzone obie nogi (przód i tył) i całe plecy.',t:['lLf','lLb','lRf','lRb','tb']}
+];
+function val(id){var v=VA[age];if(id==='g')return v.g;var k=id[0];if(k==='h')return id==='hf'?v.hf:v.hb;if(k==='t')return id==='tf'?v.tf:v.tb;if(k==='a')return v.a;if(k==='l')return v.l;return 0}
+function $(x){return document.getElementById(x)}
+function isPro(){return !window.RM||RM.isPro()}
+function draw(){$('f').innerHTML=fig('f');$('b').innerHTML=fig('b');
+ document.querySelectorAll('svg .r').forEach(function(e){var id=e.dataset.id;if(id==='g'&&age==='c'){e.style.display='none';return}e.classList.toggle('on',!!on[id]);e.onclick=function(){on[id]=!on[id];calc()}});calc()}
+function calc(){var p=0;for(var k in on)if(on[k])p+=val(k);
+ document.querySelectorAll('svg .r').forEach(function(e){e.classList.toggle('on',!!on[e.dataset.id])});
+ document.querySelectorAll('svg text').forEach(function(t){var v=val(t.dataset.t);t.textContent=v?String(v).replace('.',',')+'%':''});
+ $('pct').textContent=String(p).replace('.',',')+'%';var kg=+$('kg').value||0,v=Math.round(4*kg*p);
+ $('fl').textContent=p&&kg?v+' ml':'–';$('f8').textContent=p&&kg?Math.round(v/2)+' ml':'–';return p}
+function setAge(a){age=a?'c':'a';document.querySelectorAll('#age button').forEach(function(b,i){b.classList.toggle('on',i===a)});draw()}
+function tab(m){mode=m;document.querySelectorAll('.tabs:not(#age) button').forEach(function(b,i){b.classList.toggle('on',i===m)});on={};
+ if(m){$('task').innerHTML='<h2>Kalkulator</h2><p>Zaznacz oparzone okolice, wybierz dorosły / dziecko i wpisz masę ciała.</p>';$('act').innerHTML='';draw()}else{ci=0;cs()}}
+function cs(){on={};if(ci>=CS.length||(ci>=FREE&&!isPro())){$('task').innerHTML='<h2>Koniec przypadków</h2>'+(ci<CS.length?'<p>Kolejne przypadki w wersji Pro.</p><button class="btn" onclick="RM.go()">Zobacz Pro</button> ':'')+'<button class="btn sec" onclick="tab(0)">Od nowa</button>';$('act').innerHTML='';return}
+ var c=CS[ci];setAge(c.age==='c'?1:0);$('kg').value=c.kg;calc();
+ $('task').innerHTML='<p class="note">Przypadek '+(ci+1)+' / '+CS.length+'</p><div class="story">'+c.s+'</div><b>Zaznacz oparzone okolice na sylwetce poniżej i kliknij „Sprawdź”.</b>';
+ $('act').innerHTML='<button class="btn" onclick="chk()">Sprawdź</button>'}
+function chk(){var c=CS[ci],good=0;age=c.age;var exp=c.t.reduce(function(s,k){return s+val(k)},0),p=calc();
+ var same=Object.keys(on).filter(function(k){return on[k]}).sort().join()===c.t.slice().sort().join();
+ var v=Math.round(4*c.kg*exp);
+ $('act').innerHTML='<div class="ex '+(same?'ok':'bad')+'"><b>'+(same?'✅ Dobrze – ':'❌ Prawidłowo: ')+String(exp).replace('.',',')+'% powierzchni ciała.</b><br>Parkland: 4 × '+c.kg+' kg × '+String(exp).replace('.',',')+' = <b>'+v+' ml / 24 h</b>, z czego <b>'+Math.round(v/2)+' ml w pierwszych 8 h</b>.'+(c.age==='c'?'<br>U dziecka do tego płyny podtrzymujące z glukozą wg zaleceń, a oparzenie > 10% to wskazanie do leczenia płynami.':'')+'</div><button class="btn" onclick="ci++;cs()">Następny →</button>';
+ if(!same){on={};c.t.forEach(function(k){on[k]=true});calc()}}
+$('kg').addEventListener('input',calc);
+if(!/ratownikmedyczny\.online$/.test(location.hostname))$('prev').classList.remove('hide');
+tab(0);
+</script>
+<script src="pro.js?v=20261217x"></script>
+</body>
+</html>
