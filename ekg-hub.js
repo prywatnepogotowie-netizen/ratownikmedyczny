@@ -10,7 +10,7 @@ const G=[
   ['sbrad','Bradykardia zatokowa',['sbrad','sbrad2'],'ekg.html#bradu'],['sarr','Niemiarowość oddechowa (dzieci)',['p_sarr4','p_sarr10'],'ekg.html#dzieci']]},
  {g:'Nadkomorowe',c:'#e76f51',t:[
   ['af','Migotanie przedsionków',['af','af2','af3','af_slow','af_fast','af_lbbb','dx:af'],'ekg.html#af'],['afl','Trzepotanie przedsionków',['afl','afl4','dx:afl'],'ekg.html#afl'],
-  ['svt','Częstoskurcz nadkomorowy',['svt','svt2','at_svt'],'ekg.html#svt'],['pac','Pobudzenia przedwczesne nadkomorowe',['pac'],'ekg-atlas.html'],['jun','Rytm węzłowy',['jun'],'ekg-atlas.html']]},
+  ['svt','Częstoskurcz nadkomorowy',['svt','svt2','at_svt'],'ekg.html#svt'],['pac','Pobudzenia przedwczesne nadkomorowe',['pac'],'ekg-atlas.html']]},
  {g:'Komorowe',c:'#9d0208',t:[
   ['pvc','Pobudzenia komorowe, bigeminia',['pvc','bigem','trigem'],'ekg-atlas.html'],['vt','Częstoskurcz komorowy',['vt','vt2','nsvt'],'ekg.html#vt'],
   ['tdp','Torsades de pointes',['tdp'],'ekg-atlas.html'],['aivr','Rytm idiowentrykularny',['aivr','ivr'],'ekg-atlas.html']]},

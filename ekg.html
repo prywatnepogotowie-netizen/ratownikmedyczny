@@ -192,7 +192,7 @@ let i=0,ok=0;const el=document.getElementById('qz');
 function show(){if(i>=Q.length){el.innerHTML='<p class="q">Wynik: '+ok+' / '+Q.length+'</p><button class="nx" onclick="i=0;ok=0;show()">Jeszcze raz</button>';return}const q=Q[i];el.innerHTML='<p class="ex">Pytanie '+(i+1)+' z '+Q.length+'</p><p class="q">'+q[0]+'</p>'+q[1].map((a,j)=>'<button data-j="'+j+'">'+a+'</button>').join('')+'<p class="ex" id="ex"></p>';
 el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;el.querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.j===q[2])x.classList.add('ok')});if(j!==q[2])b.classList.add('bad');else ok++;document.getElementById('ex').textContent=q[3];const n=document.createElement('button');n.className='nx';n.textContent=i<Q.length-1?'Dalej →':'Zobacz wynik';n.onclick=()=>{i++;show()};el.appendChild(n)})}
 show();
-</script><script src="pro.js?v=20261217x"></script><script src="ekg-hub.js?v=2"></script><script>(function(){const el=document.getElementById('beat1');if(!el||!window.EKGL)return;const R=370,fs=125,y=EKGL.sig('nsr');
+</script><script src="pro.js?v=20261217x"></script><script src="ekg-hub.js?v=3"></script><script>(function(){const el=document.getElementById('beat1');if(!el||!window.EKGL)return;const R=370,fs=125,y=EKGL.sig('nsr');
 let tp=R+20;for(let i=R+20;i<R+70;i++)if(y[i]>y[tp])tp=i;let te=tp;const b0=y[R-40];for(let i=tp;i<R+100;i++){te=i;if(Math.abs(y[i]-b0)<.04)break}
 let pp=R-25;for(let i=R-30;i<R-8;i++)if(y[i]>y[pp])pp=i;
 el.innerHTML=EKGL.strip('nsr',{secs:1.1,from:(R-45)/fs,mm:6,hmm:22,base:.62,label:'Jedno pobudzenie – prawdziwy zapis',ov:(X,Y)=>{const t=(x,yy,s,c)=>`<text x="${x}" y="${yy}" font-size="16" font-weight="900" fill="${c}" text-anchor="middle">${s}</text>`,
