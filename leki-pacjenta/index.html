@@ -22,7 +22,11 @@ html,body{margin:0;background:var(--bg);color:var(--navy);font-family:Inter,syst
 .seg button.on{background:var(--navy);color:#fff}.seg button.on.learn{background:#7C3AED}
 .big{display:flex;align-items:center;gap:18px;border-radius:24px;padding:22px;min-height:118px;border:0;width:100%;text-align:left;cursor:pointer;font-family:inherit}
 .big b{display:block;font-size:28px;font-weight:900}.big span{display:block;font-size:17px;font-weight:600;opacity:.9;margin-top:4px}
-.b1{background:var(--blue);color:#fff}.b2{background:#fff;color:var(--navy);border:3px solid var(--navy)}.b3{background:var(--teal);color:#fff}
+.b1{background:var(--blue);color:#fff}.b2{background:#fff;color:var(--navy);border:3px solid var(--navy)}.b3{background:var(--teal);color:#fff}.b4{background:#0369A1;color:#fff}
+.fot{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}label{position:relative}
+label.btn{display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.phimg{width:100%;max-height:30vh;object-fit:contain;border-radius:18px;background:#E2E8F0}
+.prog{height:12px;border-radius:6px;background:#E2E8F0;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--blue)}
 .sum{display:flex;justify-content:space-between;align-items:center;background:#FFF1F2;border:3px solid var(--red);border-radius:20px;padding:16px 18px;cursor:pointer}
 .sum.ok{background:#F0FDF4;border-color:#16A34A}
 .sum small{display:block;font-size:15px;font-weight:800;color:#991B1B}.sum.ok small{color:#166534}.sum strong{font-size:22px;font-weight:900}
@@ -71,6 +75,7 @@ input.q{width:100%;height:70px;border-radius:18px;border:3px solid var(--navy);p
  <div class="hd" style="justify-content:space-between"><div><div style="font-size:15px;font-weight:700;color:var(--mute)">ratownikmedyczny.online</div><h1>Leki pacjenta</h1></div></div>
  <div class="seg"><button id="m-work" class="on" type="button">W pracy</button><button id="m-learn" class="learn" type="button">Nauka</button></div>
  <button class="big b1" type="button" data-go="scan"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg><div><b>Skanuj pudełko</b><span>kod kreskowy albo kwadratowy</span></div></button>
+ <label class="big b4"><span style="font-size:46px;margin:0;opacity:1" aria-hidden="true">📷</span><div><b>Zrób zdjęcie</b><span>pudełka: kod albo sama nazwa leku</span></div><input class="fot" type="file" accept="image/*" capture="environment"></label>
  <button class="big b2" type="button" data-go="search"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><div><b>Wpisz nazwę</b><span>PL · UA · UE · cyrylica i literówki</span></div></button>
  <button class="big b3" type="button" data-go="ask"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M9 10h6M9 14h4"/></svg><div><b>Zapytaj pacjenta</b><span>pytania po ukraińsku, angielsku…</span></div></button>
  <button class="alc" type="button" data-alc aria-pressed="false"><span style="font-size:32px" aria-hidden="true">🍺</span><span><b>Pacjent pił alkohol</b><span class="as">dotknij, aby włączyć ostrzeżenia</span></span><span class="sw">NIE</span></button>
@@ -90,8 +95,19 @@ input.q{width:100%;height:70px;border-radius:18px;border:3px solid var(--navy);p
  <div class="hd"><button class="back" type="button" data-go="start" aria-label="Wróć"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2.6" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button><h1>Skanuj pudełko</h1></div>
  <div class="cam"><video id="vid" playsinline muted></video><div class="frame"></div><p id="camp">Kod kreskowy albo kwadratowy</p></div>
  <div id="scanres" class="res"></div>
- <label class="btn bp" style="display:block;text-align:center;cursor:pointer">📷 Zrób zdjęcie kodu<input id="fot" type="file" accept="image/*" capture="environment" hidden onchange="scanPhoto(this.files[0]);this.value=''"></label>
+ <label class="btn bp">📷 Zrób zdjęcie pudełka<input class="fot" type="file" accept="image/*" capture="environment"></label>
+ <label class="btn bg">🖼️ Wybierz zdjęcie z telefonu<input class="fot" type="file" accept="image/*"></label>
  <button class="btn bg" type="button" data-go="search">Nie działa? Wpisz nazwę</button>
+</section>
+
+<!-- ZDJĘCIE -->
+<section class="scr" id="s-photo">
+ <div class="hd"><button class="back" type="button" data-go="start" aria-label="Wróć"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2.6" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button><h1>Zdjęcie leku</h1></div>
+ <img class="phimg" id="phimg" alt="Zrobione zdjęcie">
+ <div id="phres" class="res" aria-live="polite"></div>
+ <label class="btn bp">📷 Zrób kolejne zdjęcie<input class="fot" type="file" accept="image/*" capture="environment"></label>
+ <label class="btn bg">🖼️ Wybierz zdjęcie z telefonu<input class="fot" type="file" accept="image/*"></label>
+ <button class="btn bg" type="button" data-go="search">Wpisz nazwę ręcznie</button>
 </section>
 
 <!-- PACJENT -->
@@ -166,7 +182,7 @@ function doSearch(){if(!DB)return;const v=$('q').value;const L=find(v);
  $('res').innerHTML=v.trim().length<2?'<p class="msg">Wpisz co najmniej 2 litery nazwy z opakowania.</p>':L.length?L.map(i=>item(i,'card')).join(''):'<p class="msg">Nie znaleziono. Sprawdź pisownię albo wpisz substancję czynną z opakowania.</p>'}
 $('q').addEventListener('input',doSearch);
 /* nawigacja */
-function go(s){document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s-'+s));if(s!=='scan')stopCam();if(s==='scan')startCam();if(s==='patient')renderPat();if(s==='start')renderSum();if(s==='search')setTimeout(()=>$('q').focus(),50);if(s==='ask')renderAsk();window.scrollTo(0,0);if(s!=='card')FROM=s}
+function go(s){document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s-'+s));if(s!=='scan')stopCam();if(s==='scan')startCam();if(s==='patient')renderPat();if(s==='start')renderSum();if(s==='search')setTimeout(()=>$('q').focus(),50);if(s==='ask')renderAsk();window.scrollTo(0,0);if(s!=='card')FROM=s;if(s!=='photo'&&s!=='card')PHN++}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
  const it=e.target.closest('.it[data-i]');if(it){openCard(+it.dataset.i)}});
 $('m-work').onclick=()=>{MODE='work';$('m-work').classList.add('on');$('m-learn').classList.remove('on')};
@@ -213,36 +229,83 @@ function gtinFrom(t){t=String(t).replace(/^\][A-Za-z]\d/,'').replace(/^[\x1d\u24
  let m=t.match(/^\(?01\)?(\d{14})/)||t.match(/\/01\/(\d{14})/)||t.match(/[\x1d\u241d]01(\d{14})/)||t.match(/^(?:17\d{6}|11\d{6})01(\d{14})/);
  if(m)return m[1].replace(/^0+/,'');
  return /^\d{8,14}$/.test(t)?t.replace(/^0+/,''):null}
-function onCode(t){const g=gtinFrom(t),k=g||String(t);if(k===lastCode)return;lastCode=k;
+function onCode(t,box){box=box||$('scanres');const g=gtinFrom(t),k=g||String(t);if(k===lastCode)return;lastCode=k;
  if(navigator.vibrate)navigator.vibrate(80);
- if(!g){$('scanres').innerHTML='<p class="msg">Ten kod nie zawiera numeru leku. To pewnie link do strony producenta. Zeskanuj kod kreskowy albo drugi, kwadratowy kod z opakowania.</p>';return}
+ if(!g){box.innerHTML='<p class="msg">Ten kod nie zawiera numeru leku. To pewnie link do strony producenta. Zeskanuj kod kreskowy albo drugi, kwadratowy kod z opakowania.</p>';return}
  const i=GT&&GT.get(g);
- $('scanres').innerHTML=i!=null?item(i,'card'):`<p class="msg">Kod ${esc(g)} nie jest w bazie (lek spoza Polski?). Wpisz nazwę z opakowania.</p>`}
+ box.innerHTML=i!=null?item(i,'card'):`<p class="msg">Kod ${esc(g)} nie jest w bazie (lek spoza Polski?). Wpisz nazwę z opakowania.</p>`}
 async function loadRD(){if(RD)return RD;
  await new Promise((ok,no)=>{if(window.ZXingWASM)return ok();const x=document.createElement('script');x.src='zxing-reader.js';x.onload=ok;x.onerror=no;document.head.appendChild(x)});
  await ZXingWASM.prepareZXingModule({overrides:{locateFile:(p,d)=>p.endsWith('.wasm')?new URL('zxing_reader.wasm',location.href).href:d+p},fireImmediately:true});
  return RD=ZXingWASM}
 const cv=document.createElement('canvas');
-async function readFrom(src,w,h,frac,max){const cw=Math.round(w*frac),ch=Math.round(h*frac),k=Math.min(1,max/Math.max(cw,ch));
+async function readFrom(src,w,h,frac,max,rot){const cw=Math.round(w*frac),ch=Math.round(h*frac),k=Math.min(1,max/Math.max(cw,ch));
  cv.width=Math.round(cw*k);cv.height=Math.round(ch*k);const g=cv.getContext('2d',{willReadFrequently:true});
- g.drawImage(src,(w-cw)/2,(h-ch)/2,cw,ch,0,0,cv.width,cv.height);
+ g.save();if(rot){g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.translate(cv.width/2,cv.height/2);g.rotate(rot*Math.PI/180);g.translate(-cv.width/2,-cv.height/2)}
+ g.drawImage(src,(w-cw)/2,(h-ch)/2,cw,ch,0,0,cv.width,cv.height);g.restore();
  const r=(await RD.readBarcodes(g.getImageData(0,0,cv.width,cv.height),{formats:FMT,tryHarder:true,tryRotate:true,tryInvert:true,tryDownscale:true,maxNumberOfSymbols:4})).filter(x=>x.isValid&&x.text);
  const hit=r.find(x=>gtinFrom(x.text))||r[0];return hit?hit.text:null}
 async function startCam(){stopCam();$('scanres').innerHTML='';lastCode='';$('camp').textContent='Kod kreskowy albo kwadratowy';const my=++scanOn;
  let st;try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}},audio:false})}
- catch(e){if(my===scanOn)$('camp').textContent='Brak dostępu do aparatu – zezwól w ustawieniach albo zrób zdjęcie kodu';return}
+ catch(e){if(my===scanOn){$('camp').textContent='Aparat na żywo nie działa';$('scanres').innerHTML=`<p class="msg">Zrób zdjęcie niebieskim przyciskiem poniżej. Aparat na żywo wymaga zgody w Safari.<br><small>Kod błędu: ${esc(e&&e.name||'brak aparatu')}</small></p>`}return}
  if(my!==scanOn){st.getTracks().forEach(t=>t.stop());return}
  stream=st;
  try{const v=$('vid');v.srcObject=st;await v.play();
   try{const tr=st.getVideoTracks()[0],c=tr.getCapabilities?tr.getCapabilities():{},a={};if(c.zoom&&c.zoom.max>=2)a.zoom=2;if(c.focusMode&&c.focusMode.includes('continuous'))a.focusMode='continuous';if(Object.keys(a).length)await tr.applyConstraints({advanced:[a]})}catch(e){}
-  await loadRD();let n=0;
-  while(my===scanOn){if(v.videoWidth){try{const t=await readFrom(v,v.videoWidth,v.videoHeight,n++%2?1:.55,1600);if(t&&my===scanOn)onCode(t)}catch(e){}}await new Promise(r=>setTimeout(r,120))}}
+  await loadRD();let n=0;setTimeout(()=>{if(my===scanOn&&!lastCode)$('scanres').innerHTML='<p class="msg">Nie łapie kodu? Zrób zdjęcie niebieskim przyciskiem poniżej.</p>'},7000);
+  while(my===scanOn){if(v.videoWidth){try{const t=await readFrom(v,v.videoWidth,v.videoHeight,n%2?1:.55,1600,n++%4>1?45:0);if(t&&my===scanOn)onCode(t)}catch(e){}}await new Promise(r=>setTimeout(r,120))}}
  catch(e){if(my===scanOn)$('camp').textContent='Skaner się nie uruchomił – zrób zdjęcie kodu albo wpisz nazwę'}}
-async function scanPhoto(f){if(!f)return;const box=$('scanres');box.innerHTML='<p class="msg">Czytam kod ze zdjęcia…</p>';lastCode='';
- try{await loadRD();const u=URL.createObjectURL(f),im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u});
-  let t=null;for(const [fr,mx] of [[1,2400],[.6,2000],[.35,1800],[1,1200]]){t=await readFrom(im,im.naturalWidth,im.naturalHeight,fr,mx);if(t)break}
-  URL.revokeObjectURL(u);if(t)onCode(t);else box.innerHTML='<p class="msg">Nie widzę kodu na zdjęciu. Zrób je z odległości ok. 15 cm, w dobrym świetle, tak żeby kod był ostry.</p>'}
- catch(e){box.innerHTML='<p class="msg">Nie udało się odczytać zdjęcia. Wpisz nazwę leku.</p>'}}
+/* zdjęcie: najpierw kod, potem nazwa leku z pudełka (rozpoznawanie tekstu w telefonie, zdjęcie nigdzie nie jest wysyłane) */
+let OW=null,PHN=0,PHU='';
+const phMsg=(t,p)=>{$('phres').innerHTML=`<p class="msg">${esc(t)}</p>`+(p!=null?`<div class="prog"><i style="width:${Math.round(p*100)}%"></i></div>`:'')};
+async function loadOCR(){if(OW)return OW;
+ await new Promise((ok,no)=>{if(window.Tesseract)return ok();const x=document.createElement('script');x.src='ocr/tesseract.min.js';x.onload=ok;x.onerror=no;document.head.appendChild(x)});
+ const base=new URL('ocr/',location.href).href.split('?')[0].split('#')[0];
+ const w=await Tesseract.createWorker('eng',1,{workerPath:base+'worker.min.js',corePath:base.replace(/\/$/,''),langPath:base.replace(/\/$/,''),gzip:true,workerBlobURL:false,logger:m=>{if(m.status==='recognizing text')phProg&&phProg(m.progress)}});
+ await w.setParameters({tessedit_pageseg_mode:'11'});return OW=w}
+let phProg=null;
+function drawPhoto(im,max,rot,mode,fr){const w=im.naturalWidth,H=im.naturalHeight,k=Math.min(1.5,max/Math.max(w,H)/(fr||1)),dw=Math.round(w*k),dh=Math.round(H*k),c=document.createElement('canvas');
+ const q=Math.abs(Math.round(rot/90))%2,f=fr||1;c.width=Math.round((q?dh:dw)*f);c.height=Math.round((q?dw:dh)*f);const g=c.getContext('2d',{willReadFrequently:true});g.translate(c.width/2,c.height/2);g.rotate(rot*Math.PI/180);g.drawImage(im,-dw/2,-dh/2,dw,dh);
+ if(mode){const d=g.getImageData(0,0,c.width,c.height),p=d.data;let lo=255,hi=0;for(let i=0;i<p.length;i+=4){const y=mode==='min'?Math.min(p[i],p[i+1],p[i+2]):255-Math.min(p[i],p[i+1],p[i+2]);p[i]=p[i+1]=p[i+2]=y;if(y<lo)lo=y;if(y>hi)hi=y}
+  const s=255/Math.max(1,hi-lo);for(let i=0;i<p.length;i+=4)p[i]=p[i+1]=p[i+2]=(p[i]-lo)*s;g.setTransform(1,0,0,1,0,0);g.putImageData(d,0,0)}
+ return c}
+/* słowa z pudełka → leki z bazy */
+const STOP=new Set('tabletki tabletka tabletek tabletta powlekane powlekana kapsulki kapsulka kapsulek twarde doustnie doustne doustny podanie podania stosowanie stosowania substancja czynna lek leku leki zawiera ulotka ulotke nalezy przed dzieci krople syrop masc krem roztwor wstrzykiwan ampulki ampulka ampulek saszetki dojelitowe dojelitowa uwalnianiu przedluzonym zmodyfikowanym bayer teva sandoz polpharma krka pfizer sanofi adamed zentiva novartis servier merck tablets tablet capsules film coated oral use each contains'.split(' '));
+let FW=null,SW=null;
+function buildFW(){if(FW)return;FW=new Map();SW=new Map();const add=(M,w,i)=>{if(w&&w.length>=4&&!STOP.has(w)&&!/^\d/.test(w)){let a=M.get(w);if(!a)M.set(w,a=[]);if(a.length<400)a.push(i)}};
+ const ord=[...DB.keys()].sort((a,b)=>(DB[a][4]==='PL'?0:1)-(DB[b][4]==='PL'?0:1));
+ for(const i of ord){add(FW,IDX[i].split(' ')[0],i);nrm(DB[i][1]).split(' ').forEach(s=>{if(s.length>=7)add(SW,s.replace(/(um|as|a|e|i)$/,''),i)})}}
+/* wynik leku = nazwa handlowa + substancja + moc; pewny jest dopiero lek potwierdzony dwoma słowami albo długą, dokładną nazwą */
+function matchWords(words){buildFW();if(!words.length)return[];const mx=Math.max(...words.map(w=>w.h)),txt=nrm(words.map(w=>w.t).join(' ')),nums=new Set((txt.match(/\d+/g)||[])),nm=new Map(),sb=new Map();
+ const put=(M,L,s)=>L.forEach(i=>{if(!(M.get(i)>=s))M.set(i,s)});
+ for(const w of words){for(const n of nrm(w.t).split(' ')){if(n.length<4||STOP.has(n)||/^\d+$/.test(n))continue;const big=.4*Math.min(1,w.h/mx);
+   if(FW.has(n))put(nm,FW.get(n),big+(n.length>=6?1:.6));
+   else if(n.length>=6){for(const [k,L] of FW){if(Math.abs(k.length-n.length)<=1&&k.length>=6&&(k[0]===n[0]||k[1]===n[1])){const d=lev(k,n);if(d<=(n.length>=9?2:1))put(nm,L,big+.75-.15*d)}}}
+   if(n.length>=7){const s=n.replace(/(um|as|a|e|i)$/,'');if(SW.has(s))put(sb,SW.get(s),.6);else if(s.length>=8)for(const [k,L] of SW)if(Math.abs(k.length-s.length)<=1&&k[0]===s[0]&&lev(k,s)<=1)put(sb,L,.5)}}}
+ const sc=[];for(const i of new Set([...nm.keys(),...sb.keys()])){const r=DB[i],a=nm.get(i)||0,c=sb.get(i)||0;let v=a+c+(r[4]==='PL'?.1:0);const st=(String(r[0]+' '+r[3]).match(/\d+/g)||[]);if(st.length)v+=st.every(n=>nums.has(n))?.2:-.05;
+  const rest=IDX[i].split(' ').slice(1).filter(w=>w.length>=4);if(rest.length)v+=.12*(rest.filter(w=>txt.includes(w)).length/rest.length*2-1);sc.push([i,v,a>0&&c>0?2:a>=1?1:0])}
+ sc.sort((x,y)=>y[1]-x[1]);if(!sc.length||(sc[0][2]===0))return[];
+ const seen=new Set(),out=[];for(const x of sc){if(x[2]===0||x[1]<sc[0][1]-.6)continue;const k=nrm(DB[x[0]][0]+' '+DB[x[0]][3]);if(seen.has(k))continue;seen.add(k);out.push(x);if(out.length>=6)break}
+ return out}
+async function scanPhoto(f){if(!f)return;const my=++PHN,box=$('phres');lastCode='';go('photo');
+ if(PHU)URL.revokeObjectURL(PHU);PHU=URL.createObjectURL(f);$('phimg').src=PHU;phMsg('Szukam kodu na zdjęciu…',.05);
+ const im=new Image();
+ try{await new Promise((ok,no)=>{im.onload=ok;im.onerror=()=>no(Error('zdjęcie'));im.src=PHU})}catch(e){if(my===PHN)phMsg('Nie udało się otworzyć zdjęcia. Zrób je jeszcze raz.');return}
+ let odd=null;
+ try{await loadRD();for(const [fr,mx,ro] of [[1,2400],[.6,2400],[.35,1800],[1,1200],[.8,2400,45],[.5,1800,45]]){const t=await readFrom(im,im.naturalWidth,im.naturalHeight,fr,mx,ro);if(my!==PHN)return;if(t){const g=gtinFrom(t);if(g&&GT&&GT.has(g)){onCode(t,box);return}odd=t;break}}}catch(e){}
+ if(!DB){phMsg('Baza leków jeszcze się ładuje. Poczekaj chwilę i zrób zdjęcie ponownie.');return}
+ try{phMsg('Czytam nazwę z pudełka…',.15);const w=await loadOCR();if(my!==PHN)return;let best=[];
+  /* obrót, tryb kolorów, wycinek środka */
+  const P=[[0,'',1],[0,'min',.6],[0,'inv',.6],[8,'min',.6],[-8,'min',.6],[8,'inv',.6],[-8,'inv',.6],[90,'min',.7],[270,'min',.7],[180,'min',.7]],all=[];
+  for(let n=0;n<P.length;n++){phProg=p=>{if(my===PHN)phMsg('Czytam nazwę z pudełka…',.1+.9*(n+p)/P.length)};
+   const r=await w.recognize(drawPhoto(im,1800,P[n][0],P[n][1],P[n][2]));if(my!==PHN)return;
+   for(const x of r.data.words||[])if(x.confidence>=60)all.push({t:x.text,h:Math.min(x.bbox.y1-x.bbox.y0,x.bbox.x1-x.bbox.x0)});
+   window.OCRDBG=all;best=matchWords(all);if(best.length&&best[0][2]===2)break}
+  phProg=null;
+  if(best.length)box.innerHTML='<div class="box bx-for"><small>SPRAWDŹ Z PUDEŁKIEM</small><div>Aplikacja przeczytała nazwę ze zdjęcia i może się pomylić. Dotknij leku, który ma tę samą nazwę i moc co na pudełku.</div></div>'+best.map(x=>item(x[0],'card')).join('');
+  else phMsg((odd&&gtinFrom(odd)?'Kod '+gtinFrom(odd)+' nie jest w bazie i nie udało się odczytać nazwy. ':'Nie udało się odczytać leku. ')+'Zrób zdjęcie z bliska, przodem pudełka, w dobrym świetle. Możesz też wpisać nazwę.')}
+ catch(e){phProg=null;if(my===PHN)phMsg('Czytanie nazwy nie działa ('+(e&&(e.message||e.name)||e)+'). Wpisz nazwę ręcznie.')}}
+document.querySelectorAll('.fot').forEach(x=>{x.addEventListener('click',()=>stopCam());x.addEventListener('change',()=>{const f=x.files[0];if(f)scanPhoto(f);x.value=''})});
 function stopCam(){scanOn++;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
 /* pytania do pacjenta */
 const QS=[{pl:'Jakie leki pan/pani bierze? Proszę pokazać opakowania.',UA:'Які ліки ви приймаєте? Покажіть, будь ласка, упаковки.',EN:'What medicines do you take? Please show me the packages.',DE:'Welche Medikamente nehmen Sie? Bitte zeigen Sie mir die Packungen.',RU:'Какие лекарства вы принимаете? Покажите, пожалуйста, упаковки.'},
@@ -256,7 +319,7 @@ function renderAsk(){$('lg').innerHTML=['UA','EN','DE','RU'].map(c=>`<button typ
  $('lg').querySelectorAll('button').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;renderAsk()});
  const q=QS[QI];$('qn').textContent='PYTANIE '+(QI+1)+' Z '+QS.length+' · pokaż pacjentowi';$('q1').textContent=q[LANG];$('q2').textContent='PL: '+q.pl;$('yes').textContent=YN[LANG][0];$('no').textContent=YN[LANG][1]}
 ['yes','no','qnext'].forEach(id=>$(id).onclick=()=>{QI=(QI+1)%QS.length;renderAsk()});
-setAlc(ALC);load().then(()=>{renderSum();if($('s-patient').classList.contains('on'))renderPat()});renderSum();
+setAlc(ALC);setTimeout(()=>{['tesseract.min.js','worker.min.js','tesseract-core-simd-lstm.wasm.js','eng.traineddata.gz'].forEach(n=>fetch('ocr/'+n).catch(()=>{}))},8000);load().then(()=>{renderSum();if($('s-patient').classList.contains('on'))renderPat()});renderSum();
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>{if($('s-start').classList.contains('on'))location.reload()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
