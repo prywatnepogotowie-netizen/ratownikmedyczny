@@ -54,6 +54,12 @@ input.q{width:100%;height:70px;border-radius:18px;border:3px solid var(--navy);p
 .qc{background:#fff;border:4px solid var(--teal);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:14px}
 .qc .q1{font-size:30px;font-weight:900;line-height:1.25}.qc .q2{font-size:18px;font-weight:600;color:var(--mute)}
 .yn{display:grid;grid-template-columns:1fr 1fr;gap:12px}.yn button{height:100px;border:0;border-radius:20px;color:#fff;font:900 32px system-ui;cursor:pointer}
+.alc{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;border-radius:20px;border:3px solid #B45309;background:#fff;color:#78350F;padding:12px 16px;text-align:left;cursor:pointer;font-family:inherit}
+.alc b{display:block;font-size:22px;font-weight:900}.alc span{display:block;font-size:16px;font-weight:700}
+.alc .sw{flex:none;margin-left:auto;font-size:18px;font-weight:900;border-radius:12px;padding:8px 14px;background:#F1F5F9;color:#475569}
+.alc.on{background:#B45309;color:#fff}.alc.on .sw{background:#fff;color:#92400E}
+.bx-alc{background:#FEF3C7;border:3px solid #B45309}.bx-alc small{color:#92400E}.bx-alc ul{margin:0;padding-left:22px;font-size:18px;font-weight:700;line-height:1.4}.bx-alc li+li{margin-top:6px}
+.ta{background:#B45309}
 .foot{font-size:14px;color:var(--mute);text-align:center;line-height:1.4}
 .abbr{border-bottom:2px dotted currentColor}
 </style></head>
@@ -67,6 +73,7 @@ input.q{width:100%;height:70px;border-radius:18px;border:3px solid var(--navy);p
  <button class="big b1" type="button" data-go="scan"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg><div><b>Skanuj pudełko</b><span>kod kreskowy albo kwadratowy</span></div></button>
  <button class="big b2" type="button" data-go="search"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><div><b>Wpisz nazwę</b><span>PL · UA · UE · cyrylica i literówki</span></div></button>
  <button class="big b3" type="button" data-go="ask"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M9 10h6M9 14h4"/></svg><div><b>Zapytaj pacjenta</b><span>pytania po ukraińsku, angielsku…</span></div></button>
+ <button class="alc" type="button" data-alc aria-pressed="false"><span style="font-size:32px" aria-hidden="true">🍺</span><span><b>Pacjent pił alkohol</b><span class="as">dotknij, aby włączyć ostrzeżenia</span></span><span class="sw">NIE</span></button>
  <div class="sum ok" id="sum" data-go="patient"><div><small id="sum1">TEN PACJENT</small><strong id="sum2">Brak leków</strong></div><strong style="font-size:30px">›</strong></div>
  <p class="foot" id="dbinfo">Ładuję bazę leków…</p>
 </section>
@@ -90,10 +97,11 @@ input.q{width:100%;height:70px;border-radius:18px;border:3px solid var(--navy);p
 <!-- PACJENT -->
 <section class="scr" id="s-patient">
  <div class="hd"><button class="back" type="button" data-go="start" aria-label="Wróć"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2.6" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button><h1>Leki pacjenta</h1></div>
+ <button class="alc" type="button" data-alc aria-pressed="false"><span style="font-size:32px" aria-hidden="true">🍺</span><span><b>Pacjent pił alkohol</b><span class="as">dotknij, aby włączyć ostrzeżenia</span></span><span class="sw">NIE</span></button>
  <div id="pat"></div>
  <button class="btn bp" type="button" data-go="scan">+ Dodaj lek (skan)</button>
  <button class="btn bg" type="button" data-go="search">+ Dodaj lek (wpisz)</button>
- <button class="btn bd" type="button" id="clear">Nowy pacjent (wyczyść listę)</button>
+ <button class="btn bd" type="button" id="clear">Nowy pacjent (wyczyść wszystko)</button>
 </section>
 
 <!-- KARTA -->
@@ -112,7 +120,7 @@ input.q{width:100%;height:70px;border-radius:18px;border:3px solid var(--navy);p
 </section>
 </div>
 
-<script src="rules.js"></script>
+<script src="rules.js?v=2"></script>
 <script>
 const $=id=>document.getElementById(id);
 let DB=null,IDX=null,GT=null,MODE='work',PAT=[],CUR=null,FROM='start';
@@ -129,6 +137,13 @@ function rulesOf(r){const atc=r[2]||'',sub=(r[1]||'').toLowerCase(),out=[];
  for(const R of RULES){let hit=R.a.some(p=>atc.startsWith(p))&&!(R.x||[]).some(p=>atc.startsWith(p));
   if(!hit&&R.k.length&&!KWX.test(atc))hit=R.k.some(k=>sub.includes(k));if(hit)out.push(R)}
  return out.sort((a,b)=>b.l-a.l)}
+/* alkohol */
+let ALC=false;try{ALC=localStorage.getItem('lp_alc')==='1'}catch(e){}
+function alcOf(r){const atc=r[2]||'',sub=(r[1]||'').toLowerCase();
+ return ALC_RULES.filter(R=>{if((R.x||[]).some(p=>atc.startsWith(p)))return false;return R.a.some(p=>atc.startsWith(p))||(!KWX.test(atc)&&R.k.some(k=>sub.includes(k)))}).sort((a,b)=>b.l-a.l)}
+function setAlc(v){ALC=v;try{localStorage.setItem('lp_alc',v?'1':'0')}catch(e){}
+ document.querySelectorAll('[data-alc]').forEach(b=>{b.classList.toggle('on',v);b.setAttribute('aria-pressed',v);b.querySelector('.sw').textContent=v?'TAK':'NIE';b.querySelector('.as').textContent=v?'ostrzeżenia o alkoholu włączone':'dotknij, aby włączyć ostrzeżenia'})}
+const alcBox=(t,L)=>`<div class="box bx-alc"><small>${t}</small><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
 const forWhat=atc=>atc?(ATC2[atc.slice(0,3)]||ATC2[atc[0]]||''):'';
 const lvl=r=>{const R=rulesOf(r);return R.length?R[0].l:0};
 const TAGN={3:'GROŹNE',2:'UWAŻAJ',1:'INFO',0:'BEZ OSTRZEŻEŃ'};
@@ -145,8 +160,8 @@ function find(q){q=nrm(q);if(q.length<2)return[];const pre=[],inc=[],seen=new Se
  const G=new Map();for(const i of L){const r=DB[i],k=nrm(r[0])+'|'+nrm(r[3])+'|'+(r[4]==='PL'?'PL':r[4]==='UA'?'UA':'EU:'+r[4]);if(!G.has(k))G.set(k,[]);G.get(k).push(i)}
  const out=[...G.values()].map(a=>a.sort((x,y)=>(DB[x][4]==='PL'?0:1)-(DB[y][4]==='PL'?0:1))[0]);
  return out.sort((a,b)=>(DB[a][4]==='PL'?0:DB[a][4]==='UA'?1:2)-(DB[b][4]==='PL'?0:DB[b][4]==='UA'?1:2)).slice(0,30)}
-function item(i,act){const r=DB[i],R=rulesOf(r),l=R.length?R[0].l:0;
- return `<button type="button" class="it L${l}" data-i="${i}" data-act="${act}"><span class="n">${esc(r[0])}${r[3]&&!r[0].includes(r[3].split(' ')[0])?' <span style="font-weight:700;font-size:18px;color:#475569">'+esc(r[3])+'</span>':''}</span><span class="s">${esc(r[1]||'')}</span><span class="tags"><span class="tag t${l}">${TAGN[l]}</span>${R.slice(0,2).map(x=>`<span class="tag tc">${esc(x.g)}</span>`).join('')}<span class="tag tc">${esc(r[4].split(',').slice(0,4).join(' · '))}</span></span></button>`}
+function item(i,act){const r=DB[i],R=rulesOf(r),A=ALC?alcOf(r):[],l=Math.max(R.length?R[0].l:0,A.length?A[0].l:0);
+ return `<button type="button" class="it L${l}" data-i="${i}" data-act="${act}"><span class="n">${esc(r[0])}${r[3]&&!r[0].includes(r[3].split(' ')[0])?' <span style="font-weight:700;font-size:18px;color:#475569">'+esc(r[3])+'</span>':''}</span><span class="s">${esc(r[1]||'')}</span><span class="tags"><span class="tag t${l}">${TAGN[l]}</span>${A.length?'<span class="tag ta">+ ALKOHOL</span>':''}${R.slice(0,2).map(x=>`<span class="tag tc">${esc(x.g)}</span>`).join('')}<span class="tag tc">${esc(r[4].split(',').slice(0,4).join(' · '))}</span></span></button>`}
 function doSearch(){if(!DB)return;const v=$('q').value;const L=find(v);
  $('res').innerHTML=v.trim().length<2?'<p class="msg">Wpisz co najmniej 2 litery nazwy z opakowania.</p>':L.length?L.map(i=>item(i,'card')).join(''):'<p class="msg">Nie znaleziono. Sprawdź pisownię albo wpisz substancję czynną z opakowania.</p>'}
 $('q').addEventListener('input',doSearch);
@@ -161,6 +176,8 @@ function openCard(i){CUR=i;const r=DB[i],R=rulesOf(r),inP=PAT.includes(i);
  $('c-n').textContent=r[0]+(r[3]&&!r[0].includes(r[3].split(' ')[0])?' '+r[3]:'');$('c-s').textContent=r[1]||'';
  const fw=forWhat(r[2]);let h=`<div class="tags"><span class="tag tc">${esc(r[2]||'brak kodu ATC')}</span><span class="tag tc">${esc(r[4].split(',').map(c=>CTRY[c]||c).slice(0,6).join(' · '))}</span></div>`;
  R.forEach(x=>{h+=`<div class="card L${x.l}"><div class="tags"><span class="tag t${x.l}">${TAGN[x.l]}</span><span class="tag tc">${esc(x.g)}</span></div><div class="w">${esc(x.w)}</div>${MODE==='learn'?`<div style="font-size:15px;color:#475569;font-weight:600">Źródło do sprawdzenia: ${esc(x.s)} · reguła nr ${x.id} (niezweryfikowana)</div>`:''}</div>`});
+ const AL=alcOf(r);if(AL.length)h+=`<div class="box bx-alc"><small>${ALC?'🍺 PACJENT PIŁ ALKOHOL':'🍺 GDYBY PACJENT PIŁ ALKOHOL'}</small>${AL.map(x=>`<div><span class="tag t${x.l}">${TAGN[x.l]}</span> ${esc(x.w)}</div>${MODE==='learn'?`<div style="font-size:15px;color:#475569;font-weight:600">Źródło do sprawdzenia: ${esc(x.s)} · reguła ${x.id} (niezweryfikowana)</div>`:''}`).join('')}</div>`;
+ else if(ALC)h+=alcBox('🍺 PACJENT PIŁ ALKOHOL',['W tej wersji nie ma reguły o alkoholu dla tego leku. To nie znaczy, że połączenie jest bezpieczne.']);
  if(!R.length)h+=`<div class="card"><div class="w">Brak ostrzeżeń dla leków z karetki w tej wersji reguł.</div></div>`;
  const dis=[...new Set(R.map(x=>x.d))];if(dis.length)h+=`<div class="box bx-dis"><small>NA CO PRAWDOPODOBNIE CHORUJE</small><div>${esc(dis.join(' · '))}</div></div>`;
  if(fw)h+=`<div class="box bx-for"><small>GRUPA LEKÓW</small><div>${esc(fw)}</div></div>`;
@@ -176,12 +193,18 @@ function patData(){const all=[];PAT.forEach(i=>{if(DB&&DB[i])rulesOf(DB[i]).forE
 function renderPat(){if(!DB){$('pat').innerHTML='<p class="msg">Ładuję bazę…</p>';return}
  const all=patData(),red=[...new Set(all.filter(R=>R.l===3).map(R=>R.g))],or=[...new Set(all.filter(R=>R.l===2).map(R=>R.g))];
  let h='';if(red.length||or.length)h+=`<div class="alert"><small>UWAGA · ${red.length+or.length} ${red.length+or.length===1?'GRUPA':'GRUP'} RYZYKA</small>${red.map(g=>`<div>● ${esc(g)}</div>`).join('')}${or.map(g=>`<div style="font-size:18px;opacity:.95">○ ${esc(g)}</div>`).join('')}</div>`;
+ if(ALC){const m=new Map();PAT.forEach(i=>{if(DB[i])alcOf(DB[i]).forEach(A=>{if(!m.has(A.id))m.set(A.id,{A,n:[]});const nm=DB[i][0];if(!m.get(A.id).n.includes(nm))m.get(A.id).n.push(nm)})});
+  const L=[...m.values()].sort((a,b)=>b.A.l-a.A.l);if(L.length)h+=`<div class="box bx-alc"><small>🍺 ALKOHOL + LEKI PACJENTA</small>${L.map(o=>`<div><span class="tag t${o.A.l}">${TAGN[o.A.l]}</span> ${esc(o.n.join(', '))}: ${esc(o.A.w)}</div>`).join('')}</div>`;
+  h+=alcBox('🍺 SPRAWDŹ U PACJENTA PO ALKOHOLU',ALC_CHECK.map(esc));
+  h+=`<div class="box bx-alc"><small>🍺 ALKOHOL + LEKI Z KARETKI</small>${ALC_ZRM.map(o=>`<div><span class="tag t${o.l}">${TAGN[o.l]}</span> ${esc(o.n)}: ${esc(o.w)}</div>`).join('')}</div>`}
  h+=PAT.length?`<div class="res">${PAT.map(i=>item(i,'card')).join('')}</div>`:'<p class="msg">Lista jest pusta. Zeskanuj albo wpisz leki pacjenta.</p>';
  const dis=[...new Set(all.map(R=>R.d))];if(dis.length)h+=`<div class="box bx-dis"><small>NA CO PRAWDOPODOBNIE CHORUJE</small><div>${esc(dis.join(' · '))}</div></div>`;
- $('pat').innerHTML=h}
+ $('pat').innerHTML=`<div style="display:flex;flex-direction:column;gap:14px">${h}</div>`}
 function renderSum(){const all=DB?patData():[],n=[...new Set(all.filter(R=>R.l>=2).map(R=>R.g))].length;
- $('sum').classList.toggle('ok',!n);$('sum2').textContent=PAT.length?PAT.length+' '+(PAT.length===1?'lek':(PAT.length%10>=2&&PAT.length%10<=4&&(PAT.length%100<10||PAT.length%100>=20))?'leki':'leków')+' · '+(n?n+' ostrzeż.':'bez ostrzeżeń'):'Brak leków';}
-$('clear').onclick=()=>{if(PAT.length&&confirm('Wyczyścić listę leków tego pacjenta?')){PAT=[];save();renderPat()}};
+ $('sum').classList.toggle('ok',!n);$('sum2').textContent=PAT.length?PAT.length+' '+(PAT.length===1?'lek':(PAT.length%10>=2&&PAT.length%10<=4&&(PAT.length%100<10||PAT.length%100>=20))?'leki':'leków')+' · '+(n?n+' ostrzeż.':'bez ostrzeżeń'):'Brak leków';
+ if(ALC){$('sum').classList.remove('ok');$('sum2').textContent+=' · alkohol'}}
+$('clear').onclick=()=>{if((PAT.length||ALC)&&confirm('Wyczyścić leki i alkohol tego pacjenta?')){PAT=[];save();setAlc(false);renderPat()}};
+document.querySelectorAll('[data-alc]').forEach(b=>b.onclick=()=>{setAlc(!ALC);renderSum();renderPat()});
 /* skaner: zxing-cpp (WASM) – kod kreskowy EAN, kwadratowy kod Data Matrix i QR */
 let stream=null,scanOn=0,lastCode='',RD=null;
 const FMT=['EAN13','EAN8','UPCA','Code128','DataMatrix','QRCode'];
@@ -226,13 +249,15 @@ const QS=[{pl:'Jakie leki pan/pani bierze? Proszę pokazać opakowania.',UA:'Я�
 {pl:'Czy bierze pan/pani leki rozrzedzające krew?',UA:'Чи приймаєте ви ліки, що розріджують кров?',EN:'Do you take blood thinners?',DE:'Nehmen Sie blutverdünnende Medikamente?',RU:'Принимаете ли вы лекарства, разжижающие кровь?'},
 {pl:'Czy ma pan/pani alergię na leki?',UA:'Чи є у вас алергія на ліки?',EN:'Are you allergic to any medicines?',DE:'Sind Sie gegen Medikamente allergisch?',RU:'Есть ли у вас аллергия на лекарства?'},
 {pl:'Czy ma pan/pani cukrzycę?',UA:'Чи є у вас цукровий діабет?',EN:'Do you have diabetes?',DE:'Haben Sie Diabetes?',RU:'У вас есть сахарный диабет?'},
+{pl:'Czy pił pan/piła pani dzisiaj alkohol?',UA:'Чи вживали ви сьогодні алкоголь?',EN:'Have you drunk any alcohol today?',DE:'Haben Sie heute Alkohol getrunken?',RU:'Вы сегодня употребляли алкоголь?'},
 {pl:'Czy w ostatnich 2 dniach brał pan lek na potencję?',UA:'Чи приймали ви за останні 2 дні ліки для потенції?',EN:'Have you taken an erection medicine in the last 2 days?',DE:'Haben Sie in den letzten 2 Tagen ein Potenzmittel genommen?',RU:'Принимали ли вы за последние 2 дня препарат для потенции?'}];
 const YN={UA:['Так','Ні'],EN:['Yes','No'],DE:['Ja','Nein'],RU:['Да','Нет']};let LANG='UA',QI=0;
 function renderAsk(){$('lg').innerHTML=['UA','EN','DE','RU'].map(c=>`<button type="button" class="${c===LANG?'on':''}" data-l="${c}">${c}</button>`).join('');
  $('lg').querySelectorAll('button').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;renderAsk()});
  const q=QS[QI];$('qn').textContent='PYTANIE '+(QI+1)+' Z '+QS.length+' · pokaż pacjentowi';$('q1').textContent=q[LANG];$('q2').textContent='PL: '+q.pl;$('yes').textContent=YN[LANG][0];$('no').textContent=YN[LANG][1]}
 ['yes','no','qnext'].forEach(id=>$(id).onclick=()=>{QI=(QI+1)%QS.length;renderAsk()});
-load();renderSum();
+setAlc(ALC);load().then(()=>{renderSum();if($('s-patient').classList.contains('on'))renderPat()});renderSum();
+if('serviceWorker' in navigator&&navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>{if($('s-start').classList.contains('on'))location.reload()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body></html>
