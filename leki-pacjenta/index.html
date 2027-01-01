@@ -22,7 +22,9 @@ html,body{margin:0;background:var(--bg);color:var(--navy);font-family:Inter,syst
 .seg button.on{background:var(--navy);color:#fff}.seg button.on.learn{background:#7C3AED}
 .big{display:flex;align-items:center;gap:18px;border-radius:24px;padding:22px;min-height:118px;border:0;width:100%;text-align:left;cursor:pointer;font-family:inherit}
 .big b{display:block;font-size:28px;font-weight:900}.big span{display:block;font-size:17px;font-weight:600;opacity:.9;margin-top:4px}
-.b1{background:var(--blue);color:#fff}.b2{background:#fff;color:var(--navy);border:3px solid var(--navy)}.b3{background:var(--teal);color:#fff}.b4{background:#0369A1;color:#fff}
+.b1{background:var(--blue);color:#fff}.b2{background:#fff;color:var(--navy);border:3px solid var(--navy)}.b3{background:var(--teal);color:#fff}.b4{background:#0369A1;color:#fff}.b5{background:#15803D;color:#fff}
+.bx-p{background:#DCFCE7;border:3px solid #15803D}.bx-p small{color:#166534}.bx-pe{background:#FEF9C3;border:3px solid #CA8A04}.bx-pe small{color:#854D0E}.bx-pn{background:#F1F5F9;border:3px solid #64748B}.bx-pn small{color:#334155}
+.box .nt{font-size:16px;font-weight:600;color:#334155}
 .fot{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}label{position:relative}
 label.btn{display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
 .phimg{width:100%;max-height:30vh;object-fit:contain;border-radius:18px;background:#E2E8F0}
@@ -77,6 +79,7 @@ input.q{width:100%;height:70px;border-radius:18px;border:3px solid var(--navy);p
  <button class="big b1" type="button" data-go="scan"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg><div><b>Skanuj pudełko</b><span>kod kreskowy albo kwadratowy</span></div></button>
  <label class="big b4"><span style="font-size:46px;margin:0;opacity:1" aria-hidden="true">📷</span><div><b>Zrób zdjęcie</b><span>pudełka: kod albo sama nazwa leku</span></div><input class="fot" type="file" accept="image/*" capture="environment"></label>
  <button class="big b2" type="button" data-go="search"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><div><b>Wpisz nazwę</b><span>PL · UA · UE · cyrylica i literówki</span></div></button>
+ <button class="big b5" type="button" data-go="perm"><span style="font-size:46px;margin:0;opacity:1" aria-hidden="true">✅</span><div><b>Co mogę podać sam?</b><span>50 leków z rozporządzenia dla ratownika medycznego</span></div></button>
  <button class="big b3" type="button" data-go="ask"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M9 10h6M9 14h4"/></svg><div><b>Zapytaj pacjenta</b><span>pytania po ukraińsku, angielsku…</span></div></button>
  <button class="alc" type="button" data-alc aria-pressed="false"><span style="font-size:32px" aria-hidden="true">🍺</span><span><b>Pacjent pił alkohol</b><span class="as">dotknij, aby włączyć ostrzeżenia</span></span><span class="sw">NIE</span></button>
  <div class="sum ok" id="sum" data-go="patient"><div><small id="sum1">TEN PACJENT</small><strong id="sum2">Brak leków</strong></div><strong style="font-size:30px">›</strong></div>
@@ -126,6 +129,15 @@ input.q{width:100%;height:70px;border-radius:18px;border:3px solid var(--navy);p
  <div id="c-body" style="display:flex;flex-direction:column;gap:14px"></div>
 </section>
 
+<!-- UPRAWNIENIA -->
+<section class="scr" id="s-perm">
+ <div class="hd"><button class="back" type="button" data-go="start" aria-label="Wróć"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2.6" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button><h1>Co mogę podać sam?</h1></div>
+ <div class="box bx-for"><small>RATOWNIK MEDYCZNY</small><div>Te leki ratownik medyczny może podać samodzielnie w ramach medycznych czynności ratunkowych. Liczy się też postać leku.</div><div class="nt">Innych leków nie podaje sam. Może je podać na zlecenie lekarza.</div></div>
+ <input class="q" id="pq" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="np. ketoprofen" aria-label="Szukaj w wykazie">
+ <div class="res" id="pres"></div>
+ <p class="foot" id="psrc"></p>
+</section>
+
 <!-- ZAPYTAJ -->
 <section class="scr" id="s-ask">
  <div class="hd"><button class="back" type="button" data-go="start" aria-label="Wróć"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2.6" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button><h1>Zapytaj pacjenta</h1></div>
@@ -137,6 +149,7 @@ input.q{width:100%;height:70px;border-radius:18px;border:3px solid var(--navy);p
 </div>
 
 <script src="rules.js?v=2"></script>
+<script src="perm.js?v=1"></script>
 <script>
 const $=id=>document.getElementById(id);
 let DB=null,IDX=null,GT=null,MODE='work',PAT=[],CUR=null,FROM='start';
@@ -160,6 +173,36 @@ function alcOf(r){const atc=r[2]||'',sub=(r[1]||'').toLowerCase();
 function setAlc(v){ALC=v;try{localStorage.setItem('lp_alc',v?'1':'0')}catch(e){}
  document.querySelectorAll('[data-alc]').forEach(b=>{b.classList.toggle('on',v);b.setAttribute('aria-pressed',v);b.querySelector('.sw').textContent=v?'TAK':'NIE';b.querySelector('.as').textContent=v?'ostrzeżenia o alkoholu włączone':'dotknij, aby włączyć ostrzeżenia'})}
 const alcBox=(t,L)=>`<div class="box bx-alc"><small>${t}</small><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+/* uprawnienia ratownika medycznego: {t:'yes'|'ekg'|'own'|'no'|'?', p:pozycja} */
+const PLOC=/^(D|S|A01|R01|R02|M02|G01|G02|C05|V08|A06|A07)/;
+function permOf(r){const atc=r[2]||'',sub=nrm(String(r[1]||'').replace(/^anhydrous /i,'')).replace(/x/g,'ks'),raw=String(r[1]||'').replace(/^anhydrous /i,''),all=nrm(r[0]+' '+r[3]+' '+raw),by=nr=>PERM.find(p=>p.nr===nr),ok=p=>({t:p.e?'ekg':'yes',p});
+ if(/^(B02BD|H01BA02)/.test(atc))return{t:'own'};
+ const pct=String(r[0]+' '+r[3]).replace(',','.');
+ if(/^(B05BA03|B05CX01|V06DC01)/.test(atc)&&/gluc|glukoz|dextros/.test(nrm(raw))&&!/\+|,/.test(raw)){if(/(^|[^\d.])(5 ?%|50 ?mg\/ml|5 ?g\/100)/.test(pct))return ok(by('20'));if(/(^|[^\d.])(20 ?%|200 ?mg\/ml|20 ?g\/100)/.test(pct))return ok(by('21'));return{t:'no',c:'W wykazie jest tylko glukoza 5% i 20%.'}}
+ if(/^B05/.test(atc)&&/^(natrii chlorid|sodium chlorid|natrium chlorat)/.test(nrm(raw))&&!/\+/.test(raw)&&raw.split(',').length<2)return /0\.9 ?%|(^|[^\d.])9 ?mg\/ml|0\.9 ?g\/100/.test(pct)?ok(by('36')):{t:'no',c:'W wykazie jest tylko chlorek sodu 0,9%.'};
+ if(/^B05AA0[67]/.test(atc))return ok(by('41'));
+ if(/^B05BB01/.test(atc)&&/^(kali|potas|calci|wapn|glucos)/.test(nrm(r[0])))return{t:'no'};
+ if(/^B05BB01/.test(atc)&&!/^(natrii hydrogenocarb|natrii bicarb|sodium (hydrogen|bicarb))/.test(nrm(raw)))return /ringer/.test(all)?ok(by('43')):{t:'fluid'};
+ if(!sub)return{t:'?'};
+ const p=PERM.find(p=>p.k.some(k=>sub.startsWith(nrm(k).replace(/x/g,'ks')))&&(!p.a||p.a.some(a=>atc.startsWith(a))));
+ if(!p)return{t:'no'};
+ const parts=raw.split(/\s*(?:\+|;|\||, )\s*/),same=parts.every(s=>p.k.some(k=>nrm(s).replace(/x/g,'ks').startsWith(nrm(k).replace(/x/g,'ks'))));
+ if((!same&&/\+|;|\||, | (et|and|i) /.test(raw))||(r[2]&&/^N02(AJ|BE5|BE7|BA5|BA7)|^M01AE5|^N01BB5|^B01AC30|^N07BC51|^M01BX/.test(atc)))return{t:'no',c:'To lek złożony z kilku substancji. Wykaz obejmuje '+p.n+' jako pojedynczą substancję.'};
+ if(PLOC.test(atc)&&!(p.nr==='27'&&/^D04/.test(atc)))return{t:'no',c:'W wykazie jest '+p.n+', ale w innej postaci: '+p.f.join(', ')+'.'};
+ return ok(p)}
+function permBox(r){const x=permOf(r),B=(c,t,d,n)=>`<div class="box ${c}"><small>CZY RATOWNIK MEDYCZNY PODA TEN LEK SAM?</small><div>${t}</div>${d?`<div>${d}</div>`:''}<div class="nt">${n}</div></div>`;
+ const src='Dz.U. 2025 poz. 576, załącznik nr 1, punkt '+(x.t==='own'?'29':'31')+(x.p?', pozycja '+x.p.nr:'')+'.';
+ if(x.t==='yes'){const inh=/dawk|inh/i.test(r[3])&&x.p.nr!=='18',inj=inh||x.p.f.length===1&&x.p.f[0]==='roztwór do wstrzykiwań'&&!/\/\s*\d*[.,]?\d*\s*ml|%/i.test(r[0]+' '+r[3]);if(inj)return B('bx-pe','⚠️ TAK, ale tylko w postaci: '+esc(x.p.f.join(', '))+'. To opakowanie może mieć inną postać.',esc(x.p.u),'Sprawdź postać na opakowaniu. '+src)}
+ if(x.t==='yes')return B('bx-p','✅ TAK, ale tylko w postaci: '+esc(x.p.f.join(', '))+'.',esc(x.p.u),'Sprawdź postać na opakowaniu. '+src);
+ if(x.t==='ekg')return B('bx-pe','⚠️ TAK, ale najpierw wyślij EKG i skonsultuj z lekarzem, który ocenia zapis.','Postać: '+esc(x.p.f.join(', '))+'.',src);
+ if(x.t==='own')return B('bx-pe','⚠️ Koncentrat czynników krzepnięcia i desmopresynę TAK, w nagłym zagrożeniu zdrowia, z zapasu pacjenta.','',src);
+ if(x.t==='fluid')return B('bx-pe','⚠️ TAK, jeśli to izotoniczny płyn wieloelektrolitowy, płyn Ringera albo zbilansowany roztwór elektrolitowy.','Postać: roztwór do wlewu dożylnego.','Sprawdź skład na opakowaniu. '+src);
+ if(x.t==='?')return B('bx-pn','Brak danych o substancji. Sprawdź wykaz.','','<a href="#" data-go="perm">Otwórz wykaz leków</a>');
+ return B('bx-pn','⛔ NIE. Tylko na zlecenie lekarza.',esc(x.c||'Tego leku nie ma w wykazie.'),src)}
+function renderPerm(){const q=nrm($('pq').value),L=PERM.filter(p=>!q||nrm(p.n+' '+p.k.join(' ')).includes(q));
+ $('pres').innerHTML=L.length?L.map(p=>`<div class="box ${p.e?'bx-pe':'bx-p'}"><div style="font-size:22px;font-weight:900">${esc(p.n)}</div><div>${esc(p.f.join(', '))}</div>${p.e?'<div>⚠️ Dopiero po wysłaniu EKG i konsultacji z lekarzem, który ocenia zapis.</div>':''}${p.u?`<div class="nt">${esc(p.u)}</div>`:''}</div>`).join(''):'<div class="box bx-pn"><div>⛔ Nie ma w wykazie.</div><div class="nt">Sprawdź pisownię i wpisz nazwę substancji, a nie nazwę handlową. Nazwę handlową sprawdzisz w „Wpisz nazwę”.</div></div>';
+ $('psrc').textContent=PERM_SRC+' Osobno, w punkcie 29: koncentraty czynników krzepnięcia i desmopresyna z zapasu chorego w nagłym zagrożeniu. Wykaz mówi, co wolno podać. Nie mówi, czy lek jest bezpieczny dla tego pacjenta. Poza zespołem ratownictwa medycznego sprawdź załącznik nr 3 i procedury swojej firmy.'}
+$('pq').addEventListener('input',renderPerm);
 const forWhat=atc=>atc?(ATC2[atc.slice(0,3)]||ATC2[atc[0]]||''):'';
 const lvl=r=>{const R=rulesOf(r);return R.length?R[0].l:0};
 const TAGN={3:'GROŹNE',2:'UWAŻAJ',1:'INFO',0:'BEZ OSTRZEŻEŃ'};
@@ -182,8 +225,8 @@ function doSearch(){if(!DB)return;const v=$('q').value;const L=find(v);
  $('res').innerHTML=v.trim().length<2?'<p class="msg">Wpisz co najmniej 2 litery nazwy z opakowania.</p>':L.length?L.map(i=>item(i,'card')).join(''):'<p class="msg">Nie znaleziono. Sprawdź pisownię albo wpisz substancję czynną z opakowania.</p>'}
 $('q').addEventListener('input',doSearch);
 /* nawigacja */
-function go(s){document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s-'+s));if(s!=='scan')stopCam();if(s==='scan')startCam();if(s==='patient')renderPat();if(s==='start')renderSum();if(s==='search')setTimeout(()=>$('q').focus(),50);if(s==='ask')renderAsk();window.scrollTo(0,0);if(s!=='card')FROM=s;if(s!=='photo'&&s!=='card')PHN++}
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+function go(s){document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s-'+s));if(s!=='scan')stopCam();if(s==='scan')startCam();if(s==='patient')renderPat();if(s==='start')renderSum();if(s==='search')setTimeout(()=>$('q').focus(),50);if(s==='ask')renderAsk();if(s==='perm'){$('pq').value='';renderPerm()}window.scrollTo(0,0);if(s!=='card')FROM=s;if(s!=='photo'&&s!=='card')PHN++}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return}
  const it=e.target.closest('.it[data-i]');if(it){openCard(+it.dataset.i)}});
 $('m-work').onclick=()=>{MODE='work';$('m-work').classList.add('on');$('m-learn').classList.remove('on')};
 $('m-learn').onclick=()=>{MODE='learn';$('m-learn').classList.add('on');$('m-work').classList.remove('on')};
@@ -195,6 +238,7 @@ function openCard(i){CUR=i;const r=DB[i],R=rulesOf(r),inP=PAT.includes(i);
  const AL=alcOf(r);if(AL.length)h+=`<div class="box bx-alc"><small>${ALC?'🍺 PACJENT PIŁ ALKOHOL':'🍺 GDYBY PACJENT PIŁ ALKOHOL'}</small>${AL.map(x=>`<div><span class="tag t${x.l}">${TAGN[x.l]}</span> ${esc(x.w)}</div>${MODE==='learn'?`<div style="font-size:15px;color:#475569;font-weight:600">Źródło do sprawdzenia: ${esc(x.s)} · reguła ${x.id} (niezweryfikowana)</div>`:''}`).join('')}</div>`;
  else if(ALC)h+=alcBox('🍺 PACJENT PIŁ ALKOHOL',['W tej wersji nie ma reguły o alkoholu dla tego leku. To nie znaczy, że połączenie jest bezpieczne.']);
  if(!R.length)h+=`<div class="card"><div class="w">Brak ostrzeżeń dla leków z karetki w tej wersji reguł.</div></div>`;
+ h+=permBox(r);
  const dis=[...new Set(R.map(x=>x.d))];if(dis.length)h+=`<div class="box bx-dis"><small>NA CO PRAWDOPODOBNIE CHORUJE</small><div>${esc(dis.join(' · '))}</div></div>`;
  if(fw)h+=`<div class="box bx-for"><small>GRUPA LEKÓW</small><div>${esc(fw)}</div></div>`;
  if(MODE==='learn')h+=`<div class="box bx-learn"><small>NAUKA</small><div>Kod ATC ${esc(r[2]||'–')}: pierwsza litera to układ (np. B = krew, C = serce, N = układ nerwowy). Sprawdź pełną treść w ChPL leku w Rejestrze Produktów Leczniczych.</div></div>`;
